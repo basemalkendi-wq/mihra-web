@@ -182,7 +182,24 @@ $('saveJob').onclick=()=>{const j={id:val('jobId')||'job-'+Date.now(),title:val(
 function deleteJob(i){if(!confirm('هل تريد حذف هذه الوظيفة؟'))return;content.jobs.splice(i,1);renderJobs()}
 $('saveDraft').onclick=saveDraft;
 async function saveDraft(){try{collectForms();await api('/api/admin/content',{method:'PUT',body:JSON.stringify(content)});$('statSaved').textContent=new Date().toLocaleTimeString('ar',{hour:'2-digit',minute:'2-digit'});toast('تم حفظ التعديلات على الخادم كمسودة.')}catch(e){toast(e.message)}}
-$('publishBtn').onclick=async()=>{if(!confirm('سيتم رفع ملف المحتوى إلى GitHub، وقد يبدأ Render بنشر نسخة جديدة. هل تريد المتابعة؟'))return;try{collectForms();$('publishBtn').disabled=true;$('publishBtn').textContent='جارٍ الرفع...';await api('/api/admin/content',{method:'PUT',body:JSON.stringify(content)});const r=await api('/api/admin/publish',{method:'POST'});$('publishStatus').textContent=r.message||'تم إرسال التحديث إلى GitHub.';toast(r.message||'تم رفع التحديث بنجاح');}catch(e){toast(e.message)}finally{$('publishBtn').disabled=false;$('publishBtn').textContent='☁ تحديث ورفع الموقع'}};
+$('publishBtn').onclick = async () => {
+  if (!confirm('سيتم حفظ التعديلات ورفعها إلى GitHub، وسيقوم Render بنشر النسخة الجديدة خلال 40 ثانية. هل تريد المتابعة؟')) return;
+  try {
+    collectForms();
+    $('publishBtn').disabled = true;
+    $('publishBtn').textContent = 'جارٍ الحفظ والرفع...';
+    await api('/api/admin/content', { method: 'PUT', body: JSON.stringify(content) });
+    const r = await api('/api/admin/publish', { method: 'POST', body: JSON.stringify(content) });
+    $('statSaved').textContent = new Date().toLocaleTimeString('ar', { hour: '2-digit', minute: '2-digit' });
+    $('publishStatus').textContent = r.message || 'تم إرسال التحديث إلى GitHub.';
+    toast(r.message || 'تم رفع التحديث بنجاح');
+  } catch (e) {
+    toast(e.message);
+  } finally {
+    $('publishBtn').disabled = false;
+    $('publishBtn').textContent = '☁ تحديث ورفع الموقع';
+  }
+};
 checkSession();
 </script>
 </body></html>
