@@ -1,0 +1,9 @@
+NODE_ENV=production
+ADMIN_USER=choose-a-private-admin-username
+ADMIN_PASSWORD=use-a-long-unique-password
+SESSION_SECRET=generate-a-long-random-secret
+GITHUB_TOKEN=github-fine-grained-token
+GITHUB_OWNER=your-github-account
+GITHUB_REPO=your-repository
+GITHUB_BRANCH=main
+GITHUB_CONTENT_PATH=data/site-content.json

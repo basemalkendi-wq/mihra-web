@@ -1,0 +1,184 @@
+{
+  "brand": {
+    "name": "مِهرة",
+    "tagline": "فرصتك تبدأ من هنا",
+    "logo": "mihra-logo.png"
+  },
+  "home": {
+    "eyebrow": "منصة الفرص والعمل والخدمات في اليمن",
+    "title": "فرصتك القادمة<br><span>تبدأ من هنا.</span>",
+    "description": "ابحث عن وظيفة تناسب مهاراتك، أو اعثر على صاحب مهنة تحتاجه. كل شيء واضح وفي مكان واحد.",
+    "searchPlaceholder": "ما الوظيفة أو التخصص الذي تبحث عنه؟",
+    "searchButton": "ابحث عن وظيفة",
+    "categoriesTitle": "تصفح الوظائف حسب المجال",
+    "categoriesSubtitle": "اختر المجال لتشاهد الوظائف المتاحة فيه.",
+    "latestTitle": "أحدث الوظائف",
+    "latestSubtitle": "تعرّف على أحدث الفرص المنشورة.",
+    "showLatest": true,
+    "showHow": true,
+    "howTitle": "مِهرة ببساطة",
+    "howSubtitle": "ثلاث خطوات واضحة لتصل إلى ما تبحث عنه.",
+    "homeEyebrow": "",
+    "homeTitle": "",
+    "homeDescription": ""
+  },
+  "urgent": {
+    "enabled": true,
+    "title": "هل تحتاج إلى فني أو صاحب مهنة الآن؟",
+    "description": "اطلب كهربائياً أو سباكاً أو فنياً قريباً منك. اشرح ما تحتاجه وسنستقبل طلبك.",
+    "button": "أرسل طلباً عاجلاً",
+    "urgentTitle": "",
+    "urgentDescription": "",
+    "urgentButton": ""
+  },
+  "about": {
+    "title": "مؤسسة مِهرة لمكافحة البطالة والتوظيف",
+    "paragraphs": [
+      "مِهرة منصة يمنية تهدف إلى ربط الباحثين عن فرص العمل بأصحاب الشركات والمؤسسات، وتسهيل الوصول إلى الوظائف بحسب التخصص والمجال.",
+      "كما تسعى مِهرة إلى مساعدة الأفراد في الوصول إلى أصحاب المهن والخدمات المهنية عند الحاجة، وبناء مساحة موثوقة تجمع الفرص وأصحاب المهارات في مكان واحد.",
+      "رسالتنا: تسهيل الوصول إلى العمل، وإبراز المهارات، وفتح فرص جديدة أمام الجميع."
+    ]
+  },
+  "footer": {
+    "copyright": "© مِهرة MIHRA — فرصتك تبدأ من هنا.",
+    "description": "منصة للوظائف والخدمات المهنية في اليمن",
+    "contactLabel": "تواصل معنا",
+    "instagram": "https://www.instagram.com/mihra__1/",
+    "instagramHandle": "mihra__1",
+    "footerCopyright": "",
+    "footerDescription": ""
+  },
+  "categories": [
+    {
+      "id": "programming",
+      "name": "البرمجة وتقنية المعلومات",
+      "description": "برمجة، شبكات، دعم فني",
+      "icon": "⌘",
+      "enabled": true
+    },
+    {
+      "id": "construction",
+      "name": "الهندسة والبناء",
+      "description": "مهندسون، مقاولات، إشراف",
+      "icon": "⌂",
+      "enabled": true
+    },
+    {
+      "id": "maintenance",
+      "name": "الصيانة والكهرباء",
+      "description": "كهرباء، سباكة، تكييف",
+      "icon": "🔧",
+      "enabled": true
+    },
+    {
+      "id": "admin",
+      "name": "الإدارة والمحاسبة",
+      "description": "إدارة، موارد بشرية، حسابات",
+      "icon": "▤",
+      "enabled": true
+    },
+    {
+      "id": "marketing",
+      "name": "التسويق والمبيعات",
+      "description": "تسويق، مبيعات، خدمة عملاء",
+      "icon": "↗",
+      "enabled": true
+    },
+    {
+      "id": "education",
+      "name": "التعليم والتدريب",
+      "description": "معلمون، مدربون، أكاديميون",
+      "icon": "▱",
+      "enabled": true
+    },
+    {
+      "id": "transport",
+      "name": "النقل والخدمات",
+      "description": "سائقون، توصيل، خدمات",
+      "icon": "➜",
+      "enabled": true
+    },
+    {
+      "id": "remote",
+      "name": "وظائف عن بُعد",
+      "description": "فرص من المنزل",
+      "icon": "⌘",
+      "enabled": true
+    },
+    {
+      "id": "cat-1795814786104",
+      "name": "حلاوا",
+      "description": "يصنع التحلية",
+      "icon": "▦",
+      "enabled": true
+    }
+  ],
+  "jobs": [
+    {
+      "id": "job-1",
+      "title": "مطور تطبيقات Flutter 5",
+      "company": "شركة سبأ للحلول الرقمية",
+      "city": "صنعاء",
+      "type": "دوام كامل",
+      "category": "البرمجة وتقنية المعلومات",
+      "description": "مطلوب مطور تطبيقات لديه معرفة بـ Flutter وواجهات API وقواعد البيانات. 5",
+      "contact": "",
+      "enabled": true,
+      "featured": true
+    },
+    {
+      "id": "job-2",
+      "title": "مطور مواقع Front-End",
+      "company": "نموذج شركة تقنية",
+      "city": "عن بُعد",
+      "type": "عن بُعد",
+      "category": "البرمجة وتقنية المعلومات",
+      "description": "فرصة لمطور واجهات لديه معرفة بـ HTML وCSS وJavaScript.",
+      "contact": "",
+      "enabled": true,
+      "featured": false
+    },
+    {
+      "id": "job-3",
+      "title": "مهندس مدني",
+      "company": "شركة إعمار النموذجية",
+      "city": "عدن",
+      "type": "دوام كامل",
+      "category": "الهندسة والبناء",
+      "description": "متابعة أعمال البناء والمشاريع.",
+      "contact": "",
+      "enabled": true,
+      "featured": false
+    },
+    {
+      "id": "job-4",
+      "title": "فني كهرباء",
+      "company": "مؤسسة الصيانة الحديثة",
+      "city": "صنعاء",
+      "type": "دوام كامل",
+      "category": "الصيانة والكهرباء",
+      "description": "فني كهرباء لديه خبرة في أعمال التمديدات والصيانة.",
+      "contact": "",
+      "enabled": true,
+      "featured": false
+    }
+  ],
+  "how": [
+    {
+      "title": "١. اختر المجال",
+      "description": "تصفح الوظائف حسب تخصصك أو ابحث عن المسمى الوظيفي مباشرة."
+    },
+    {
+      "title": "٢. افتح تفاصيل الفرصة",
+      "description": "اقرأ الشروط ومكان العمل وطريقة التقديم قبل التواصل."
+    },
+    {
+      "title": "٣. تواصل أو أرسل طلبك",
+      "description": "تقدم للوظيفة أو أرسل طلب خدمة مهنية عند الحاجة."
+    }
+  ],
+  "settings": {
+    "navy": "#101f3b",
+    "gold": "#f4b942"
+  }
+}

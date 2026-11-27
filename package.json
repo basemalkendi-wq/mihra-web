@@ -1,0 +1,19 @@
+{
+  "name": "mihra-website-admin",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mihra website with protected admin CMS and GitHub publishing",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "express-session": "^1.18.1",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0"
+  }
+}

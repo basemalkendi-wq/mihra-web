@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>إدارة مِهرة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#101f3b;--navy2:#1b3154;--gold:#f4b942;--bg:#f4f6fa;--card:#fff;--text:#1c2a40;--muted:#778398;--line:#e6eaf0;--green:#16865b;--red:#c54d4d;--shadow:0 8px 30px rgba(16,31,59,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:'IBM Plex Sans Arabic',sans-serif;color:var(--text)}button,input,textarea,select{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+.login-wrap{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 50% 0,#263c60,var(--navy) 65%)}.login{width:min(420px,100%);background:#fff;border-radius:22px;padding:30px;box-shadow:0 24px 70px #0004}.logo{display:flex;align-items:center;gap:12px;margin-bottom:22px}.logo img{width:48px;height:48px;object-fit:contain;background:var(--navy);border-radius:14px;padding:5px}.logo strong{font-size:22px;color:var(--navy)}.logo small{display:block;color:var(--muted);font-size:11px}.login h1{font-size:22px;margin:0 0 6px}.muted{color:var(--muted);font-size:13px;line-height:1.8}.field{margin:15px 0}.field label{display:block;font-weight:700;font-size:12px;margin-bottom:7px}.field input,.field textarea,.field select{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--text);outline:0}.field textarea{min-height:90px;resize:vertical}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--gold);box-shadow:0 0 0 3px #f4b94222}.btn{border:0;border-radius:11px;padding:11px 16px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px}.primary{background:var(--gold);color:var(--navy)}.darkbtn{background:var(--navy);color:#fff}.outline{background:#fff;border:1px solid var(--line);color:var(--text)}.danger{background:#fff0f0;color:var(--red);border:1px solid #f3d1d1}.full{width:100%}
+.app{min-height:100vh}.top{height:68px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 24px;position:sticky;top:0;z-index:10;box-shadow:0 5px 20px #101f3b22}.top-brand{display:flex;align-items:center;gap:10px;font-weight:700}.top-brand img{width:37px;height:37px;object-fit:contain;background:#fff;border-radius:10px;padding:4px}.top-brand span{font-size:17px}.top-brand small{display:block;color:#c5cfdd;font-size:10px;font-weight:400}.top-actions{display:flex;align-items:center;gap:10px}.top-actions a,.top-actions button{color:#fff;background:transparent;border:1px solid #ffffff35;border-radius:9px;padding:8px 12px;font-size:12px}
+.layout{display:grid;grid-template-columns:245px 1fr;max-width:1500px;margin:auto;min-height:calc(100vh - 68px)}.sidebar{background:#fff;border-left:1px solid var(--line);padding:22px 14px}.side-title{font-size:11px;color:#9aa4b4;padding:0 12px 12px}.navbtn{width:100%;display:flex;align-items:center;gap:12px;border:0;background:transparent;color:#536176;text-align:right;padding:12px;border-radius:11px;margin:3px 0;font-size:13px}.navbtn:hover,.navbtn.active{background:#fff6e5;color:var(--navy);font-weight:700}.navbtn .ico{width:28px;height:28px;border-radius:8px;background:#f4f6fa;display:grid;place-items:center;color:#b57c12;font-size:15px}.main{padding:26px;min-width:0}.pagehead{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:22px}.pagehead h1{font-size:24px;margin:0 0 4px}.pagehead p{margin:0;color:var(--muted);font-size:12px}.status{font-size:11px;padding:6px 10px;border-radius:20px;background:#e9f7f0;color:var(--green);font-weight:700}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}.stat{background:#fff;border:1px solid var(--line);border-radius:15px;padding:16px}.stat small{color:var(--muted);font-size:11px}.stat b{display:block;font-size:25px;color:var(--navy);margin-top:5px}.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px;box-shadow:var(--shadow)}.panel h2{font-size:16px;margin:0 0 5px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.panel-head p{margin:4px 0 0;color:var(--muted);font-size:11px}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 14px}.checkrow{display:flex;align-items:center;gap:9px;font-size:13px;margin:12px 0}.checkrow input{accent-color:#c58a1b;width:17px;height:17px}.item{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;padding:12px;margin:9px 0}.item-icon{width:38px;height:38px;background:#fff6e5;color:#b57c12;border-radius:10px;display:grid;place-items:center;font-size:18px;flex:none}.item-main{flex:1;min-width:0}.item-main b{display:block;font-size:13px}.item-main small{color:var(--muted);font-size:11px}.item-actions{display:flex;gap:6px}.mini{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 9px;font-size:11px}.mini.del{color:var(--red)}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}.tab{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 13px;font-size:12px;color:#647086}.tab.active{background:var(--navy);color:#fff;border-color:var(--navy)}.section{display:none}.section.active{display:block}.savebar{position:sticky;bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#101f3bf2;color:#fff;border-radius:15px;padding:12px 14px;margin-top:20px;box-shadow:0 8px 28px #101f3b33;backdrop-filter:blur(10px)}.savebar small{color:#d0d8e5;font-size:11px}.save-actions{display:flex;gap:8px}.save-actions .btn{font-size:12px}.toast{position:fixed;bottom:25px;left:25px;background:var(--navy);color:#fff;padding:13px 18px;border-radius:11px;z-index:50;display:none;font-size:13px;box-shadow:var(--shadow)}.toast.show{display:block}.help{background:#f7f9fc;border:1px solid var(--line);border-radius:10px;padding:11px 13px;color:var(--muted);font-size:11px;line-height:1.8;margin:10px 0 15px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.sidebar{display:flex;overflow:auto;gap:5px;padding:9px;border-left:0;border-bottom:1px solid var(--line);position:sticky;top:68px;z-index:8}.side-title{display:none}.navbtn{width:auto;white-space:nowrap;margin:0;padding:9px}.navbtn .ico{display:none}.main{padding:18px}.stats{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.top{padding:0 12px}.top-actions a{display:none}.main{padding:13px}.pagehead h1{font-size:20px}.stats{gap:7px}.stat{padding:11px}.stat b{font-size:20px}.stat small{font-size:9px}.panel{padding:14px}.grid2,.grid3{grid-template-columns:1fr}.savebar{align-items:flex-start;flex-direction:column}.save-actions{width:100%}.save-actions .btn{flex:1}.item{align-items:flex-start}.item-actions{flex-direction:column}}
+</style>
+</head>
+<body>
+<section id="loginScreen" class="login-wrap">
+ <form class="login" id="loginForm">
+  <div class="logo"><img src="mihra-logo.png" alt="مهره"><div><strong>مِهرة</strong><small>لوحة الإدارة</small></div></div>
+  <h1>تسجيل دخول الإدارة</h1><p class="muted">هذه الصفحة مخصصة للموظفين المخولين بإدارة موقع مِهرة.</p>
+  <div class="field"><label>اسم المستخدم</label><input id="username" autocomplete="username" required placeholder="اسم المستخدم"></div>
+  <div class="field"><label>كلمة المرور</label><input id="password" type="password" autocomplete="current-password" required placeholder="كلمة المرور"></div>
+  <button class="btn primary full" type="submit">دخول إلى لوحة الإدارة</button>
+  <p class="muted" id="loginError" style="color:#c54d4d"></p>
+ </form>
+</section>
+<div id="adminApp" class="app hidden">
+ <header class="top">
+  <div class="top-brand"><img src="mihra-logo.png" alt=""><span>مِهرة<small>نظام إدارة الموقع</small></span></div>
+  <div class="top-actions"><a href="/" target="_blank">عرض الموقع ↗</a><button id="logoutBtn">تسجيل الخروج</button></div>
+ </header>
+ <div class="layout">
+  <aside class="sidebar">
+   <div class="side-title">إدارة الموقع</div>
+   <button class="navbtn active" data-tab="dashboard"><span class="ico">⌂</span>الرئيسية</button>
+   <button class="navbtn" data-tab="home"><span class="ico">▣</span>الصفحة الرئيسية</button>
+   <button class="navbtn" data-tab="categories"><span class="ico">▦</span>الأقسام والتخصصات</button>
+   <button class="navbtn" data-tab="jobs"><span class="ico">▤</span>الوظائف</button>
+   <button class="navbtn" data-tab="urgent"><span class="ico">⚡</span>الطلبات العاجلة</button>
+   <button class="navbtn" data-tab="about"><span class="ico">ⓘ</span>من نحن والتواصل</button>
+   <button class="navbtn" data-tab="how"><span class="ico">☷</span>طريقة الاستخدام</button>
+  </aside>
+  <main class="main">
+   <div class="pagehead"><div><h1 id="pageTitle">نظرة عامة</h1><p id="pageDesc">إدارة محتوى موقع مِهرة من مكان واحد.</p></div><span class="status">● لوحة الإدارة</span></div>
+
+   <section class="section active" id="tab-dashboard">
+    <div class="stats">
+     <div class="stat"><small>الأقسام النشطة</small><b id="statCategories">—</b></div>
+     <div class="stat"><small>الوظائف المنشورة</small><b id="statJobs">—</b></div>
+     <div class="stat"><small>آخر حفظ</small><b id="statSaved" style="font-size:15px">—</b></div>
+    </div>
+    <div class="panel"><div class="panel-head"><div><h2>مرحباً بك في إدارة مِهرة</h2><p>من هنا يمكنك التحكم بمحتوى الموقع دون تعديل الأكواد.</p></div></div>
+     <div class="help">اختر القسم من القائمة الجانبية، عدّل المحتوى، ثم اضغط «حفظ التعديلات» لحفظ المسودة. بعد مراجعتها اضغط «تحديث ورفع الموقع» لنشرها عبر GitHub وRender.</div>
+     <div class="grid2">
+      <div class="item"><span class="item-icon">▦</span><div class="item-main"><b>إدارة الأقسام</b><small>أضف تخصصاً أو غيّر اسمه أو أخفه مؤقتاً.</small></div></div>
+      <div class="item"><span class="item-icon">▤</span><div class="item-main"><b>إدارة الوظائف</b><small>انشر الوظائف وعدّلها أو أوقف ظهورها.</small></div></div>
+      <div class="item"><span class="item-icon">✎</span><div class="item-main"><b>تحرير محتوى الموقع</b><small>غيّر العناوين والنصوص والروابط.</small></div></div>
+      <div class="item"><span class="item-icon">☁</span><div class="item-main"><b>النشر المباشر</b><small>ارفع آخر نسخة محفوظة إلى مستودع GitHub.</small></div></div>
+     </div>
+    </div>
+    <div class="panel"><h2>حالة الربط والنشر</h2><p class="muted" id="publishStatus">سيتم التحقق من إعدادات GitHub عند محاولة النشر.</p></div>
+   </section>
+
+   <section class="section" id="tab-home">
+    <div class="panel"><div class="panel-head"><div><h2>هوية الموقع ومحتوى الصفحة الرئيسية</h2><p>كل هذه النصوص تظهر للزوار في الواجهة العامة.</p></div></div>
+     <div class="grid2"><div class="field"><label>اسم العلامة التجارية</label><input id="brandName"></div><div class="field"><label>النص الصغير بجانب الشعار</label><input id="brandTagline"></div></div><div class="field"><label>مسار الشعار أو رابطه (اتركه كما هو إن لم ترد تغييره)</label><input id="brandLogo"></div><div class="grid2"><div class="field"><label>اللون الكحلي الأساسي</label><input id="colorNavy" type="color"></div><div class="field"><label>اللون الذهبي</label><input id="colorGold" type="color"></div></div><div class="field"><label>الشريط التعريفي الصغير</label><input id="homeEyebrow"></div>
+     <div class="field"><label>العنوان الرئيسي (يدعم HTML بسيطاً مثل سطر جديد و span)</label><textarea id="homeTitle"></textarea></div>
+     <div class="field"><label>الوصف أسفل العنوان</label><textarea id="homeDescription"></textarea></div>
+     <div class="grid2"><div class="field"><label>نص زر البحث</label><input id="searchButton"></div><div class="field"><label>نص حقل البحث</label><input id="searchPlaceholder"></div></div>
+     <div class="field"><label>عنوان أقسام الوظائف</label><input id="categoriesTitle"></div>
+     <div class="field"><label>وصف أقسام الوظائف</label><input id="categoriesSubtitle"></div>
+     <div class="field"><label>عنوان أحدث الوظائف</label><input id="latestTitle"></div>
+     <div class="field"><label>وصف أحدث الوظائف</label><input id="latestSubtitle"></div>
+     <div class="grid2"><label class="checkrow"><input type="checkbox" id="showLatest"> إظهار قسم أحدث الوظائف</label><label class="checkrow"><input type="checkbox" id="showHow"> إظهار قسم طريقة الاستخدام</label></div>
+    </div>
+   </section>
+
+   <section class="section" id="tab-categories">
+    <div class="panel"><div class="panel-head"><div><h2>الأقسام والتخصصات</h2><p>الأقسام التي تظهر في الصفحة الرئيسية وصفحة الوظائف.</p></div><button class="btn primary" id="addCategory">＋ إضافة قسم</button></div><div id="categoryList"></div></div>
+   </section>
+
+   <section class="section" id="tab-jobs">
+    <div class="panel"><div class="panel-head"><div><h2>الوظائف</h2><p>أضف فرص العمل وعدّل تفاصيلها وتحكم في ظهورها.</p></div><button class="btn primary" id="addJob">＋ إضافة وظيفة</button></div><div id="jobList"></div></div>
+    <div class="panel hidden" id="jobEditor"><div class="panel-head"><div><h2 id="jobEditorTitle">إضافة وظيفة</h2><p>أدخل بيانات الإعلان ثم احفظ.</p></div><button class="mini" id="cancelJob">إغلاق</button></div>
+     <input type="hidden" id="jobId">
+     <div class="grid2"><div class="field"><label>المسمى الوظيفي</label><input id="jobTitle"></div><div class="field"><label>اسم الشركة</label><input id="jobCompany"></div><div class="field"><label>المدينة</label><input id="jobCity"></div><div class="field"><label>نوع الدوام</label><select id="jobType"><option>دوام كامل</option><option>دوام جزئي</option><option>عن بُعد</option><option>عمل مؤقت</option><option>حسب الاتفاق</option></select></div><div class="field"><label>القسم</label><select id="jobCategory"></select></div><div class="field"><label>وسيلة التقديم / التواصل</label><input id="jobContact" placeholder="رابط أو بريد أو رقم رسمي"></div></div>
+     <div class="field"><label>وصف الوظيفة</label><textarea id="jobDescription"></textarea></div>
+     <div class="grid2"><label class="checkrow"><input type="checkbox" id="jobEnabled" checked> نشر الوظيفة على الموقع</label><label class="checkrow"><input type="checkbox" id="jobFeatured"> تمييز الوظيفة في الأحدث</label></div>
+     <button class="btn primary" id="saveJob">حفظ الوظيفة</button>
+    </div>
+   </section>
+
+   <section class="section" id="tab-urgent">
+    <div class="panel"><h2>قسم الطلبات العاجلة</h2><p class="muted">تحكم في ظهور مربع الخدمات العاجلة والنصوص المعروضة فيه.</p>
+     <label class="checkrow"><input type="checkbox" id="urgentEnabled"> إظهار قسم الطلب العاجل</label>
+     <div class="field"><label>العنوان</label><input id="urgentTitle"></div>
+     <div class="field"><label>الوصف</label><textarea id="urgentDescription"></textarea></div>
+     <div class="field"><label>نص الزر</label><input id="urgentButton"></div>
+    </div>
+   </section>
+
+   <section class="section" id="tab-about">
+    <div class="panel"><h2>من نحن</h2><p class="muted">النص الذي يظهر في نافذة «من نحن» في أسفل الموقع.</p>
+     <div class="field"><label>اسم المؤسسة / عنوان النبذة</label><input id="aboutTitle"></div>
+     <div class="field"><label>الفقرة الأولى</label><textarea id="aboutP0"></textarea></div>
+     <div class="field"><label>الفقرة الثانية</label><textarea id="aboutP1"></textarea></div>
+     <div class="field"><label>الفقرة الثالثة / الرسالة</label><textarea id="aboutP2"></textarea></div>
+    </div>
+    <div class="panel"><h2>بيانات الفوتر والتواصل</h2>
+     <div class="field"><label>نص حقوق النشر</label><input id="footerCopyright"></div>
+     <div class="field"><label>الوصف أسفل الموقع</label><input id="footerDescription"></div>
+     <div class="field"><label>عنوان التواصل</label><input id="contactLabel"></div>
+     <div class="field"><label>رابط إنستغرام</label><input id="instagram"></div>
+     <div class="field"><label>اسم الحساب</label><input id="instagramHandle"></div>
+    </div>
+   </section>
+
+   <section class="section" id="tab-how">
+    <div class="panel"><h2>قسم طريقة الاستخدام</h2><p class="muted">يمكن تعديل الخطوات الثلاث الظاهرة أسفل الصفحة الرئيسية.</p>
+     <div class="field"><label>عنوان القسم</label><input id="howTitle"></div><div class="field"><label>الوصف</label><input id="howSubtitle"></div>
+     <div id="howFields"></div>
+    </div>
+   </section>
+
+   <div class="savebar">
+    <div><b>إدارة محتوى مِهرة</b><br><small id="saveHint">احفظ المسودة أولاً ثم انشرها عند التأكد.</small></div>
+    <div class="save-actions"><button class="btn outline" id="saveDraft">حفظ التعديلات</button><button class="btn primary" id="publishBtn">☁ تحديث ورفع الموقع</button></div>
+   </div>
+  </main>
+ </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+let content=null,activeTab='dashboard';
+const $=id=>document.getElementById(id);
+const txt=(id,v)=>$(id).value=v??'';
+const val=id=>$(id).value;
+function toast(s){$('toast').textContent=s;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',3600)}
+async function api(url,opts={}){const r=await fetch(url,{...opts,headers:{'Content-Type':'application/json',...(opts.headers||{})}});let d={};try{d=await r.json()}catch{}if(!r.ok)throw new Error(d.error||'حدث خطأ في الاتصال');return d}
+function showApp(){ $('loginScreen').classList.add('hidden');$('adminApp').classList.remove('hidden'); }
+function showLogin(){ $('adminApp').classList.add('hidden');$('loginScreen').classList.remove('hidden'); }
+async function checkSession(){try{await api('/api/admin/me');showApp();await loadContent()}catch{showLogin()}}
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();$('loginError').textContent='';try{await api('/api/admin/login',{method:'POST',body:JSON.stringify({username:val('username'),password:val('password')})});showApp();await loadContent()}catch(err){$('loginError').textContent=err.message}});
+$('logoutBtn').onclick=async()=>{try{await api('/api/admin/logout',{method:'POST'})}catch{}showLogin()};
+document.querySelectorAll('.navbtn').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+function switchTab(tab){activeTab=tab;document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id==='tab-'+tab));const labels={dashboard:['نظرة عامة','إدارة محتوى موقع مِهرة من مكان واحد.'],home:['الصفحة الرئيسية','تحرير العناوين والنصوص والأقسام الظاهرة للزوار.'],categories:['الأقسام والتخصصات','إضافة وتعديل وترتيب مجالات الوظائف.'],jobs:['إدارة الوظائف','إضافة فرص العمل وتحديثها والتحكم في ظهورها.'],urgent:['الطلبات العاجلة','إدارة مربع طلب الخدمات المهنية العاجلة.'],about:['من نحن والتواصل','تحديث نبذة المؤسسة وروابط التواصل.'],how:['طريقة الاستخدام','تعديل خطوات استخدام الموقع.']};$('pageTitle').textContent=labels[tab][0];$('pageDesc').textContent=labels[tab][1]}
+async function loadContent(){content=await api('/api/admin/content');fillForms();renderCategories();renderJobs();$('statCategories').textContent=content.categories.filter(x=>x.enabled!==false).length;$('statJobs').textContent=content.jobs.filter(x=>x.enabled!==false).length;$('statSaved').textContent='جاهز';$('publishStatus').textContent='تم تحميل المحتوى الحالي. عند النشر سيُرسل ملف المحتوى إلى GitHub.'}
+function fillForms(){
+ const h=content.home,u=content.urgent,a=content.about,f=content.footer;
+ txt('brandName',content.brand.name);txt('brandTagline',content.brand.tagline);txt('brandLogo',content.brand.logo);txt('colorNavy',content.settings?.navy||'#101F3B');txt('colorGold',content.settings?.gold||'#F4B942');
+ ['homeEyebrow','homeTitle','homeDescription','searchButton','searchPlaceholder','categoriesTitle','categoriesSubtitle','latestTitle','latestSubtitle'].forEach(k=>txt(k,h[k]));
+ $('showLatest').checked=!!h.showLatest;$('showHow').checked=!!h.showHow;
+ ['urgentTitle','urgentDescription','urgentButton'].forEach(k=>txt(k,u[k]));$('urgentEnabled').checked=!!u.enabled;
+ txt('aboutTitle',a.title);for(let i=0;i<3;i++)txt('aboutP'+i,a.paragraphs[i]||'');
+ ['footerCopyright','footerDescription','contactLabel'].forEach(k=>txt(k,f[k]));txt('instagram',f.instagram);txt('instagramHandle',f.instagramHandle);
+ txt('howTitle',h.howTitle);txt('howSubtitle',h.howSubtitle);
+ $('howFields').innerHTML=(content.how||[]).map((x,i)=>`<div class="grid2"><div class="field"><label>عنوان الخطوة ${i+1}</label><input id="howT${i}" value="${escapeAttr(x.title)}"></div><div class="field"><label>شرح الخطوة ${i+1}</label><input id="howD${i}" value="${escapeAttr(x.description)}"></div></div>`).join('');
+}
+function escapeAttr(s){return String(s??'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}
+function collectForms(){
+ const h=content.home,u=content.urgent,a=content.about,f=content.footer;
+ content.brand.name=val('brandName');content.brand.tagline=val('brandTagline');content.brand.logo=val('brandLogo');content.settings=content.settings||{};content.settings.navy=val('colorNavy');content.settings.gold=val('colorGold');
+ ['homeEyebrow','homeTitle','homeDescription','searchButton','searchPlaceholder','categoriesTitle','categoriesSubtitle','latestTitle','latestSubtitle'].forEach(k=>h[k]=val(k));
+ h.showLatest=$('showLatest').checked;h.showHow=$('showHow').checked;
+ u.enabled=$('urgentEnabled').checked;['urgentTitle','urgentDescription','urgentButton'].forEach(k=>u[k]=val(k));
+ a.title=val('aboutTitle');a.paragraphs=[val('aboutP0'),val('aboutP1'),val('aboutP2')];
+ ['footerCopyright','footerDescription','contactLabel'].forEach(k=>f[k]=val(k));f.instagram=val('instagram');f.instagramHandle=val('instagramHandle');
+ h.howTitle=val('howTitle');h.howSubtitle=val('howSubtitle');
+ content.how=(content.how||[]).map((x,i)=>({title:$('howT'+i)?.value??x.title,description:$('howD'+i)?.value??x.description}));
+}
+function renderCategories(){
+ $('categoryList').innerHTML=content.categories.map((c,i)=>`<div class="item"><span class="item-icon">${escapeAttr(c.icon)}</span><div class="item-main"><b>${escapeAttr(c.name)}</b><small>${escapeAttr(c.description||'')} · ${c.enabled===false?'مخفي':'ظاهر'}</small></div><div class="item-actions"><button class="mini" onclick="editCategory(${i})">تعديل</button><button class="mini del" onclick="deleteCategory(${i})">حذف</button></div></div>`).join('')||'<p class="muted">لا توجد أقسام بعد.</p>';
+}
+function editCategory(i){const c=i===-1?{id:'cat-'+Date.now(),name:'',description:'',icon:'▦',enabled:true}:content.categories[i];const name=prompt('اسم القسم:',c.name);if(name===null)return;if(!name.trim())return toast('اسم القسم مطلوب');const desc=prompt('وصف قصير:',c.description||'')??c.description;const icon=prompt('الرمز أو الأيقونة النصية:',c.icon||'•')??c.icon;if(i===-1)content.categories.push({...c,name:name.trim(),description:desc,icon});else content.categories[i]={...c,name:name.trim(),description:desc,icon};renderCategories()}
+function deleteCategory(i){if(!confirm('هل تريد حذف هذا القسم؟'))return;content.categories.splice(i,1);renderCategories()}
+$('addCategory').onclick=()=>editCategory(-1);
+function renderJobs(){$('jobList').innerHTML=content.jobs.map((j,i)=>`<div class="item"><span class="item-icon">▤</span><div class="item-main"><b>${escapeAttr(j.title)}</b><small>${escapeAttr(j.company)} · ${escapeAttr(j.category)} · ${j.enabled===false?'متوقفة':'منشورة'}</small></div><div class="item-actions"><button class="mini" onclick="editJob(${i})">تعديل</button><button class="mini del" onclick="deleteJob(${i})">حذف</button></div></div>`).join('')||'<p class="muted">لا توجد وظائف مضافة.</p>'}
+function editJob(i){const j=i===-1?{id:'job-'+Date.now(),title:'',company:'',city:'',type:'دوام كامل',category:content.categories[0]?.name||'',description:'',contact:'',enabled:true,featured:false}:content.jobs[i];$('jobEditor').classList.remove('hidden');$('jobEditorTitle').textContent=i===-1?'إضافة وظيفة':'تعديل وظيفة';txt('jobId',j.id);txt('jobTitle',j.title);txt('jobCompany',j.company);txt('jobCity',j.city);txt('jobType',j.type);txt('jobContact',j.contact);txt('jobDescription',j.description);$('jobEnabled').checked=j.enabled!==false;$('jobFeatured').checked=!!j.featured;$('jobCategory').innerHTML=content.categories.map(c=>`<option>${escapeAttr(c.name)}</option>`).join('');txt('jobCategory',j.category);$('jobEditor').scrollIntoView({behavior:'smooth',block:'start'});$('saveJob').dataset.index=i}
+$('addJob').onclick=()=>editJob(-1);$('cancelJob').onclick=()=>$('jobEditor').classList.add('hidden');
+$('saveJob').onclick=()=>{const j={id:val('jobId')||'job-'+Date.now(),title:val('jobTitle').trim(),company:val('jobCompany').trim(),city:val('jobCity').trim(),type:val('jobType'),category:val('jobCategory'),description:val('jobDescription'),contact:val('jobContact'),enabled:$('jobEnabled').checked,featured:$('jobFeatured').checked};if(!j.title||!j.company||!j.city)return toast('أدخل المسمى الوظيفي واسم الشركة والمدينة');const i=Number($('saveJob').dataset.index);if(i===-1)content.jobs.unshift(j);else content.jobs[i]=j;renderJobs();$('jobEditor').classList.add('hidden');toast('تم تحديث بيانات الوظيفة في المسودة')};
+function deleteJob(i){if(!confirm('هل تريد حذف هذه الوظيفة؟'))return;content.jobs.splice(i,1);renderJobs()}
+$('saveDraft').onclick=saveDraft;
+async function saveDraft(){try{collectForms();await api('/api/admin/content',{method:'PUT',body:JSON.stringify(content)});$('statSaved').textContent=new Date().toLocaleTimeString('ar',{hour:'2-digit',minute:'2-digit'});toast('تم حفظ التعديلات على الخادم كمسودة.')}catch(e){toast(e.message)}}
+$('publishBtn').onclick=async()=>{if(!confirm('سيتم رفع ملف المحتوى إلى GitHub، وقد يبدأ Render بنشر نسخة جديدة. هل تريد المتابعة؟'))return;try{collectForms();$('publishBtn').disabled=true;$('publishBtn').textContent='جارٍ الرفع...';await api('/api/admin/content',{method:'PUT',body:JSON.stringify(content)});const r=await api('/api/admin/publish',{method:'POST'});$('publishStatus').textContent=r.message||'تم إرسال التحديث إلى GitHub.';toast(r.message||'تم رفع التحديث بنجاح');}catch(e){toast(e.message)}finally{$('publishBtn').disabled=false;$('publishBtn').textContent='☁ تحديث ورفع الموقع'}};
+checkSession();
+</script>
+</body></html>
