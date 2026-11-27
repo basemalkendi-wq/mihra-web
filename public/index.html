@@ -152,7 +152,22 @@
 </div></div>
 <div class="toast" id="toast" role="status"></div>
 
-<script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+import { getFirestore, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCIs30TN4T6XaEYPeNj0f9yN9Fwq7HZEs0",
+  authDomain: "mihra-platform.firebaseapp.com",
+  projectId: "mihra-platform",
+  storageBucket: "mihra-platform.firebasestorage.app",
+  messagingSenderId: "395496319226",
+  appId: "1:395496319226:web:06de5ae958e7948dbd0143"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
 let siteData = null;
 let jobs = [];
 let categories = [];
@@ -162,27 +177,15 @@ function esc(s) {
   return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
 
-async function initSite() {
-  try {
-    const res = await fetch('/api/content?t=' + Date.now(), { cache: 'no-store' });
-    if (!res.ok) throw new Error('Failed to load content');
-    siteData = await res.json();
-    applySiteContent(siteData);
-  } catch (err) {
-    console.error('Error loading site content:', err);
-  }
-}
-
 function applySiteContent(data) {
   if (!data) return;
+  siteData = data;
 
-  // 1. الألوان الأساسية
   if (data.settings) {
     if (data.settings.navy) document.documentElement.style.setProperty('--navy', data.settings.navy);
     if (data.settings.gold) document.documentElement.style.setProperty('--gold', data.settings.gold);
   }
 
-  // 2. العلامة التجارية والشعار
   if (data.brand) {
     document.getElementById('uiBrandName').textContent = data.brand.name || 'مِهرة';
     document.getElementById('uiBrandTagline').textContent = data.brand.tagline || 'MIHRA';
@@ -190,7 +193,6 @@ function applySiteContent(data) {
     document.title = `${data.brand.name || 'مِهرة'} | ${data.brand.tagline || 'فرصتك تبدأ من هنا'}`;
   }
 
-  // 3. محتوى الصفحة الرئيسية
   if (data.home) {
     const h = data.home;
     document.getElementById('uiHomeEyebrow').textContent = h.homeEyebrow || '';
@@ -209,7 +211,6 @@ function applySiteContent(data) {
     document.getElementById('how').classList.toggle('hidden', h.showHow === false);
   }
 
-  // 4. قسم الطلبات العاجلة
   if (data.urgent) {
     document.getElementById('urgentSection').classList.toggle('hidden', data.urgent.enabled === false);
     document.getElementById('uiUrgentTitle').textContent = data.urgent.title || '';
@@ -217,7 +218,6 @@ function applySiteContent(data) {
     document.getElementById('uiUrgentButton').textContent = data.urgent.button || 'أرسل طلباً عاجلاً';
   }
 
-  // 5. من نحن والفوتر
   if (data.about) {
     const paragraphs = (data.about.paragraphs || []).filter(Boolean).map(p => `<p>${esc(p)}</p>`).join('');
     document.getElementById('uiAboutBody').innerHTML = `<strong style="color:#d99a1c">${esc(data.about.title || '')}</strong>${paragraphs}`;
@@ -232,14 +232,12 @@ function applySiteContent(data) {
     if (data.footer.instagramHandle) ig.title = data.footer.instagramHandle;
   }
 
-  // 6. طريقة الاستخدام
   if (Array.isArray(data.how)) {
     document.getElementById('howGrid').innerHTML = data.how.map(step =>
       `<div class="how-card"><b>${esc(step.title)}</b><p>${esc(step.description)}</p></div>`
     ).join('');
   }
 
-  // 7. الأقسام والتخصصات
   categories = (data.categories || []).filter(c => c.enabled !== false);
   document.getElementById('categoryGrid').innerHTML = categories.map(c =>
     `<button class="category" onclick="openCategory('${esc(c.name)}')"><span class="cat-icon">${esc(c.icon || '▦')}</span><strong>${esc(c.name)}</strong><small>${esc(c.description || '')}</small></button>`
@@ -247,7 +245,6 @@ function applySiteContent(data) {
 
   document.getElementById('modalCategorySelect').innerHTML = '<option value="">اختر المجال</option>' + categories.map(c => `<option>${esc(c.name)}</option>`).join('');
 
-  // 8. الوظائف
   jobs = (data.jobs || []).filter(j => j.enabled !== false);
   const cities = [...new Set(jobs.map(j => j.city).filter(Boolean))];
   document.getElementById('jobsCity').innerHTML = '<option value="">كل المدن</option>' + cities.map(city => `<option>${esc(city)}</option>`).join('');
@@ -255,6 +252,19 @@ function applySiteContent(data) {
   renderLatest();
   renderJobs();
 }
+
+// الاستماع اللحظي المباشر من Firestore: أي تعديل في الإدارة يظهر فوراً في جزء من الثانية بدون تحديث الصفحة
+onSnapshot(doc(db, "mihra", "content"), (snap) => {
+  if (snap.exists()) {
+    applySiteContent(snap.data());
+  } else {
+    // تحميل النسخة الأولية من الخادم في حال لم يتم النشر من لوحة الإدارة بعد
+    fetch('/api/content').then(r => r.json()).then(applySiteContent).catch(() => {});
+  }
+}, (err) => {
+  console.error("Firestore listener error:", err);
+  fetch('/api/content').then(r => r.json()).then(applySiteContent).catch(() => {});
+});
 
 function jobCard(j) {
   return `<article class="job">
@@ -278,13 +288,13 @@ function renderLatest() {
   document.getElementById('latestJobs').innerHTML = list.length ? list.map(jobCard).join('') : '<div class="empty">لا توجد وظائف منشورة حالياً.</div>';
 }
 
-function showHome() {
+window.showHome = function() {
   document.getElementById('homeView').classList.remove('hidden');
   document.getElementById('jobsView').classList.remove('active');
   window.scrollTo({ top: 0, behavior: 'smooth' });
-}
+};
 
-function showJobs() {
+window.showJobs = function() {
   activeCategory = '';
   document.getElementById('jobsTitle').textContent = 'جميع الوظائف';
   document.getElementById('jobsSub').textContent = 'تصفح الوظائف حسب المجال أو ابحث عن وظيفة بالاسم.';
@@ -294,9 +304,9 @@ function showJobs() {
   document.getElementById('jobsView').classList.add('active');
   renderJobs();
   window.scrollTo({ top: 0, behavior: 'smooth' });
-}
+};
 
-function openCategory(category) {
+window.openCategory = function(category) {
   activeCategory = category;
   document.getElementById('jobsTitle').textContent = category;
   document.getElementById('jobsSub').textContent = 'الوظائف المنشورة ضمن هذا المجال.';
@@ -306,9 +316,9 @@ function openCategory(category) {
   document.getElementById('jobsView').classList.add('active');
   renderJobs();
   window.scrollTo({ top: 0, behavior: 'smooth' });
-}
+};
 
-function renderJobs() {
+window.renderJobs = function() {
   const q = (document.getElementById('jobsSearch').value || '').trim().toLowerCase();
   const city = document.getElementById('jobsCity').value;
   const filtered = jobs.filter(j =>
@@ -319,25 +329,25 @@ function renderJobs() {
   document.getElementById('jobsResults').innerHTML = filtered.length
     ? filtered.map(jobCard).join('')
     : '<div class="empty">لا توجد وظائف مطابقة حالياً. جرّب مجالاً أو مدينة أخرى.</div>';
-}
+};
 
-function resetJobs() {
+window.resetJobs = function() {
   activeCategory = '';
   document.getElementById('jobsTitle').textContent = 'جميع الوظائف';
   document.getElementById('jobsSub').textContent = 'تصفح الوظائف حسب المجال أو ابحث عن وظيفة بالاسم.';
   document.getElementById('jobsSearch').value = '';
   document.getElementById('jobsCity').value = '';
   renderJobs();
-}
+};
 
-function searchJobs(e) {
+window.searchJobs = function(e) {
   e.preventDefault();
   showJobs();
   document.getElementById('jobsSearch').value = document.getElementById('mainSearch').value;
   renderJobs();
-}
+};
 
-function showJob(id) {
+window.showJob = function(id) {
   const j = jobs.find(x => String(x.id) === String(id));
   if (!j) return;
   document.getElementById('jobModalTitle').textContent = j.title;
@@ -355,38 +365,35 @@ function showJob(id) {
     ${contactHtml}
     <button class="btn btn-primary" style="width:100%" onclick="closeModal('jobModal')">حسناً</button>`;
   openModal('jobModal');
-}
+};
 
-function openModal(id) { document.getElementById(id).classList.add('open'); }
-function closeModal(id) { document.getElementById(id).classList.remove('open'); }
-function backdropClose(e, id) { if (e.target.id === id) closeModal(id); }
-function submitDemo(e, label) {
+window.openModal = function(id) { document.getElementById(id).classList.add('open'); };
+window.closeModal = function(id) { document.getElementById(id).classList.remove('open'); };
+window.backdropClose = function(e, id) { if (e.target.id === id) closeModal(id); };
+window.submitDemo = function(e, label) {
   e.preventDefault();
   closeModal(e.target.closest('.modal-backdrop').id);
   e.target.reset();
   toast('تم استلام ' + label + ' بنجاح.');
-}
-function toast(msg) {
+};
+window.toast = function(msg) {
   const el = document.getElementById('toast');
   el.textContent = msg;
   el.classList.add('show');
   setTimeout(() => el.classList.remove('show'), 3500);
-}
-function toggleTheme() {
+};
+window.toggleTheme = function() {
   document.documentElement.classList.toggle('dark');
   const d = document.documentElement.classList.contains('dark');
   localStorage.setItem('mihra-theme', d ? 'dark' : 'light');
   document.getElementById('themeIcon').textContent = d ? '☀' : '☾';
-}
-function toggleMobileMenu() { document.getElementById('mobileMenu').classList.toggle('hidden'); }
+};
+window.toggleMobileMenu = function() { document.getElementById('mobileMenu').classList.toggle('hidden'); };
 
-(function() {
-  if (localStorage.getItem('mihra-theme') === 'dark') {
-    document.documentElement.classList.add('dark');
-    document.getElementById('themeIcon').textContent = '☀';
-  }
-  initSite();
-})();
+if (localStorage.getItem('mihra-theme') === 'dark') {
+  document.documentElement.classList.add('dark');
+  document.getElementById('themeIcon').textContent = '☀';
+}
 </script>
 </body>
 </html>
