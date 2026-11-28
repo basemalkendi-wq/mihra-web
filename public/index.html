@@ -33,7 +33,7 @@
   </nav>
   <div class="actions">
    <button class="iconbtn" onclick="toggleTheme()" aria-label="تغيير الوضع"><span id="themeIcon">☾</span></button>
-   <button class="btn btn-primary" onclick="openModal('companyModal')">أعلن عن وظيفة</button>
+   <button class="btn btn-primary" onclick="openCompanyModal()">أعلن عن وظيفة</button>
    <button class="iconbtn menu" onclick="toggleMobileMenu()" aria-label="فتح القائمة">☰</button>
   </div>
  </div>
@@ -129,7 +129,7 @@
 <div class="modal-backdrop" id="urgentModal" onclick="backdropClose(event,'urgentModal')"><div class="modal">
  <div class="modal-head"><h2>طلب خدمة عاجلة</h2><button class="close" onclick="closeModal('urgentModal')">×</button></div>
  <div id="urgentFormWrap">
-  <div class="notice">🔒 خصوصيتك محمية: بياناتك تصل لإدارة مِهرة فقط لربطك بأقرب فني معتمد، ولا تُنشر للعامة. اكتب الحي أو المنطقة التقريبية فقط.</div>
+  <div class="notice">🔒 خصوصيتك محمية: بياناتك تصل لإدارة مِهرة فقط، ولا تُنشر للعامة. اكتب الحي أو المنطقة التقريبية فقط.</div>
   <form id="urgentForm" onsubmit="submitUrgentRequest(event)">
    <div class="field"><label>ما الخدمة التي تحتاجها؟</label><select id="urgService" required><option value="">اختر الخدمة</option><option>كهربائي</option><option>سباك</option><option>فني تكييف وتبريد</option><option>نجار</option><option>فني صيانة عامة</option><option>فني شبكات وإنترنت</option><option>خدمة مهنية أخرى</option></select></div>
    <div class="field"><label>المدينة / المنطقة التقريبية</label><input id="urgLocation" required placeholder="مثال: صنعاء - حدة"></div>
@@ -144,10 +144,10 @@
    <div style="font-weight:700;color:var(--green)">✓ تم استلام طلبك العاجل بنجاح</div>
    <div style="font-size:12px;color:var(--muted);margin-top:4px">رقم التذكرة المرجعي الخاص بطلبك:</div>
    <div class="ticket-code" id="urgTicketDisplay">REQ-0000</div>
-   <div style="font-size:12px;color:var(--muted)">احتفظ بهذا الرقم للمتابعة؛ سيتواصل معك فريق مِهرة لترشيح الفني المناسب.</div>
+   <div style="font-size:12px;color:var(--muted)">احتفظ بهذا الرقم للمتابعة.</div>
   </div>
   <div style="display:flex;gap:8px;margin-top:12px">
-   <button class="btn btn-outline" style="flex:1" onclick="copyTicketCode()">نسخ رقم التذكرة</button>
+   <button class="btn btn-outline" style="flex:1" onclick="copyTicketCode('urgTicketDisplay')">نسخ رقم التذكرة</button>
    <button class="btn btn-primary" style="flex:1" onclick="closeModal('urgentModal')">إغلاق</button>
   </div>
  </div>
@@ -155,15 +155,31 @@
 
 <div class="modal-backdrop" id="companyModal" onclick="backdropClose(event,'companyModal')"><div class="modal">
  <div class="modal-head"><h2>أعلن عن وظيفة</h2><button class="close" onclick="closeModal('companyModal')">×</button></div>
- <div class="notice">لإضافة وظيفة رسمية في الموقع، تواصل معنا أو استخدم لوحة الإدارة.</div>
- <form onsubmit="submitDemo(event,'إعلان الوظيفة')">
-  <div class="field"><label>المسمى الوظيفي</label><input required placeholder="مثال: محاسب"></div>
-  <div class="field"><label>اسم الشركة أو جهة العمل</label><input required placeholder="اسم المؤسسة"></div>
-  <div class="field"><label>مجال الوظيفة</label><select id="modalCategorySelect" required></select></div>
-  <div class="field"><label>المدينة</label><input required placeholder="المدينة"></div>
-  <div class="field"><label>طريقة التواصل للتقديم</label><input required placeholder="بريد إلكتروني أو رقم هاتف"></div>
-  <button class="btn btn-primary" style="width:100%">متابعة</button>
- </form>
+ <div id="companyFormWrap">
+  <div class="notice">أدخل تفاصيل الشاغر الوظيفي وسيصل مباشرة إلى فريق مِهرة لمراجعته ونشره في الموقع فوراً.</div>
+  <form id="companyForm" onsubmit="submitJobProposal(event)">
+   <div class="field"><label>المسمى الوظيفي</label><input id="subJobTitle" required placeholder="مثال: محاسب مالي"></div>
+   <div class="field"><label>اسم الشركة أو جهة العمل</label><input id="subJobCompany" required placeholder="اسم المؤسسة أو الشركة"></div>
+   <div class="field"><label>مجال الوظيفة</label><select id="modalCategorySelect" required></select></div>
+   <div class="field"><label>المدينة</label><input id="subJobCity" required placeholder="مثال: صنعاء"></div>
+   <div class="field"><label>نوع الدوام</label><select id="subJobType"><option>دوام كامل</option><option>دوام جزئي</option><option>عن بُعد</option><option>عمل مؤقت</option><option>حسب الاتفاق</option></select></div>
+   <div class="field"><label>وصف مختصر للمهام والشروط</label><textarea id="subJobDesc" required placeholder="اذكر المؤهلات المطلوبة وساعات العمل..."></textarea></div>
+   <div class="field"><label>وسيلة التواصل للتقديم (تظهر للمتقدمين بعد الاعتماد)</label><input id="subJobContact" required placeholder="بريد إلكتروني أو رقم واتساب للتقديم"></div>
+   <button class="btn btn-primary" id="subJobBtn" style="width:100%">إرسال إعلان الوظيفة للاعتماد</button>
+  </form>
+ </div>
+ <div id="companySuccessWrap" class="hidden">
+  <div class="ticket-box">
+   <div style="font-weight:700;color:var(--green)">✓ تم استلام إعلان الوظيفة بنجاح</div>
+   <div style="font-size:12px;color:var(--muted);margin-top:4px">رقم المراجعة الخاص بإعلانكم:</div>
+   <div class="ticket-code" id="jobTicketDisplay">JOB-0000</div>
+   <div style="font-size:12px;color:var(--muted)">سيتم مراجعة الإعلان ونشره في قسم الوظائف قريباً.</div>
+  </div>
+  <div style="display:flex;gap:8px;margin-top:12px">
+   <button class="btn btn-outline" style="flex:1" onclick="copyTicketCode('jobTicketDisplay')">نسخ رقم المراجعة</button>
+   <button class="btn btn-primary" style="flex:1" onclick="closeModal('companyModal')">إغلاق</button>
+  </div>
+ </div>
 </div></div>
 <div class="toast" id="toast" role="status"></div>
 
@@ -193,19 +209,16 @@ function esc(s) {
 
 function applySiteContent(data) {
   if (!data) return;
-
   if (data.settings) {
     if (data.settings.navy) document.documentElement.style.setProperty('--navy', data.settings.navy);
     if (data.settings.gold) document.documentElement.style.setProperty('--gold', data.settings.gold);
   }
-
   if (data.brand) {
     document.getElementById('uiBrandName').textContent = data.brand.name || 'مِهرة';
     document.getElementById('uiBrandTagline').textContent = data.brand.tagline || 'MIHRA';
     if (data.brand.logo) document.getElementById('uiBrandLogo').src = data.brand.logo;
     document.title = `${data.brand.name || 'مِهرة'} | ${data.brand.tagline || 'فرصتك تبدأ من هنا'}`;
   }
-
   if (data.home) {
     const h = data.home;
     document.getElementById('uiHomeEyebrow').textContent = h.homeEyebrow || '';
@@ -219,23 +232,19 @@ function applySiteContent(data) {
     document.getElementById('uiLatestSubtitle').textContent = h.latestSubtitle || '';
     document.getElementById('uiHowTitle').textContent = h.howTitle || '';
     document.getElementById('uiHowSubtitle').textContent = h.howSubtitle || '';
-
     document.getElementById('latestSection').classList.toggle('hidden', h.showLatest === false);
     document.getElementById('how').classList.toggle('hidden', h.showHow === false);
   }
-
   if (data.urgent) {
     document.getElementById('urgentSection').classList.toggle('hidden', data.urgent.enabled === false);
     document.getElementById('uiUrgentTitle').textContent = data.urgent.title || '';
     document.getElementById('uiUrgentDescription').textContent = data.urgent.description || '';
     document.getElementById('uiUrgentButton').textContent = data.urgent.button || 'أرسل طلباً عاجلاً';
   }
-
   if (data.about) {
     const paragraphs = (data.about.paragraphs || []).filter(Boolean).map(p => `<p>${esc(p)}</p>`).join('');
     document.getElementById('uiAboutBody').innerHTML = `<strong style="color:#d99a1c">${esc(data.about.title || '')}</strong>${paragraphs}`;
   }
-
   if (data.footer) {
     document.getElementById('uiFooterCopyright').textContent = data.footer.copyright || '';
     document.getElementById('uiFooterDescription').textContent = data.footer.description || '';
@@ -244,13 +253,11 @@ function applySiteContent(data) {
     if (data.footer.instagram) ig.href = data.footer.instagram;
     if (data.footer.instagramHandle) ig.title = data.footer.instagramHandle;
   }
-
   if (Array.isArray(data.how)) {
     document.getElementById('howGrid').innerHTML = data.how.map(step =>
       `<div class="how-card"><b>${esc(step.title)}</b><p>${esc(step.description)}</p></div>`
     ).join('');
   }
-
   categories = (data.categories || []).filter(c => c.enabled !== false);
   document.getElementById('categoryGrid').innerHTML = categories.map(c =>
     `<button class="category" onclick="openCategory('${esc(c.name)}')"><span class="cat-icon">${esc(c.icon || '▦')}</span><strong>${esc(c.name)}</strong><small>${esc(c.description || '')}</small></button>`
@@ -267,11 +274,8 @@ function applySiteContent(data) {
 }
 
 onSnapshot(doc(db, "mihra", "content"), (snap) => {
-  if (snap.exists()) {
-    applySiteContent(snap.data());
-  } else {
-    fetch('/api/content').then(r => r.json()).then(applySiteContent).catch(() => {});
-  }
+  if (snap.exists()) applySiteContent(snap.data());
+  else fetch('/api/content').then(r => r.json()).then(applySiteContent).catch(() => {});
 }, () => {
   fetch('/api/content').then(r => r.json()).then(applySiteContent).catch(() => {});
 });
@@ -280,6 +284,12 @@ window.openUrgentModal = function() {
   document.getElementById('urgentFormWrap').classList.remove('hidden');
   document.getElementById('urgentSuccessWrap').classList.add('hidden');
   openModal('urgentModal');
+};
+
+window.openCompanyModal = function() {
+  document.getElementById('companyFormWrap').classList.remove('hidden');
+  document.getElementById('companySuccessWrap').classList.add('hidden');
+  openModal('companyModal');
 };
 
 window.submitUrgentRequest = async function(e) {
@@ -297,7 +307,6 @@ window.submitUrgentRequest = async function(e) {
     createdAt: serverTimestamp(),
     createdAtText: new Date().toLocaleString('ar-YE')
   };
-
   try {
     btn.disabled = true;
     btn.textContent = 'جارٍ إرسال الطلب...';
@@ -309,17 +318,50 @@ window.submitUrgentRequest = async function(e) {
     toast('تم إرسال طلبك العاجل بنجاح برقم ' + ticket);
   } catch (err) {
     toast('تعذر إرسال الطلب حالياً. تأكد من الاتصال بالإنترنت.');
-    console.error(err);
   } finally {
     btn.disabled = false;
     btn.textContent = 'إرسال الطلب العاجل الآن';
   }
 };
 
-window.copyTicketCode = function() {
-  const code = document.getElementById('urgTicketDisplay').textContent;
+window.submitJobProposal = async function(e) {
+  e.preventDefault();
+  const btn = document.getElementById('subJobBtn');
+  const refCode = 'JOB-' + Math.floor(1000 + Math.random() * 9000);
+  const payload = {
+    refCode,
+    title: document.getElementById('subJobTitle').value.trim(),
+    company: document.getElementById('subJobCompany').value.trim(),
+    category: document.getElementById('modalCategorySelect').value,
+    city: document.getElementById('subJobCity').value.trim(),
+    type: document.getElementById('subJobType').value,
+    description: document.getElementById('subJobDesc').value.trim(),
+    contact: document.getElementById('subJobContact').value.trim(),
+    status: 'بانتظار المراجعة',
+    createdAt: serverTimestamp(),
+    createdAtText: new Date().toLocaleString('ar-YE')
+  };
+  try {
+    btn.disabled = true;
+    btn.textContent = 'جارٍ إرسال الإعلان...';
+    await addDoc(collection(db, "job_submissions"), payload);
+    document.getElementById('companyForm').reset();
+    document.getElementById('jobTicketDisplay').textContent = refCode;
+    document.getElementById('companyFormWrap').classList.add('hidden');
+    document.getElementById('companySuccessWrap').classList.remove('hidden');
+    toast('تم إرسال إعلان الوظيفة للمراجعة برقم ' + refCode);
+  } catch (err) {
+    toast('تعذر إرسال الإعلان حالياً. تأكد من الاتصال بالإنترنت.');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'إرسال إعلان الوظيفة للاعتماد';
+  }
+};
+
+window.copyTicketCode = function(elId) {
+  const code = document.getElementById(elId).textContent;
   navigator.clipboard?.writeText(code);
-  toast('تم نسخ رقم التذكرة: ' + code);
+  toast('تم نسخ الرقم المرجعي: ' + code);
 };
 
 function jobCard(j) {
@@ -426,12 +468,6 @@ window.showJob = function(id) {
 window.openModal = function(id) { document.getElementById(id).classList.add('open'); };
 window.closeModal = function(id) { document.getElementById(id).classList.remove('open'); };
 window.backdropClose = function(e, id) { if (e.target.id === id) closeModal(id); };
-window.submitDemo = function(e, label) {
-  e.preventDefault();
-  closeModal(e.target.closest('.modal-backdrop').id);
-  e.target.reset();
-  toast('تم استلام ' + label + ' بنجاح.');
-};
 window.toast = function(msg) {
   const el = document.getElementById('toast');
   el.textContent = msg;
