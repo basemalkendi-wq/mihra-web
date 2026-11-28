@@ -12,7 +12,7 @@
 <style>
 :root{--navy:#101f3b;--navy2:#1b3154;--gold:#f4b942;--gold2:#e9aa2b;--bg:#fff;--soft:#f6f8fb;--card:#fff;--text:#17243a;--muted:#718096;--line:#e7ebf1;--green:#16865b;--shadow:0 8px 28px rgba(16,31,59,.07)}
 .dark{--bg:#0d1729;--soft:#121f34;--card:#17253c;--text:#f4f7fb;--muted:#aab6c8;--line:#2a3a53;--shadow:0 8px 28px rgba(0,0,0,.18)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:'IBM Plex Sans Arabic',sans-serif;-webkit-font-smoothing:antialiased}button,input,select,textarea{font:inherit}button,a{-webkit-tap-highlight-color:transparent}button{cursor:pointer}a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 36px));margin:auto}.topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--navy);font-size:20px}.dark .brand{color:#fff}.brand img{width:42px;height:42px;object-fit:contain;background:var(--navy);border-radius:12px;padding:5px}.brand small{font:600 10px Arial;color:var(--muted);display:block;letter-spacing:1px}.navlinks{display:flex;align-items:center;gap:24px;font-size:14px;color:var(--muted)}.navlinks a:hover,.navlinks a.active{color:var(--navy);font-weight:700}.dark .navlinks a:hover,.dark .navlinks a.active{color:var(--gold)}.actions{display:flex;align-items:center;gap:9px}.iconbtn{width:40px;height:40px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--text);display:grid;place-items:center}.btn{border:0;border-radius:12px;padding:11px 17px;font-weight:700;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.18s}.btn-primary{background:var(--gold);color:var(--navy)}.btn-primary:hover{background:var(--gold2);transform:translateY(-1px)}.btn-dark{background:var(--navy);color:white}.btn-outline{background:var(--card);border:1px solid var(--line);color:var(--text)}.menu{display:none}.hero{padding:62px 0 38px;background:linear-gradient(180deg,var(--soft),var(--bg) 88%)}.hero-inner{max-width:800px;margin:auto;text-align:center}.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:30px;padding:7px 13px;color:var(--muted);font-size:12px;font-weight:600}.dot{width:8px;height:8px;border-radius:50%;background:var(--gold)}h1{font-size:clamp(30px,5vw,48px);line-height:1.35;color:var(--navy);margin:18px 0 10px}.dark h1{color:white}h1 span{color:#d99a1c}.lead{color:var(--muted);font-size:16px;line-height:1.9;margin:0 auto 24px;max-width:650px}.searchbox{display:flex;gap:8px;max-width:720px;margin:26px auto 0;background:var(--card);padding:9px;border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}.searchbox input{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:8px 12px;color:var(--text)}.section{padding:38px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:20px}.section-head h2{font-size:23px;margin:0;color:var(--navy)}.dark .section-head h2{color:#fff}.section-head p{margin:5px 0 0;color:var(--muted);font-size:13px}.category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.category{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 14px;text-align:center;transition:.18s;min-height:118px}.category:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:var(--shadow)}.cat-icon{width:42px;height:42px;margin:0 auto 9px;border-radius:13px;background:rgba(244,185,66,.16);color:#b47a08;display:grid;place-items:center;font-size:21px}.category strong{display:block;font-size:14px;color:var(--text)}.category small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.urgent{background:var(--navy);color:white;border-radius:20px;padding:24px 26px;display:flex;align-items:center;justify-content:space-between;gap:18px}.urgent h2{margin:0 0 6px;font-size:22px}.urgent p{margin:0;color:#d2dbea;font-size:13px;line-height:1.7}.urgent .btn{white-space:nowrap}.jobs-list{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.job{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:17px;display:flex;gap:13px;align-items:flex-start}.company-mark{width:44px;height:44px;flex:none;border-radius:13px;background:var(--soft);display:grid;place-items:center;color:var(--navy);font-weight:700}.dark .company-mark{color:var(--gold)}.dark .category strong{color:var(--gold)}.dark .category small{color:#fff}.dark .category{color:var(--gold)}.job-main{flex:1;min-width:0}.job h3{font-size:15px;margin:0 0 5px}.job p{font-size:12px;color:var(--muted);margin:0 0 9px}.meta{display:flex;flex-wrap:wrap;gap:7px}.tag{font-size:11px;padding:4px 8px;border-radius:7px;background:var(--soft);color:var(--muted)}.job-actions{display:flex;flex-direction:column;gap:7px}.textbtn{border:0;background:none;color:#b47a08;font-weight:700;font-size:12px;padding:6px}.empty{padding:30px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:15px;grid-column:1/-1}.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.how-card{padding:19px;border:1px solid var(--line);border-radius:15px;background:var(--card)}.how-card b{display:block;margin-bottom:6px}.how-card p{font-size:13px;line-height:1.8;color:var(--muted);margin:0}.footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:12px}.footer-inner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}.footer-social{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.footer-link{border:0;background:none;padding:0;color:var(--muted);font:inherit;font-size:12px;cursor:pointer}.footer-link:hover{color:#d99a1c}.contact-label{color:var(--muted);font-size:12px}.instagram-link{width:32px;height:32px;border-radius:10px;background:rgba(244,185,66,.14);color:#d99a1c;display:grid;place-items:center;transition:.18s}.instagram-link svg{width:19px;height:19px}.instagram-link:hover{background:var(--gold);color:var(--navy);transform:translateY(-2px)}.dark .footer-link:hover{color:var(--gold)}.page{display:none;padding:34px 0 55px;min-height:60vh}.page.active{display:block}.back{border:0;background:none;color:var(--muted);padding:0 0 16px;font-size:13px}.page-title{font-size:27px;margin:0 0 7px;color:var(--navy)}.dark .page-title{color:#fff}.page-sub{color:var(--muted);font-size:13px;margin:0 0 22px}.filters{display:flex;gap:9px;margin:18px 0 20px}.filters input,.filters select,.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:11px;background:var(--card);color:var(--text);padding:11px 12px;outline:0}.filters input:focus,.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)}.filters input{max-width:420px}.modal-backdrop{position:fixed;inset:0;background:rgba(5,13,27,.55);z-index:50;display:none;align-items:center;justify-content:center;padding:18px}.modal-backdrop.open{display:flex}.modal{width:min(520px,100%);max-height:90vh;overflow:auto;background:var(--card);border-radius:19px;padding:23px;box-shadow:0 20px 70px rgba(0,0,0,.25)}.modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.modal-head h2{font-size:20px;margin:0}.close{border:0;background:var(--soft);color:var(--text);border-radius:10px;width:35px;height:35px;font-size:20px}.field{margin-bottom:13px}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:6px}.field textarea{min-height:90px;resize:vertical}.notice{background:var(--soft);border-radius:10px;padding:10px 12px;color:var(--muted);font-size:11px;line-height:1.7;margin-bottom:14px}.toast{position:fixed;bottom:20px;left:20px;z-index:70;background:var(--navy);color:#fff;border-radius:12px;padding:12px 16px;font-size:13px;display:none;box-shadow:var(--shadow)}.toast.show{display:block}.hidden{display:none!important}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:'IBM Plex Sans Arabic',sans-serif;-webkit-font-smoothing:antialiased}button,input,select,textarea{font:inherit}button,a{-webkit-tap-highlight-color:transparent}button{cursor:pointer}a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 36px));margin:auto}.topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--navy);font-size:20px}.dark .brand{color:#fff}.brand img{width:42px;height:42px;object-fit:contain;background:var(--navy);border-radius:12px;padding:5px}.brand small{font:600 10px Arial;color:var(--muted);display:block;letter-spacing:1px}.navlinks{display:flex;align-items:center;gap:24px;font-size:14px;color:var(--muted)}.navlinks a:hover,.navlinks a.active{color:var(--navy);font-weight:700}.dark .navlinks a:hover,.dark .navlinks a.active{color:var(--gold)}.actions{display:flex;align-items:center;gap:9px}.iconbtn{width:40px;height:40px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--text);display:grid;place-items:center}.btn{border:0;border-radius:12px;padding:11px 17px;font-weight:700;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.18s}.btn-primary{background:var(--gold);color:var(--navy)}.btn-primary:hover{background:var(--gold2);transform:translateY(-1px)}.btn-primary:disabled{opacity:.65;cursor:not-allowed;transform:none}.btn-dark{background:var(--navy);color:white}.btn-outline{background:var(--card);border:1px solid var(--line);color:var(--text)}.menu{display:none}.hero{padding:62px 0 38px;background:linear-gradient(180deg,var(--soft),var(--bg) 88%)}.hero-inner{max-width:800px;margin:auto;text-align:center}.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:30px;padding:7px 13px;color:var(--muted);font-size:12px;font-weight:600}.dot{width:8px;height:8px;border-radius:50%;background:var(--gold)}h1{font-size:clamp(30px,5vw,48px);line-height:1.35;color:var(--navy);margin:18px 0 10px}.dark h1{color:white}h1 span{color:#d99a1c}.lead{color:var(--muted);font-size:16px;line-height:1.9;margin:0 auto 24px;max-width:650px}.searchbox{display:flex;gap:8px;max-width:720px;margin:26px auto 0;background:var(--card);padding:9px;border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}.searchbox input{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:8px 12px;color:var(--text)}.section{padding:38px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:20px}.section-head h2{font-size:23px;margin:0;color:var(--navy)}.dark .section-head h2{color:#fff}.section-head p{margin:5px 0 0;color:var(--muted);font-size:13px}.category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.category{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 14px;text-align:center;transition:.18s;min-height:118px}.category:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:var(--shadow)}.cat-icon{width:42px;height:42px;margin:0 auto 9px;border-radius:13px;background:rgba(244,185,66,.16);color:#b47a08;display:grid;place-items:center;font-size:21px}.category strong{display:block;font-size:14px;color:var(--text)}.category small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.urgent{background:var(--navy);color:white;border-radius:20px;padding:24px 26px;display:flex;align-items:center;justify-content:space-between;gap:18px}.urgent h2{margin:0 0 6px;font-size:22px}.urgent p{margin:0;color:#d2dbea;font-size:13px;line-height:1.7}.urgent .btn{white-space:nowrap}.jobs-list{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.job{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:17px;display:flex;gap:13px;align-items:flex-start}.company-mark{width:44px;height:44px;flex:none;border-radius:13px;background:var(--soft);display:grid;place-items:center;color:var(--navy);font-weight:700}.dark .company-mark{color:var(--gold)}.dark .category strong{color:var(--gold)}.dark .category small{color:#fff}.dark .category{color:var(--gold)}.job-main{flex:1;min-width:0}.job h3{font-size:15px;margin:0 0 5px}.job p{font-size:12px;color:var(--muted);margin:0 0 9px}.meta{display:flex;flex-wrap:wrap;gap:7px}.tag{font-size:11px;padding:4px 8px;border-radius:7px;background:var(--soft);color:var(--muted)}.job-actions{display:flex;flex-direction:column;gap:7px}.textbtn{border:0;background:none;color:#b47a08;font-weight:700;font-size:12px;padding:6px}.empty{padding:30px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:15px;grid-column:1/-1}.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.how-card{padding:19px;border:1px solid var(--line);border-radius:15px;background:var(--card)}.how-card b{display:block;margin-bottom:6px}.how-card p{font-size:13px;line-height:1.8;color:var(--muted);margin:0}.footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:12px}.footer-inner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}.footer-social{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.footer-link{border:0;background:none;padding:0;color:var(--muted);font:inherit;font-size:12px;cursor:pointer}.footer-link:hover{color:#d99a1c}.contact-label{color:var(--muted);font-size:12px}.instagram-link{width:32px;height:32px;border-radius:10px;background:rgba(244,185,66,.14);color:#d99a1c;display:grid;place-items:center;transition:.18s}.instagram-link svg{width:19px;height:19px}.instagram-link:hover{background:var(--gold);color:var(--navy);transform:translateY(-2px)}.dark .footer-link:hover{color:var(--gold)}.page{display:none;padding:34px 0 55px;min-height:60vh}.page.active{display:block}.back{border:0;background:none;color:var(--muted);padding:0 0 16px;font-size:13px}.page-title{font-size:27px;margin:0 0 7px;color:var(--navy)}.dark .page-title{color:#fff}.page-sub{color:var(--muted);font-size:13px;margin:0 0 22px}.filters{display:flex;gap:9px;margin:18px 0 20px}.filters input,.filters select,.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:11px;background:var(--card);color:var(--text);padding:11px 12px;outline:0}.filters input:focus,.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)}.filters input{max-width:420px}.modal-backdrop{position:fixed;inset:0;background:rgba(5,13,27,.55);z-index:50;display:none;align-items:center;justify-content:center;padding:18px}.modal-backdrop.open{display:flex}.modal{width:min(520px,100%);max-height:90vh;overflow:auto;background:var(--card);border-radius:19px;padding:23px;box-shadow:0 20px 70px rgba(0,0,0,.25)}.modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.modal-head h2{font-size:20px;margin:0}.close{border:0;background:var(--soft);color:var(--text);border-radius:10px;width:35px;height:35px;font-size:20px}.field{margin-bottom:13px}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:6px}.field textarea{min-height:90px;resize:vertical}.notice{background:var(--soft);border-radius:10px;padding:10px 12px;color:var(--muted);font-size:11px;line-height:1.7;margin-bottom:14px}.ticket-box{background:rgba(22,134,91,.1);border:1px solid rgba(22,134,91,.3);border-radius:14px;padding:18px;text-align:center;margin:12px 0}.ticket-code{font-size:24px;font-weight:700;color:var(--green);letter-spacing:1.5px;margin:8px 0}.toast{position:fixed;bottom:20px;left:20px;z-index:70;background:var(--navy);color:#fff;border-radius:12px;padding:12px 16px;font-size:13px;display:none;box-shadow:var(--shadow)}.toast.show{display:block}.hidden{display:none!important}
 @media(max-width:800px){.navlinks{display:none}.menu{display:grid}.nav{height:64px}.hero{padding:42px 0 25px}.category-grid{grid-template-columns:repeat(2,1fr)}.urgent{align-items:flex-start;flex-direction:column}.jobs-list{grid-template-columns:1fr}.how-grid{grid-template-columns:1fr}.section{padding:29px 0}.filters{flex-direction:column}.filters input{max-width:none}.job{padding:14px}.job-actions{align-self:center}}
 @media(max-width:600px){.footer-inner{flex-direction:column;align-items:flex-start}.footer-social{margin-top:4px}}
 @media(max-width:420px){.wrap{width:calc(100% - 26px)}.actions .btn{padding:9px 11px;font-size:12px}.brand{font-size:18px}.brand img{width:38px;height:38px}.searchbox{flex-direction:column}.searchbox .btn{width:100%}.job{gap:9px}.company-mark{width:38px;height:38px}}
@@ -28,7 +28,7 @@
   <nav class="navlinks" aria-label="التنقل الرئيسي">
    <a href="#" class="active" onclick="showHome();return false">الرئيسية</a>
    <a href="#" onclick="showJobs();return false">الوظائف</a>
-   <a href="#" onclick="openModal('urgentModal');return false">طلب عاجل</a>
+   <a href="#" onclick="openUrgentModal();return false">طلب عاجل</a>
    <a href="#how">عن مِهرة</a>
   </nav>
   <div class="actions">
@@ -41,7 +41,7 @@
   <div style="display:grid;gap:12px;font-size:14px">
    <a href="#" onclick="showHome();toggleMobileMenu();return false">الرئيسية</a>
    <a href="#" onclick="showJobs();toggleMobileMenu();return false">الوظائف حسب التخصص</a>
-   <a href="#" onclick="openModal('urgentModal');toggleMobileMenu();return false">طلب خدمة عاجلة</a>
+   <a href="#" onclick="openUrgentModal();toggleMobileMenu();return false">طلب خدمة عاجلة</a>
    <a href="#how" onclick="toggleMobileMenu()">عن مِهرة</a>
   </div>
  </div>
@@ -71,7 +71,7 @@
   <div class="wrap">
    <div class="urgent">
     <div><h2 id="uiUrgentTitle">هل تحتاج إلى فني أو صاحب مهنة الآن؟</h2><p id="uiUrgentDescription">اطلب كهربائياً أو سباكاً أو فنياً قريباً منك. اشرح ما تحتاجه وسنستقبل طلبك.</p></div>
-    <button class="btn btn-primary" id="uiUrgentButton" onclick="openModal('urgentModal')">أرسل طلباً عاجلاً</button>
+    <button class="btn btn-primary" id="uiUrgentButton" onclick="openUrgentModal()">أرسل طلباً عاجلاً</button>
    </div>
   </div>
  </section>
@@ -128,14 +128,29 @@
 
 <div class="modal-backdrop" id="urgentModal" onclick="backdropClose(event,'urgentModal')"><div class="modal">
  <div class="modal-head"><h2>طلب خدمة عاجلة</h2><button class="close" onclick="closeModal('urgentModal')">×</button></div>
- <div class="notice">اكتب نوع الخدمة وموقعك التقريبي. لا تكتب عنوان منزلك بالتفصيل.</div>
- <form onsubmit="submitDemo(event,'طلب الخدمة')">
-  <div class="field"><label>ما الخدمة التي تحتاجها؟</label><select required><option value="">اختر الخدمة</option><option>كهربائي</option><option>سباك</option><option>فني تكييف</option><option>نجار</option><option>فني صيانة</option><option>خدمة أخرى</option></select></div>
-  <div class="field"><label>المدينة / المنطقة</label><input required placeholder="مثال: صنعاء - حدة"></div>
-  <div class="field"><label>اشرح ما تحتاجه</label><textarea required placeholder="صف المشكلة باختصار..."></textarea></div>
-  <div class="field"><label>رقم للتواصل</label><input required type="tel" placeholder="رقم الهاتف"></div>
-  <button class="btn btn-primary" style="width:100%">إرسال الطلب</button>
- </form>
+ <div id="urgentFormWrap">
+  <div class="notice">🔒 خصوصيتك محمية: بياناتك تصل لإدارة مِهرة فقط لربطك بأقرب فني معتمد، ولا تُنشر للعامة. اكتب الحي أو المنطقة التقريبية فقط.</div>
+  <form id="urgentForm" onsubmit="submitUrgentRequest(event)">
+   <div class="field"><label>ما الخدمة التي تحتاجها؟</label><select id="urgService" required><option value="">اختر الخدمة</option><option>كهربائي</option><option>سباك</option><option>فني تكييف وتبريد</option><option>نجار</option><option>فني صيانة عامة</option><option>فني شبكات وإنترنت</option><option>خدمة مهنية أخرى</option></select></div>
+   <div class="field"><label>المدينة / المنطقة التقريبية</label><input id="urgLocation" required placeholder="مثال: صنعاء - حدة"></div>
+   <div class="field"><label>اشرح ما تحتاجه</label><textarea id="urgDetails" required placeholder="صف المشكلة أو الخدمة المطلوبة باختصار..."></textarea></div>
+   <div class="field"><label>وسيلة التواصل المفضلة</label><select id="urgContactType"><option value="واتساب">واتساب</option><option value="اتصال هاتفي">اتصال هاتفي</option><option value="تيليجرام">معرّف تيليجرام (بدون كشف الرقم)</option></select></div>
+   <div class="field"><label>رقم التواصل أو المعرّف</label><input id="urgContactValue" required placeholder="رقم الهاتف أو @username"></div>
+   <button class="btn btn-primary" id="urgSubmitBtn" style="width:100%">إرسال الطلب العاجل الآن</button>
+  </form>
+ </div>
+ <div id="urgentSuccessWrap" class="hidden">
+  <div class="ticket-box">
+   <div style="font-weight:700;color:var(--green)">✓ تم استلام طلبك العاجل بنجاح</div>
+   <div style="font-size:12px;color:var(--muted);margin-top:4px">رقم التذكرة المرجعي الخاص بطلبك:</div>
+   <div class="ticket-code" id="urgTicketDisplay">REQ-0000</div>
+   <div style="font-size:12px;color:var(--muted)">احتفظ بهذا الرقم للمتابعة؛ سيتواصل معك فريق مِهرة لترشيح الفني المناسب.</div>
+  </div>
+  <div style="display:flex;gap:8px;margin-top:12px">
+   <button class="btn btn-outline" style="flex:1" onclick="copyTicketCode()">نسخ رقم التذكرة</button>
+   <button class="btn btn-primary" style="flex:1" onclick="closeModal('urgentModal')">إغلاق</button>
+  </div>
+ </div>
 </div></div>
 
 <div class="modal-backdrop" id="companyModal" onclick="backdropClose(event,'companyModal')"><div class="modal">
@@ -154,7 +169,7 @@
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
-import { getFirestore, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+import { getFirestore, doc, onSnapshot, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyCIs30TN4T6XaEYPeNj0f9yN9Fwq7HZEs0",
@@ -168,7 +183,6 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
-let siteData = null;
 let jobs = [];
 let categories = [];
 let activeCategory = '';
@@ -179,7 +193,6 @@ function esc(s) {
 
 function applySiteContent(data) {
   if (!data) return;
-  siteData = data;
 
   if (data.settings) {
     if (data.settings.navy) document.documentElement.style.setProperty('--navy', data.settings.navy);
@@ -253,18 +266,61 @@ function applySiteContent(data) {
   renderJobs();
 }
 
-// الاستماع اللحظي المباشر من Firestore: أي تعديل في الإدارة يظهر فوراً في جزء من الثانية بدون تحديث الصفحة
 onSnapshot(doc(db, "mihra", "content"), (snap) => {
   if (snap.exists()) {
     applySiteContent(snap.data());
   } else {
-    // تحميل النسخة الأولية من الخادم في حال لم يتم النشر من لوحة الإدارة بعد
     fetch('/api/content').then(r => r.json()).then(applySiteContent).catch(() => {});
   }
-}, (err) => {
-  console.error("Firestore listener error:", err);
+}, () => {
   fetch('/api/content').then(r => r.json()).then(applySiteContent).catch(() => {});
 });
+
+window.openUrgentModal = function() {
+  document.getElementById('urgentFormWrap').classList.remove('hidden');
+  document.getElementById('urgentSuccessWrap').classList.add('hidden');
+  openModal('urgentModal');
+};
+
+window.submitUrgentRequest = async function(e) {
+  e.preventDefault();
+  const btn = document.getElementById('urgSubmitBtn');
+  const ticket = 'REQ-' + Math.floor(1000 + Math.random() * 9000);
+  const payload = {
+    ticket,
+    service: document.getElementById('urgService').value.trim(),
+    location: document.getElementById('urgLocation').value.trim(),
+    details: document.getElementById('urgDetails').value.trim(),
+    contactType: document.getElementById('urgContactType').value,
+    contactValue: document.getElementById('urgContactValue').value.trim(),
+    status: 'جديد',
+    createdAt: serverTimestamp(),
+    createdAtText: new Date().toLocaleString('ar-YE')
+  };
+
+  try {
+    btn.disabled = true;
+    btn.textContent = 'جارٍ إرسال الطلب...';
+    await addDoc(collection(db, "urgent_requests"), payload);
+    document.getElementById('urgentForm').reset();
+    document.getElementById('urgTicketDisplay').textContent = ticket;
+    document.getElementById('urgentFormWrap').classList.add('hidden');
+    document.getElementById('urgentSuccessWrap').classList.remove('hidden');
+    toast('تم إرسال طلبك العاجل بنجاح برقم ' + ticket);
+  } catch (err) {
+    toast('تعذر إرسال الطلب حالياً. تأكد من الاتصال بالإنترنت.');
+    console.error(err);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'إرسال الطلب العاجل الآن';
+  }
+};
+
+window.copyTicketCode = function() {
+  const code = document.getElementById('urgTicketDisplay').textContent;
+  navigator.clipboard?.writeText(code);
+  toast('تم نسخ رقم التذكرة: ' + code);
+};
 
 function jobCard(j) {
   return `<article class="job">
