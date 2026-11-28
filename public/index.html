@@ -10,12 +10,29 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#101f3b;--navy2:#1b3154;--gold:#f4b942;--gold2:#e9aa2b;--bg:#fff;--soft:#f6f8fb;--card:#fff;--text:#17243a;--muted:#718096;--line:#e7ebf1;--green:#16865b;--red:#c54d4d;--shadow:0 8px 28px rgba(16,31,59,.07)}
+:root{--navy:#101f3b;--navy2:#1b3154;--gold:#f4b942;--gold2:#e9aa2b;--bg:#fff;--soft:#f6f8fb;--card:#fff;--text:#17243a;--muted:#718096;--line:#e7ebf1;--green:#16865b;--red:#dc2626;--shadow:0 8px 28px rgba(16,31,59,.07)}
 .dark{--bg:#0d1729;--soft:#121f34;--card:#17253c;--text:#f4f7fb;--muted:#aab6c8;--line:#2a3a53;--shadow:0 8px 28px rgba(0,0,0,.18)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:'IBM Plex Sans Arabic',sans-serif;-webkit-font-smoothing:antialiased}button,input,select,textarea{font:inherit}button,a{-webkit-tap-highlight-color:transparent}button{cursor:pointer}a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 36px));margin:auto}.topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--navy);font-size:20px}.dark .brand{color:#fff}.brand img{width:42px;height:42px;object-fit:contain;background:var(--navy);border-radius:12px;padding:5px}.brand small{font:600 10px Arial;color:var(--muted);display:block;letter-spacing:1px}.navlinks{display:flex;align-items:center;gap:24px;font-size:14px;color:var(--muted)}.navlinks a:hover,.navlinks a.active{color:var(--navy);font-weight:700}.dark .navlinks a:hover,.dark .navlinks a.active{color:var(--gold)}.actions{display:flex;align-items:center;gap:9px}.iconbtn{width:40px;height:40px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--text);display:grid;place-items:center}.btn{border:0;border-radius:12px;padding:11px 17px;font-weight:700;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.18s}.btn-primary{background:var(--gold);color:var(--navy)}.btn-primary:hover{background:var(--gold2);transform:translateY(-1px)}.btn-primary:disabled{opacity:.65;cursor:not-allowed;transform:none}.btn-dark{background:var(--navy);color:white}.btn-outline{background:var(--card);border:1px solid var(--line);color:var(--text)}.btn-green{background:var(--green);color:#fff}.menu{display:none}.hero{padding:62px 0 38px;background:linear-gradient(180deg,var(--soft),var(--bg) 88%)}.hero-inner{max-width:800px;margin:auto;text-align:center}.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:30px;padding:7px 13px;color:var(--muted);font-size:12px;font-weight:600}.dot{width:8px;height:8px;border-radius:50%;background:var(--gold)}h1{font-size:clamp(30px,5vw,48px);line-height:1.35;color:var(--navy);margin:18px 0 10px}.dark h1{color:white}h1 span{color:#d99a1c}.lead{color:var(--muted);font-size:16px;line-height:1.9;margin:0 auto 24px;max-width:650px}.searchbox{display:flex;gap:8px;max-width:720px;margin:26px auto 0;background:var(--card);padding:9px;border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}.searchbox input{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:8px 12px;color:var(--text)}.section{padding:38px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:20px;flex-wrap:wrap}.section-head h2{font-size:23px;margin:0;color:var(--navy)}.dark .section-head h2{color:#fff}.section-head p{margin:5px 0 0;color:var(--muted);font-size:13px}.category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.category{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 14px;text-align:center;transition:.18s;min-height:118px}.category:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:var(--shadow)}.cat-icon{width:42px;height:42px;margin:0 auto 9px;border-radius:13px;background:rgba(244,185,66,.16);color:#b47a08;display:grid;place-items:center;font-size:21px}.category strong{display:block;font-size:14px;color:var(--text)}.category small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.urgent{background:var(--navy);color:white;border-radius:20px;padding:24px 26px;display:flex;align-items:center;justify-content:space-between;gap:18px}.urgent h2{margin:0 0 6px;font-size:22px}.urgent p{margin:0;color:#d2dbea;font-size:13px;line-height:1.7}.urgent-actions{display:flex;gap:9px;flex-wrap:wrap}.urgent .btn{white-space:nowrap}.jobs-list{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.job{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:17px;display:flex;gap:13px;align-items:flex-start}.company-mark{width:44px;height:44px;flex:none;border-radius:13px;background:var(--soft);display:grid;place-items:center;color:var(--navy);font-weight:700}.dark .company-mark{color:var(--gold)}.dark .category strong{color:var(--gold)}.dark .category small{color:#fff}.dark .category{color:var(--gold)}.job-main{flex:1;min-width:0}.job h3{font-size:15px;margin:0 0 5px}.job p{font-size:12px;color:var(--muted);margin:0 0 9px;line-height:1.7}.meta{display:flex;flex-wrap:wrap;gap:7px}.tag{font-size:11px;padding:4px 8px;border-radius:7px;background:var(--soft);color:var(--muted)}.tag-open{background:rgba(22,134,91,.13);color:var(--green);font-weight:700}.tag-closed{background:rgba(197,77,77,.13);color:var(--red);font-weight:700}.job-actions{display:flex;flex-direction:column;gap:7px}.textbtn{border:0;background:none;color:#b47a08;font-weight:700;font-size:12px;padding:6px}.empty{padding:30px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:15px;grid-column:1/-1}.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.how-card{padding:19px;border:1px solid var(--line);border-radius:15px;background:var(--card)}.how-card b{display:block;margin-bottom:6px}.how-card p{font-size:13px;line-height:1.8;color:var(--muted);margin:0}.footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:12px}.footer-inner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}.footer-social{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.footer-link{border:0;background:none;padding:0;color:var(--muted);font:inherit;font-size:12px;cursor:pointer}.footer-link:hover{color:#d99a1c}.contact-label{color:var(--muted);font-size:12px}.instagram-link{width:32px;height:32px;border-radius:10px;background:rgba(244,185,66,.14);color:#d99a1c;display:grid;place-items:center;transition:.18s}.instagram-link svg{width:19px;height:19px}.instagram-link:hover{background:var(--gold);color:var(--navy);transform:translateY(-2px)}.dark .footer-link:hover{color:var(--gold)}.page{display:none;padding:34px 0 55px;min-height:60vh}.page.active{display:block}.back{border:0;background:none;color:var(--muted);padding:0 0 16px;font-size:13px}.page-title{font-size:27px;margin:0 0 7px;color:var(--navy)}.dark .page-title{color:#fff}.page-sub{color:var(--muted);font-size:13px;margin:0 0 22px}.filters{display:flex;gap:9px;margin:18px 0 20px;flex-wrap:wrap}.filters input,.filters select,.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:11px;background:var(--card);color:var(--text);padding:11px 12px;outline:0}.filters input:focus,.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)}.filters input{max-width:360px}.filters select{max-width:220px}.modal-backdrop{position:fixed;inset:0;background:rgba(5,13,27,.55);z-index:50;display:none;align-items:center;justify-content:center;padding:18px}.modal-backdrop.open{display:flex}.modal{width:min(540px,100%);max-height:90vh;overflow:auto;background:var(--card);border-radius:19px;padding:23px;box-shadow:0 20px 70px rgba(0,0,0,.25)}.modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.modal-head h2{font-size:20px;margin:0}.close{border:0;background:var(--soft);color:var(--text);border-radius:10px;width:35px;height:35px;font-size:20px}.field{margin-bottom:13px}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:6px}.field textarea{min-height:85px;resize:vertical}.notice{background:var(--soft);border-radius:10px;padding:10px 12px;color:var(--muted);font-size:11px;line-height:1.7;margin-bottom:14px}.ticket-box{background:rgba(22,134,91,.1);border:1px solid rgba(22,134,91,.3);border-radius:14px;padding:18px;text-align:center;margin:12px 0}.ticket-code{font-size:23px;font-weight:700;color:var(--green);letter-spacing:1.5px;margin:6px 0}.offer-card{border:1px solid var(--line);border-radius:13px;padding:14px;margin-bottom:10px;background:var(--soft)}.offer-card.accepted{border-color:var(--green);background:rgba(22,134,91,.08)}.toast{position:fixed;bottom:20px;left:20px;z-index:70;background:var(--navy);color:#fff;border-radius:12px;padding:12px 16px;font-size:13px;display:none;box-shadow:var(--shadow)}.toast.show{display:block}.hidden{display:none!important}
-@media(max-width:800px){.navlinks{display:none}.menu{display:grid}.nav{height:64px}.hero{padding:42px 0 25px}.category-grid{grid-template-columns:repeat(2,1fr)}.urgent{align-items:flex-start;flex-direction:column}.jobs-list{grid-template-columns:1fr}.how-grid{grid-template-columns:1fr}.section{padding:29px 0}.filters{flex-direction:column}.filters input,.filters select{max-width:none}.job{padding:14px}.job-actions{align-self:center}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:'IBM Plex Sans Arabic',sans-serif;-webkit-font-smoothing:antialiased}button,input,select,textarea{font:inherit}button,a{-webkit-tap-highlight-color:transparent}button{cursor:pointer}a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 36px));margin:auto}
+.topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--navy);font-size:20px}.dark .brand{color:#fff}.brand img{width:42px;height:42px;object-fit:contain;background:var(--navy);border-radius:12px;padding:5px}.brand small{font:600 10px Arial;color:var(--muted);display:block;letter-spacing:1px}.navlinks{display:flex;align-items:center;gap:20px;font-size:14px;color:var(--muted)}.navlinks a:hover,.navlinks a.active{color:var(--navy);font-weight:700}.dark .navlinks a:hover,.dark .navlinks a.active{color:var(--gold)}.actions{display:flex;align-items:center;gap:8px}
+.iconbtn{position:relative;width:40px;height:40px;border:1.5px solid var(--gold);border-radius:12px;background:var(--card);color:var(--text);display:grid;place-items:center;transition:.18s}.iconbtn:hover{background:rgba(244,185,66,.12)}
+.notif-badge{position:absolute;top:-5px;right:-5px;background:var(--red);color:#fff;font-size:10px;font-weight:700;min-width:18px;height:18px;border-radius:20px;display:grid;place-items:center;padding:0 4px}
+.btn{border:1.5px solid var(--gold);border-radius:12px;padding:10px 16px;font-weight:700;font-size:13px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.18s}.btn-primary{background:var(--gold);color:var(--navy);border-color:var(--gold)}.btn-primary:hover{background:var(--gold2);transform:translateY(-1px)}.btn-primary:disabled{opacity:.65;cursor:not-allowed;transform:none}.btn-dark{background:var(--navy);color:white;border-color:var(--gold)}.btn-outline{background:var(--card);border:1.5px solid var(--gold);color:var(--text)}.btn-outline:hover{background:rgba(244,185,66,.12)}.btn-green{background:var(--green);color:#fff;border-color:var(--green)}.menu{display:none}
+/* قائمة الهاتف الجانبية المنزلقة */
+.drawer-backdrop{position:fixed;inset:0;background:rgba(5,13,27,.55);z-index:60;display:none;backdrop-filter:blur(2px)}.drawer-backdrop.open{display:block}
+.mobile-drawer{position:fixed;top:0;right:0;bottom:0;width:min(300px,82vw);background:var(--bg);border-left:1.5px solid var(--gold);z-index:65;padding:20px 16px;display:flex;flex-direction:column;gap:12px;transform:translateX(100%);transition:transform .26s cubic-bezier(.4,0,.2,1);box-shadow:-12px 0 36px rgba(0,0,0,.22)}.mobile-drawer.open{transform:translateX(0)}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.drawer-item{display:flex;align-items:center;justify-content:space-between;width:100%;padding:12px 14px;border:1.5px solid var(--gold);border-radius:12px;background:var(--card);color:var(--text);font-size:14px;font-weight:700;transition:.18s}.drawer-item:hover,.drawer-item:active{background:rgba(244,185,66,.16);transform:translateX(-2px)}
+.hero{padding:62px 0 38px;background:linear-gradient(180deg,var(--soft),var(--bg) 88%)}.hero-inner{max-width:800px;margin:auto;text-align:center}.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:30px;padding:7px 13px;color:var(--muted);font-size:12px;font-weight:600}.dot{width:8px;height:8px;border-radius:50%;background:var(--gold)}h1{font-size:clamp(30px,5vw,48px);line-height:1.35;color:var(--navy);margin:18px 0 10px}.dark h1{color:white}h1 span{color:#d99a1c}.lead{color:var(--muted);font-size:16px;line-height:1.9;margin:0 auto 24px;max-width:650px}.searchbox{display:flex;gap:8px;max-width:720px;margin:26px auto 0;background:var(--card);padding:9px;border:1.5px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}.searchbox input{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:8px 12px;color:var(--text)}.section{padding:38px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:20px;flex-wrap:wrap}.section-head h2{font-size:23px;margin:0;color:var(--navy)}.dark .section-head h2{color:#fff}.section-head p{margin:5px 0 0;color:var(--muted);font-size:13px}.category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.category{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:18px 14px;text-align:center;transition:.18s;min-height:118px}.category:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:var(--shadow)}.cat-icon{width:42px;height:42px;margin:0 auto 9px;border-radius:13px;background:rgba(244,185,66,.16);color:#b47a08;display:grid;place-items:center;font-size:21px}.category strong{display:block;font-size:14px;color:var(--text)}.category small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.urgent{background:var(--navy);color:white;border-radius:20px;padding:24px 26px;display:flex;align-items:center;justify-content:space-between;gap:18px;border:1.5px solid rgba(244,185,66,.35)}.urgent h2{margin:0 0 6px;font-size:22px}.urgent p{margin:0;color:#d2dbea;font-size:13px;line-height:1.7}.urgent-actions{display:flex;gap:9px;flex-wrap:wrap}.urgent .btn{white-space:nowrap}.jobs-list{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.job{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:17px;display:flex;gap:13px;align-items:flex-start;transition:.18s}.job.filled-job{opacity:.76;background:var(--soft)}.company-mark{width:44px;height:44px;flex:none;border-radius:13px;background:var(--soft);display:grid;place-items:center;color:var(--navy);font-weight:700}.dark .company-mark{color:var(--gold)}.dark .category strong{color:var(--gold)}.dark .category small{color:#fff}.dark .category{color:var(--gold)}.job-main{flex:1;min-width:0}.job h3{font-size:15px;margin:0 0 5px}.job p{font-size:12px;color:var(--muted);margin:0 0 9px;line-height:1.7}.meta{display:flex;flex-wrap:wrap;gap:7px}.tag{font-size:11px;padding:4px 8px;border-radius:7px;background:var(--soft);color:var(--muted)}.tag-open{background:rgba(22,134,91,.13);color:var(--green);font-weight:700}.tag-closed{background:rgba(220,38,38,.12);color:var(--red);font-weight:700}.job-actions{display:flex;flex-direction:column;gap:7px}
+/* توحيد الأزرار الصغيرة بإطار ذهبي واضح */
+.textbtn{border:1.5px solid var(--gold);background:var(--card);color:#b47a08;font-weight:700;font-size:12px;padding:6px 12px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;gap:4px;transition:.18s;white-space:nowrap}.dark .textbtn{color:var(--gold)}.textbtn:hover{background:rgba(244,185,66,.14);transform:translateY(-1px)}
+.back{border:1.5px solid var(--gold);background:var(--card);color:var(--text);padding:7px 14px;border-radius:10px;font-size:12px;font-weight:700;margin-bottom:16px;display:inline-flex;align-items:center;gap:6px;transition:.18s}.back:hover{background:rgba(244,185,66,.14)}
+.empty{padding:30px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:15px;grid-column:1/-1}.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.how-card{padding:19px;border:1px solid var(--line);border-radius:15px;background:var(--card)}.how-card b{display:block;margin-bottom:6px}.how-card p{font-size:13px;line-height:1.8;color:var(--muted);margin:0}.footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:12px}.footer-inner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}.footer-social{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.footer-link{border:1.5px solid var(--gold);background:var(--card);padding:6px 12px;border-radius:10px;color:var(--text);font:inherit;font-size:12px;font-weight:700;cursor:pointer}.footer-link:hover{background:rgba(244,185,66,.14)}.contact-label{color:var(--muted);font-size:12px}.instagram-link{width:34px;height:34px;border-radius:10px;border:1.5px solid var(--gold);background:rgba(244,185,66,.12);color:#d99a1c;display:grid;place-items:center;transition:.18s}.instagram-link svg{width:19px;height:19px}.instagram-link:hover{background:var(--gold);color:var(--navy);transform:translateY(-2px)}.page{display:none;padding:34px 0 55px;min-height:60vh}.page.active{display:block}.page-title{font-size:27px;margin:0 0 7px;color:var(--navy)}.dark .page-title{color:#fff}.page-sub{color:var(--muted);font-size:13px;margin:0 0 22px}.filters{display:flex;gap:9px;margin:18px 0 20px;flex-wrap:wrap}.filters input,.filters select,.field input,.field select,.field textarea{width:100%;border:1.5px solid var(--line);border-radius:11px;background:var(--card);color:var(--text);padding:11px 12px;outline:0;transition:.15s}.filters input:focus,.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)}.filters input{max-width:360px}.filters select{max-width:220px}
+/* التحقق الأحمر الفوري للأرقام اليمنية */
+input.input-invalid{border-color:var(--red)!important;background:rgba(220,38,38,.06)!important;color:var(--red)!important;box-shadow:0 0 0 3px rgba(220,38,38,.15)!important}
+.modal-backdrop{position:fixed;inset:0;background:rgba(5,13,27,.55);z-index:50;display:none;align-items:center;justify-content:center;padding:18px}.modal-backdrop.open{display:flex}.modal{width:min(540px,100%);max-height:90vh;overflow:auto;background:var(--card);border:1.5px solid rgba(244,185,66,.4);border-radius:19px;padding:23px;box-shadow:0 20px 70px rgba(0,0,0,.25)}.modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.modal-head h2{font-size:20px;margin:0}.close{border:1.5px solid var(--gold);background:var(--soft);color:var(--text);border-radius:10px;width:35px;height:35px;font-size:20px;display:grid;place-items:center}.field{margin-bottom:13px}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:6px}.field textarea{min-height:85px;resize:vertical}.notice{background:var(--soft);border-radius:10px;padding:10px 12px;color:var(--muted);font-size:11px;line-height:1.7;margin-bottom:14px}.ticket-box{background:rgba(22,134,91,.1);border:1px solid rgba(22,134,91,.3);border-radius:14px;padding:18px;text-align:center;margin:12px 0}.ticket-code{font-size:23px;font-weight:700;color:var(--green);letter-spacing:1.5px;margin:6px 0}.offer-card{border:1px solid var(--line);border-radius:13px;padding:14px;margin-bottom:10px;background:var(--soft)}.offer-card.accepted{border-color:var(--green);background:rgba(22,134,91,.08)}.track-stack{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}.track-stack input{width:100%;border:1.5px solid var(--line);border-radius:11px;padding:11px 12px;background:var(--card);color:var(--text);outline:0}.track-stack input:focus{border-color:var(--gold)}.saved-ticket-pill{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;border:1.5px solid var(--gold);border-radius:10px;background:var(--soft);margin-bottom:7px;font-size:12px}.toast{position:fixed;bottom:20px;left:20px;z-index:75;background:var(--navy);color:#fff;border:1px solid var(--gold);border-radius:12px;padding:12px 16px;font-size:13px;display:none;box-shadow:var(--shadow)}.toast.show{display:block}.hidden{display:none!important}
+@media(max-width:800px){.navlinks{display:none}.menu{display:grid}.nav{height:64px}.hero{padding:42px 0 25px}.category-grid{grid-template-columns:repeat(2,1fr)}.urgent{align-items:flex-start;flex-direction:column}.jobs-list{grid-template-columns:1fr}.how-grid{grid-template-columns:1fr}.section{padding:29px 0}.filters{flex-direction:column}.filters input,.filters select{max-width:none}.job{padding:14px;flex-direction:column}.job-actions{width:100%;flex-direction:row;justify-content:flex-end}}
 @media(max-width:600px){.footer-inner{flex-direction:column;align-items:flex-start}.footer-social{margin-top:4px}}
-@media(max-width:420px){.wrap{width:calc(100% - 26px)}.actions .btn{padding:9px 11px;font-size:12px}.brand{font-size:18px}.brand img{width:38px;height:38px}.searchbox{flex-direction:column}.searchbox .btn{width:100%}.job{gap:9px}.company-mark{width:38px;height:38px}}
+@media(max-width:420px){.wrap{width:calc(100% - 26px)}.actions .btn{padding:8px 10px;font-size:11px}.brand{font-size:17px}.brand img{width:36px;height:36px}.searchbox{flex-direction:column}.searchbox .btn{width:100%}}
 </style>
 </head>
 <body>
@@ -29,25 +46,36 @@
    <a href="#" class="active" onclick="showHome();return false">الرئيسية</a>
    <a href="#" onclick="showJobs();return false">الوظائف</a>
    <a href="#" onclick="showUrgentMarket();return false">طلبات عاجلة</a>
-   <a href="#" onclick="openTrackModal();return false">متابعة طلبي</a>
+   <a href="#" onclick="openTrackModal();return false">متابعة الطلبات</a>
    <a href="#how">عن مِهرة</a>
   </nav>
   <div class="actions">
+   <button class="iconbtn" onclick="openNotificationsModal()" aria-label="الإشعارات" title="الإشعارات">
+    <span>🔔</span>
+    <span class="notif-badge hidden" id="notifCountBadge">0</span>
+   </button>
    <button class="iconbtn" onclick="toggleTheme()" aria-label="تغيير الوضع"><span id="themeIcon">☾</span></button>
    <button class="btn btn-primary" onclick="openCompanyModal()">أعلن عن وظيفة</button>
-   <button class="iconbtn menu" onclick="toggleMobileMenu()" aria-label="فتح القائمة">☰</button>
-  </div>
- </div>
- <div id="mobileMenu" class="hidden" style="border-top:1px solid var(--line);padding:12px 18px;background:var(--bg)">
-  <div style="display:grid;gap:12px;font-size:14px">
-   <a href="#" onclick="showHome();toggleMobileMenu();return false">الرئيسية</a>
-   <a href="#" onclick="showJobs();toggleMobileMenu();return false">الوظائف حسب التخصص</a>
-   <a href="#" onclick="showUrgentMarket();toggleMobileMenu();return false">طلبات عاجلة للمهنيين</a>
-   <a href="#" onclick="openUrgentModal();toggleMobileMenu();return false">اطلب فني الآن</a>
-   <a href="#" onclick="openTrackModal();toggleMobileMenu();return false">متابعة طلبي (للعملاء)</a>
+   <button class="iconbtn menu" onclick="openDrawer()" aria-label="فتح القائمة">☰</button>
   </div>
  </div>
 </header>
+
+<!-- القائمة الجانبية للهواتف -->
+<div class="drawer-backdrop" id="drawerBackdrop" onclick="closeDrawer()"></div>
+<aside class="mobile-drawer" id="mobileDrawer" aria-label="القائمة الجانبية">
+ <div class="drawer-head">
+  <strong style="font-size:17px;color:var(--navy)" class="drawer-title">قائمة مِهرة</strong>
+  <button class="close" onclick="closeDrawer()" aria-label="إغلاق">×</button>
+ </div>
+ <button class="drawer-item" onclick="showHome();closeDrawer()"><span>الرئيسية</span><span>←</span></button>
+ <button class="drawer-item" onclick="showJobs();closeDrawer()"><span>الوظائف حسب التخصص</span><span>←</span></button>
+ <button class="drawer-item" onclick="showUrgentMarket();closeDrawer()"><span>طلبات عاجلة للمهنيين</span><span>←</span></button>
+ <button class="drawer-item" onclick="openUrgentModal();closeDrawer()"><span>اطلب فني الآن</span><span>←</span></button>
+ <button class="drawer-item" onclick="openTrackModal();closeDrawer()"><span>متابعة طلباتي / إعلاناتي</span><span>←</span></button>
+ <button class="drawer-item" onclick="openNotificationsModal();closeDrawer()"><span>التنبيهات والإشعارات</span><span>🔔</span></button>
+ <a class="drawer-item" href="#how" onclick="closeDrawer()"><span>عن مِهرة</span><span>←</span></a>
+</aside>
 
 <main id="homeView">
  <section class="hero">
@@ -75,7 +103,7 @@
     <div><h2 id="uiUrgentTitle">هل تحتاج إلى فني أو صاحب مهنة الآن؟</h2><p id="uiUrgentDescription">انشر طلبك مجاناً برقم هاتف مخفي تماماً، واستقبل عروض المهنيين القريبين منك واختر الأنسب.</p></div>
     <div class="urgent-actions">
      <button class="btn btn-primary" id="uiUrgentButton" onclick="openUrgentModal()">انشر طلباً عاجلاً</button>
-     <button class="btn btn-outline" style="background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.25)" onclick="showUrgentMarket()">تصفح طلبات العملاء (للمهنيين)</button>
+     <button class="btn btn-outline" style="background:rgba(255,255,255,.1);color:#fff" onclick="showUrgentMarket()">تصفح طلبات العملاء (للمهنيين)</button>
     </div>
    </div>
   </div>
@@ -86,7 +114,7 @@
    <div class="section-head">
     <div><h2>أحدث الطلبات العاجلة المتاحة للمهنيين</h2><p>أرقام العملاء محمية بالكامل ولا تظهر إلا للمهني الذي يوافق عليه العميل.</p></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
-     <button class="btn btn-outline" onclick="openTrackModal()">متابعة طلبي / قبول مهني</button>
+     <button class="btn btn-outline" onclick="openTrackModal()">متابعة طلباتي / إعلاناتي</button>
      <button class="btn btn-outline" onclick="showUrgentMarket()">عرض كل الطلبات العاجلة</button>
     </div>
    </div>
@@ -132,7 +160,7 @@
     <p class="page-sub" style="margin:0">قدّم عرضك على الطلبات القريبة منك؛ إذا وافق عليك العميل سيصلك رقمه وتتواصلان مباشرة.</p>
    </div>
    <div style="display:flex;gap:8px;flex-wrap:wrap">
-    <button class="btn btn-outline" onclick="openTrackModal()">متابعة طلبي (للعميل)</button>
+    <button class="btn btn-outline" onclick="openTrackModal()">متابعة طلباتي</button>
     <button class="btn btn-primary" onclick="openUrgentModal()">＋ انشر طلباً عاجلاً</button>
    </div>
   </div>
@@ -169,6 +197,37 @@
 
 <div class="modal-backdrop" id="jobModal" onclick="backdropClose(event,'jobModal')"><div class="modal"><div class="modal-head"><h2 id="jobModalTitle">تفاصيل الوظيفة</h2><button class="close" onclick="closeModal('jobModal')">×</button></div><div id="jobModalBody"></div></div></div>
 
+<!-- نافذة التقديم على وظيفة مع إرفاق CV -->
+<div class="modal-backdrop" id="jobApplyModal" onclick="backdropClose(event,'jobApplyModal')"><div class="modal">
+ <div class="modal-head"><h2>التقديم على الوظيفة</h2><button class="close" onclick="closeModal('jobApplyModal')">×</button></div>
+ <div id="jobApplyFormWrap">
+  <div id="jobApplySummary" class="notice"></div>
+  <form id="jobApplyForm" onsubmit="submitJobApplication(event)">
+   <input type="hidden" id="applyJobId">
+   <input type="hidden" id="applyJobTitle">
+   <div class="field"><label>الاسم الكامل للمتقدم</label><input id="appFullName" required placeholder="الاسم الثلاثي"></div>
+   <div class="field"><label>رقم الهاتف / واتساب</label><input id="appPhone" class="ye-phone" required type="tel" maxlength="9" inputmode="numeric" placeholder="أدخل رقم الهاتف"></div>
+   <div class="field"><label>المؤهل العلمي وسنوات الخبرة</label><input id="appQualification" required placeholder="مثال: بكالوريوس نظم معلومات - خبرة سنتين"></div>
+   <div class="field"><label>نبذة مختصرة عن مهاراتك</label><textarea id="appCoverNote" required placeholder="اكتب ملخصاً لخبراتك المناسبة لهذه الوظيفة..."></textarea></div>
+   <div class="field">
+    <label>إرفاق السيرة الذاتية (CV - ملف PDF أو صورة من الجهاز)</label>
+    <input id="appCvFile" type="file" accept=".pdf,image/*">
+   </div>
+   <div class="field"><label>أو رابط السيرة الذاتية / معرض الأعمال (اختياري)</label><input id="appCvLink" type="url" placeholder="https://drive.google.com/..."></div>
+   <button class="btn btn-primary" id="appSubmitBtn" style="width:100%">إرسال طلب التوظيف الآن</button>
+  </form>
+ </div>
+ <div id="jobApplySuccessWrap" class="hidden">
+  <div class="ticket-box">
+   <div style="font-weight:700;color:var(--green)">✓ تم إرسال طلبك وملفك بنجاح إلى جهة العمل</div>
+   <div style="font-size:12px;color:var(--muted);margin-top:6px">رقم متابعة طلبك:</div>
+   <div class="ticket-code" id="appTicketDisplay">APP-0000</div>
+   <div style="font-size:11px;color:var(--muted)">تم حفظ هذا الطلب في جهازك؛ سيصلك تنبيه في جرس الإشعارات فور رد الشركة.</div>
+  </div>
+  <button class="btn btn-primary" style="width:100%" onclick="closeModal('jobApplyModal')">تم</button>
+ </div>
+</div></div>
+
 <div class="modal-backdrop" id="urgentModal" onclick="backdropClose(event,'urgentModal')"><div class="modal">
  <div class="modal-head"><h2>نشر طلب خدمة عاجلة</h2><button class="close" onclick="closeModal('urgentModal')">×</button></div>
  <div id="urgentFormWrap">
@@ -177,7 +236,7 @@
    <div class="field"><label>ما الخدمة التي تحتاجها؟</label><select id="urgService" required><option value="">اختر الخدمة</option><option>كهربائي</option><option>سباك</option><option>فني تكييف وتبريد</option><option>نجار</option><option>فني صيانة عامة</option><option>فني شبكات وإنترنت</option><option>خدمة مهنية أخرى</option></select></div>
    <div class="field"><label>المدينة / المنطقة التقريبية (بدون تفاصيل المنزل)</label><input id="urgLocation" required placeholder="مثال: صنعاء - حدة"></div>
    <div class="field"><label>اشرح ما تحتاجه</label><textarea id="urgDetails" required placeholder="صف المشكلة أو الخدمة المطلوبة باختصار..."></textarea></div>
-   <div class="field"><label>رقم هاتفك أو واتساب (مخفي حتى توافق على المهني)</label><input id="urgContactValue" required type="tel" placeholder="مثال: 77XXXXXXX"></div>
+   <div class="field"><label>رقم هاتفك أو واتساب (مخفي حتى توافق على المهني)</label><input id="urgContactValue" class="ye-phone" required type="tel" maxlength="9" inputmode="numeric" placeholder="أدخل رقم الهاتف"></div>
    <div class="field"><label>اختر كود متابعة سري من 4 أرقام (لإدارة طلبك وقبول المهني)</label><input id="urgPin" required maxlength="4" pattern="[0-9]{4}" inputmode="numeric" placeholder="مثال: 4490"></div>
    <button class="btn btn-primary" id="urgSubmitBtn" style="width:100%">نشر الطلب في قسم المهنيين</button>
   </form>
@@ -188,7 +247,7 @@
    <div style="font-size:12px;color:var(--muted);margin-top:6px">رقم الطلب المرجعي:</div>
    <div class="ticket-code" id="urgTicketDisplay">REQ-0000</div>
    <div style="font-size:13px;font-weight:700;margin-top:4px">الكود السري: <span id="urgPinDisplay" style="color:#d99a1c">0000</span></div>
-   <div style="font-size:11px;color:var(--muted);margin-top:8px">احتفظ بالرقمين معاً للدخول إلى «متابعة طلبي» ومشاهدة عروض المهنيين والموافقة على الأنسب.</div>
+   <div style="font-size:11px;color:var(--muted);margin-top:8px">تم حفظ التذكرة تلقائياً في جهازك لمتابعة العروض والموافقة على المهني الأنسب.</div>
   </div>
   <div style="display:flex;gap:8px;margin-top:12px">
    <button class="btn btn-outline" style="flex:1" onclick="copyTicketAndPin()">نسخ رقم الطلب والكود</button>
@@ -204,7 +263,7 @@
   <input type="hidden" id="applyTicketId">
   <input type="hidden" id="applyTicketPin">
   <div class="field"><label>اسم المهني / الفني</label><input id="workerName" required placeholder="مثال: م. أحمد الصنعاني"></div>
-  <div class="field"><label>رقم هاتفك / واتساب (يظهر للعميل فقط)</label><input id="workerPhone" required type="tel" placeholder="مثال: 77XXXXXXX"></div>
+  <div class="field"><label>رقم هاتفك / واتساب (يظهر للعميل فقط)</label><input id="workerPhone" class="ye-phone" required type="tel" maxlength="9" inputmode="numeric" placeholder="أدخل رقم الهاتف"></div>
   <div class="field"><label>تفاصيل العرض (متى تصل؟ والسعر التقريبي إن أمكن)</label><textarea id="workerNote" required placeholder="مثال: متواجد قريب من حدة وأستطيع الحضور خلال 30 دقيقة..."></textarea></div>
   <button class="btn btn-primary" id="workerSubmitBtn" style="width:100%">إرسال العرض للعميل الآن</button>
  </form>
@@ -216,26 +275,34 @@
  <form onsubmit="verifyAcceptedWorker(event)">
   <input type="hidden" id="claimTicketId">
   <input type="hidden" id="claimTicketPin">
-  <div class="field"><label>رقم هاتفك المسجل في العرض</label><input id="claimWorkerPhone" required type="tel" placeholder="أدخل رقم هاتفك"></div>
+  <div class="field"><label>رقم هاتفك المسجل في العرض</label><input id="claimWorkerPhone" class="ye-phone" required type="tel" maxlength="9" inputmode="numeric" placeholder="أدخل رقم هاتفك"></div>
   <button class="btn btn-primary" style="width:100%">التحقق وإظهار رقم العميل</button>
  </form>
  <div id="claimResultBox" class="hidden" style="margin-top:14px"></div>
 </div></div>
 
+<!-- بوابة المتابعة الموحدة والعمودية للهواتف (عميل REQ- أو شركة JOB-) -->
 <div class="modal-backdrop" id="trackModal" onclick="backdropClose(event,'trackModal')"><div class="modal">
- <div class="modal-head"><h2>متابعة طلبي والموافقة على المهني</h2><button class="close" onclick="closeModal('trackModal')">×</button></div>
- <form onsubmit="loadClientTicket(event)" style="display:grid;grid-template-columns:1fr 110px auto;gap:8px;margin-bottom:14px">
-  <input id="trackTicketInput" required placeholder="رقم الطلب (REQ-XXXX)" style="border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--card);color:var(--text)">
-  <input id="trackPinInput" required maxlength="4" placeholder="الكود السري" style="border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--card);color:var(--text)">
-  <button class="btn btn-primary" type="submit">فتح</button>
+ <div class="modal-head"><h2>متابعة طلباتي وإعلاناتي</h2><button class="close" onclick="closeModal('trackModal')">×</button></div>
+ <div id="savedTicketsQuickList" style="margin-bottom:12px"></div>
+ <form onsubmit="loadUnifiedTicket(event)" class="track-stack">
+  <input id="trackTicketInput" required placeholder="الرمز المرجعي (مثال: REQ-4157 أو JOB-8821)">
+  <input id="trackPinInput" required maxlength="4" inputmode="numeric" placeholder="الكود السري (4 أرقام)">
+  <button class="btn btn-primary" style="width:100%" type="submit">فتح المتابعة</button>
  </form>
- <div id="trackContent"><p style="font-size:12px;color:var(--muted);text-align:center">أدخل رقم الطلب والكود السري لعرض المتقدمين والموافقة على المهني المناسب.</p></div>
+ <div id="trackContent"><p style="font-size:12px;color:var(--muted);text-align:center">أدخل الرمز المرجعي والكود السري لإدارة طلبك العاجل أو مراجعة المتقدمين على وظيفتك.</p></div>
+</div></div>
+
+<!-- نافذة الإشعارات الفورية -->
+<div class="modal-backdrop" id="notifModal" onclick="backdropClose(event,'notifModal')"><div class="modal">
+ <div class="modal-head"><h2>التنبيهات والإشعارات</h2><button class="close" onclick="closeModal('notifModal')">×</button></div>
+ <div id="notifListBody"><p style="text-align:center;color:var(--muted);font-size:13px">لا توجد إشعارات جديدة حالياً.</p></div>
 </div></div>
 
 <div class="modal-backdrop" id="companyModal" onclick="backdropClose(event,'companyModal')"><div class="modal">
  <div class="modal-head"><h2>أعلن عن وظيفة</h2><button class="close" onclick="closeModal('companyModal')">×</button></div>
  <div id="companyFormWrap">
-  <div class="notice">أدخل تفاصيل الشاغر الوظيفي وسيصل مباشرة إلى فريق مِهرة لمراجعته ونشره في الموقع فوراً.</div>
+  <div class="notice">أدخل تفاصيل الشاغر الوظيفي واختر كود متابعة سري لاستقبال طلبات المتقدمين وسيرهم الذاتية (CV) مباشرة.</div>
   <form id="companyForm" onsubmit="submitJobProposal(event)">
    <div class="field"><label>المسمى الوظيفي</label><input id="subJobTitle" required placeholder="مثال: محاسب مالي"></div>
    <div class="field"><label>اسم الشركة أو جهة العمل</label><input id="subJobCompany" required placeholder="اسم المؤسسة أو الشركة"></div>
@@ -243,19 +310,21 @@
    <div class="field"><label>المدينة</label><input id="subJobCity" required placeholder="مثال: صنعاء"></div>
    <div class="field"><label>نوع الدوام</label><select id="subJobType"><option>دوام كامل</option><option>دوام جزئي</option><option>عن بُعد</option><option>عمل مؤقت</option><option>حسب الاتفاق</option></select></div>
    <div class="field"><label>وصف مختصر للمهام والشروط</label><textarea id="subJobDesc" required placeholder="اذكر المؤهلات المطلوبة وساعات العمل..."></textarea></div>
-   <div class="field"><label>وسيلة التواصل للتقديم (تظهر للمتقدمين بعد الاعتماد)</label><input id="subJobContact" required placeholder="بريد إلكتروني أو رقم واتساب للتقديم"></div>
+   <div class="field"><label>رقم هاتف الشركة للتواصل</label><input id="subJobContact" class="ye-phone" required type="tel" maxlength="9" inputmode="numeric" placeholder="أدخل رقم الهاتف"></div>
+   <div class="field"><label>اختر كود متابعة سري من 4 أرقام (لمراجعة المتقدمين وقبول الموظف)</label><input id="subJobPin" required maxlength="4" pattern="[0-9]{4}" inputmode="numeric" placeholder="مثال: 7520"></div>
    <button class="btn btn-primary" id="subJobBtn" style="width:100%">إرسال إعلان الوظيفة للاعتماد</button>
   </form>
  </div>
  <div id="companySuccessWrap" class="hidden">
   <div class="ticket-box">
    <div style="font-weight:700;color:var(--green)">✓ تم استلام إعلان الوظيفة بنجاح</div>
-   <div style="font-size:12px;color:var(--muted);margin-top:4px">رقم المراجعة الخاص بإعلانكم:</div>
+   <div style="font-size:12px;color:var(--muted);margin-top:4px">رمز الوظيفة للمتابعة:</div>
    <div class="ticket-code" id="jobTicketDisplay">JOB-0000</div>
-   <div style="font-size:12px;color:var(--muted)">سيتم مراجعة الإعلان ونشره في قسم الوظائف قريباً.</div>
+   <div style="font-size:13px;font-weight:700;margin-top:4px">الكود السري للشركة: <span id="jobPinDisplay" style="color:#d99a1c">0000</span></div>
+   <div style="font-size:11px;color:var(--muted);margin-top:6px">احتفظ بالرمزين للدخول إلى «متابعة طلباتي» ومشاهدة المتقدمين وسيرهم الذاتية فور نشر الوظيفة.</div>
   </div>
   <div style="display:flex;gap:8px;margin-top:12px">
-   <button class="btn btn-outline" style="flex:1" onclick="copyTextEl('jobTicketDisplay')">نسخ رقم المراجعة</button>
+   <button class="btn btn-outline" style="flex:1" onclick="copyJobAndPin()">نسخ الرمز والكود</button>
    <button class="btn btn-primary" style="flex:1" onclick="closeModal('companyModal')">إغلاق</button>
   </div>
  </div>
@@ -264,7 +333,7 @@
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
-import { getFirestore, doc, setDoc, getDoc, getDocs, updateDoc, onSnapshot, collection, addDoc, query, orderBy, increment, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+import { getFirestore, doc, setDoc, getDoc, getDocs, updateDoc, onSnapshot, collection, addDoc, query, where, orderBy, increment, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyCIs30TN4T6XaEYPeNj0f9yN9Fwq7HZEs0",
@@ -278,17 +347,150 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
+let siteData = null;
 let jobs = [];
 let categories = [];
 let urgentList = [];
 let activeCategory = '';
+let localNotifications = JSON.parse(localStorage.getItem('mihra_notifs') || '[]');
 
 function esc(s) {
   return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
 
+// التحقق الفوري من الأرقام اليمنية (9 أرقام تبدأ بـ 77, 73, 78, 70, 71)
+const VALID_YE_PREFIXES = ['77', '73', '78', '70', '71'];
+function isValidYemeniPhone(val) {
+  const digits = String(val || '').replace(/\D/g, '');
+  if (digits.length !== 9) return false;
+  return VALID_YE_PREFIXES.includes(digits.slice(0, 2));
+}
+
+function attachYemeniPhoneValidation() {
+  document.querySelectorAll('input.ye-phone').forEach(inp => {
+    inp.addEventListener('input', () => {
+      inp.value = inp.value.replace(/\D/g, '').slice(0, 9);
+      const v = inp.value;
+      if (v.length === 0) {
+        inp.classList.remove('input-invalid');
+        return;
+      }
+      if (v.length === 1 && v !== '7') {
+        inp.classList.add('input-invalid');
+      } else if (v.length >= 2 && !VALID_YE_PREFIXES.includes(v.slice(0, 2))) {
+        inp.classList.add('input-invalid');
+      } else {
+        inp.classList.remove('input-invalid');
+      }
+    });
+    inp.addEventListener('blur', () => {
+      if (inp.value.length > 0 && !isValidYemeniPhone(inp.value)) {
+        inp.classList.add('input-invalid');
+      }
+    });
+  });
+}
+attachYemeniPhoneValidation();
+
+// إدارة التذاكر المحفوظة في المتصفح للإشعارات والمتابعة السريعة
+function getSavedTickets() {
+  try { return JSON.parse(localStorage.getItem('mihra_saved_tickets') || '[]'); } catch { return []; }
+}
+function saveTicketLocally(item) {
+  const list = getSavedTickets().filter(x => x.code !== item.code);
+  list.unshift({ ...item, savedAt: new Date().toLocaleString('ar-YE') });
+  localStorage.setItem('mihra_saved_tickets', JSON.stringify(list.slice(0, 15)));
+  setupTicketWatchers();
+}
+
+function pushNotification(text, code = '', pin = '') {
+  const id = code + '_' + text;
+  if (localNotifications.some(n => n.id === id)) return;
+  localNotifications.unshift({ id, text, code, pin, time: new Date().toLocaleTimeString('ar-YE', { hour: '2-digit', minute: '2-digit' }), read: false });
+  localStorage.setItem('mihra_notifs', JSON.stringify(localNotifications.slice(0, 20)));
+  updateNotifBadge();
+  toast('🔔 ' + text);
+}
+
+function updateNotifBadge() {
+  const unread = localNotifications.filter(n => !n.read).length;
+  const badge = document.getElementById('notifCountBadge');
+  badge.textContent = unread;
+  badge.classList.toggle('hidden', unread === 0);
+}
+updateNotifBadge();
+
+let activeWatchers = [];
+function setupTicketWatchers() {
+  activeWatchers.forEach(unsub => unsub());
+  activeWatchers = [];
+  const saved = getSavedTickets();
+
+  saved.forEach(t => {
+    if (t.type === 'urgent' && t.code && t.pin) {
+      const unsub = onSnapshot(doc(db, "urgent_requests", t.code), (snap) => {
+        if (!snap.exists()) return;
+        const d = snap.data();
+        if (Number(d.offersCount || 0) > 0 && !d.isClosed) {
+          pushNotification(`لديك (${d.offersCount}) عروض من مهنيين على طلبك ${t.code}`, t.code, t.pin);
+        }
+      });
+      activeWatchers.push(unsub);
+    } else if (t.type === 'worker_offer' && t.code && t.pin) {
+      const unsub = onSnapshot(doc(db, "urgent_requests", t.code), (snap) => {
+        if (!snap.exists()) return;
+        const d = snap.data();
+        if (d.isClosed && d.acceptedWorkerName === t.workerName) {
+          pushNotification(`تمت الموافقة على عرضك في الطلب ${t.code}! اضغط لاستلام رقم العميل.`, t.code, `${t.code}__${t.pin}`);
+        }
+      });
+      activeWatchers.push(unsub);
+    } else if (t.type === 'job_owner' && t.code) {
+      const q = query(collection(db, "job_applications"), where("jobRefCode", "==", t.code));
+      const unsub = onSnapshot(q, (snap) => {
+        if (snap.size > 0) {
+          pushNotification(`لديك (${snap.size}) متقدمين على وظيفتك ${t.code}`, t.code, t.pin);
+        }
+      });
+      activeWatchers.push(unsub);
+    } else if (t.type === 'job_applicant' && t.appId) {
+      const unsub = onSnapshot(doc(db, "job_applications", t.appId), (snap) => {
+        if (!snap.exists()) return;
+        const d = snap.data();
+        if (d.status === 'مقبول') {
+          pushNotification(`مبارك! تم قبول طلب توظيفك (${t.code}) في وظيفة: ${d.jobTitle}`, t.code, '');
+        }
+      });
+      activeWatchers.push(unsub);
+    }
+  });
+}
+setupTicketWatchers();
+
+window.openNotificationsModal = function() {
+  localNotifications = localNotifications.map(n => ({ ...n, read: true }));
+  localStorage.setItem('mihra_notifs', JSON.stringify(localNotifications));
+  updateNotifBadge();
+  const body = document.getElementById('notifListBody');
+  if (!localNotifications.length) {
+    body.innerHTML = '<p style="text-align:center;color:var(--muted);font-size:13px">لا توجد تنبيهات حالياً.</p>';
+  } else {
+    body.innerHTML = localNotifications.map(n => `
+      <div class="offer-card" style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+        <div>
+          <div style="font-size:13px;font-weight:700">${esc(n.text)}</div>
+          <small style="color:var(--muted)">${esc(n.time)}</small>
+        </div>
+        ${n.code && n.pin && !n.pin.includes('__') ? `<button class="textbtn" onclick="closeModal('notifModal');openTrackWith('${esc(n.code)}','${esc(n.pin)}')">فتح</button>` : ''}
+      </div>
+    `).join('');
+  }
+  openModal('notifModal');
+};
+
 function applySiteContent(data) {
   if (!data) return;
+  siteData = data;
   if (data.settings) {
     if (data.settings.navy) document.documentElement.style.setProperty('--navy', data.settings.navy);
     if (data.settings.gold) document.documentElement.style.setProperty('--gold', data.settings.gold);
@@ -346,7 +548,13 @@ function applySiteContent(data) {
 
   document.getElementById('modalCategorySelect').innerHTML = '<option value="">اختر المجال</option>' + categories.map(c => `<option>${esc(c.name)}</option>`).join('');
 
-  jobs = (data.jobs || []).filter(j => j.enabled !== false);
+  // الفرز التلقائي: الوظائف المتاحة أولاً، والوظائف التي تم شغلها في الأسفل
+  const rawJobs = (data.jobs || []).filter(j => j.enabled !== false);
+  jobs = [
+    ...rawJobs.filter(j => !j.filled),
+    ...rawJobs.filter(j => j.filled === true)
+  ];
+
   const cities = [...new Set(jobs.map(j => j.city).filter(Boolean))];
   document.getElementById('jobsCity').innerHTML = '<option value="">كل المدن</option>' + cities.map(city => `<option>${esc(city)}</option>`).join('');
 
@@ -361,7 +569,7 @@ onSnapshot(doc(db, "mihra", "content"), (snap) => {
   fetch('/api/content').then(r => r.json()).then(applySiteContent).catch(() => {});
 });
 
-// الاستماع الفوري للطلبات العاجلة العامة (بدون أرقام الهواتف لحماية الخصوصية)
+// الاستماع الفوري للطلبات العاجلة العامة
 onSnapshot(query(collection(db, "urgent_requests"), orderBy("createdAt", "desc")), (snap) => {
   urgentList = snap.docs.map(d => ({ id: d.id, ...d.data() }));
   renderHomeUrgent();
@@ -375,9 +583,9 @@ function urgentCardHtml(u) {
     : `<span class="tag tag-open">متاح للتقديم 🟢</span>`;
   const actionBtn = isClosed
     ? `<button class="textbtn" style="color:var(--green)" onclick="openClaimModal('${esc(u.ticket)}','${esc(u.pinKey || '')}')">أنا المهني المقبول ←</button>`
-    : `<button class="btn btn-primary" style="padding:8px 12px;font-size:12px" onclick="openApplyUrgent('${esc(u.ticket)}')">تقديم عرض</button>`;
+    : `<button class="btn btn-primary" style="padding:8px 13px;font-size:12px" onclick="openApplyUrgent('${esc(u.ticket)}')">تقديم عرض</button>`;
 
-  return `<article class="job">
+  return `<article class="job ${isClosed ? 'filled-job' : ''}">
     <div class="company-mark" style="background:rgba(244,185,66,.16);color:#b47a08">⚡</div>
     <div class="job-main">
       <h3>${esc(u.service)} <small style="font-weight:400;color:var(--muted)">(${esc(u.ticket)})</small></h3>
@@ -424,6 +632,13 @@ window.openUrgentModal = function() {
 
 window.submitUrgentRequest = async function(e) {
   e.preventDefault();
+  const phoneInp = document.getElementById('urgContactValue');
+  if (!isValidYemeniPhone(phoneInp.value)) {
+    phoneInp.classList.add('input-invalid');
+    phoneInp.focus();
+    return;
+  }
+
   const btn = document.getElementById('urgSubmitBtn');
   const ticket = 'REQ-' + Math.floor(1000 + Math.random() * 9000);
   const pin = document.getElementById('urgPin').value.trim();
@@ -431,39 +646,22 @@ window.submitUrgentRequest = async function(e) {
   const service = document.getElementById('urgService').value.trim();
   const location = document.getElementById('urgLocation').value.trim();
   const details = document.getElementById('urgDetails').value.trim();
-  const clientPhone = document.getElementById('urgContactValue').value.trim();
+  const clientPhone = phoneInp.value.trim();
   const nowText = new Date().toLocaleString('ar-YE');
 
   try {
     btn.disabled = true;
     btn.textContent = 'جارٍ نشر الطلب وحماية الرقم...';
 
-    // 1. حفظ البيانات السرية (رقم هاتف العميل) في مسار محمي لا يُقرأ إلا بالكود السري
     await setDoc(doc(db, "urgent_secrets", secretKey), {
-      ticket,
-      pin,
-      clientPhone,
-      acceptedWorkerPhone: '',
-      acceptedWorkerName: '',
-      createdAt: serverTimestamp()
+      ticket, pin, clientPhone, acceptedWorkerPhone: '', acceptedWorkerName: '', createdAt: serverTimestamp()
     });
 
-    // 2. نشر البطاقة العامة للمهنيين بدون رقم الهاتف
     await setDoc(doc(db, "urgent_requests", ticket), {
-      ticket,
-      pinKey: secretKey,
-      service,
-      location,
-      details,
-      isClosed: false,
-      offersCount: 0,
-      acceptedWorkerName: '',
-      createdAt: serverTimestamp(),
-      createdAtText: nowText
+      ticket, pinKey: secretKey, service, location, details, isClosed: false, offersCount: 0, acceptedWorkerName: '', createdAt: serverTimestamp(), createdAtText: nowText
     });
 
-    localStorage.setItem('mihra_last_ticket', ticket);
-    localStorage.setItem('mihra_last_pin', pin);
+    saveTicketLocally({ type: 'urgent', code: ticket, pin, label: `طلب عاجل: ${service}` });
 
     document.getElementById('urgentForm').reset();
     document.getElementById('urgTicketDisplay').textContent = ticket;
@@ -473,7 +671,6 @@ window.submitUrgentRequest = async function(e) {
     toast('تم نشر طلبك للمهنيين وحفظ رقمك بسرية تامة!');
   } catch (err) {
     toast('تعذر نشر الطلب حالياً. تأكد من الاتصال بالإنترنت.');
-    console.error(err);
   } finally {
     btn.disabled = false;
     btn.textContent = 'نشر الطلب في قسم المهنيين';
@@ -491,35 +688,36 @@ window.openApplyUrgent = function(ticket) {
 
 window.submitWorkerOffer = async function(e) {
   e.preventDefault();
+  const phoneInp = document.getElementById('workerPhone');
+  if (!isValidYemeniPhone(phoneInp.value)) {
+    phoneInp.classList.add('input-invalid');
+    phoneInp.focus();
+    return;
+  }
+
   const btn = document.getElementById('workerSubmitBtn');
   const ticket = document.getElementById('applyTicketId').value;
   const secretKey = document.getElementById('applyTicketPin').value;
   const workerName = document.getElementById('workerName').value.trim();
-  const workerPhone = document.getElementById('workerPhone').value.trim();
+  const workerPhone = phoneInp.value.trim();
   const note = document.getElementById('workerNote').value.trim();
-
-  if (!secretKey) return toast('بيانات الطلب غير مكتملة.');
+  const pinPart = secretKey.split('__')[1] || '';
 
   try {
     btn.disabled = true;
     btn.textContent = 'جارٍ إرسال عرضك...';
 
     await addDoc(collection(db, "urgent_secrets", secretKey, "offers"), {
-      workerName,
-      workerPhone,
-      note,
-      accepted: false,
-      createdAt: serverTimestamp(),
-      createdAtText: new Date().toLocaleString('ar-YE')
+      workerName, workerPhone, note, accepted: false, createdAt: serverTimestamp(), createdAtText: new Date().toLocaleString('ar-YE')
     });
 
-    await updateDoc(doc(db, "urgent_requests", ticket), {
-      offersCount: increment(1)
-    });
+    await updateDoc(doc(db, "urgent_requests", ticket), { offersCount: increment(1) });
+
+    saveTicketLocally({ type: 'worker_offer', code: ticket, pin: pinPart, workerName, label: `عرض مهني على ${ticket}` });
 
     document.getElementById('applyUrgentForm').reset();
     closeModal('applyUrgentModal');
-    toast('تم إرسال عرضك للعميل! إذا وافق عليك سيظهر لك رقمه هنا.');
+    toast('تم إرسال عرضك للعميل! سيصلك إشعار عند موافقته.');
   } catch (err) {
     toast('تعذر إرسال العرض: ' + err.message);
   } finally {
@@ -528,30 +726,132 @@ window.submitWorkerOffer = async function(e) {
   }
 };
 
-window.openTrackModal = function() {
-  const savedTicket = localStorage.getItem('mihra_last_ticket') || '';
-  const savedPin = localStorage.getItem('mihra_last_pin') || '';
-  if (savedTicket) document.getElementById('trackTicketInput').value = savedTicket;
-  if (savedPin) document.getElementById('trackPinInput').value = savedPin;
-  openModal('trackModal');
-  if (savedTicket && savedPin) loadClientTicket();
+// التقديم على الوظائف ورفع الـ CV
+window.openJobApplyModal = function(jobId) {
+  const j = jobs.find(x => String(x.id) === String(jobId));
+  if (!j || j.filled) return toast('تم شغل هذه الوظيفة.');
+  document.getElementById('applyJobId').value = j.refCode || j.id;
+  document.getElementById('applyJobTitle').value = j.title;
+  document.getElementById('jobApplySummary').innerHTML = `<b>${esc(j.title)}</b> — ${esc(j.company)} (${esc(j.city)})`;
+  document.getElementById('jobApplyFormWrap').classList.remove('hidden');
+  document.getElementById('jobApplySuccessWrap').classList.add('hidden');
+  closeModal('jobModal');
+  openModal('jobApplyModal');
 };
 
-window.loadClientTicket = async function(e) {
+function readFileAsDataUrl(file) {
+  return new Promise((resolve, reject) => {
+    if (!file) return resolve(null);
+    if (file.size > 750 * 1024) {
+      return reject(new Error('حجم ملف السيرة الذاتية يتجاوز 750 كيلوبايت. يرجى ضغط الملف أو وضع رابط Google Drive.'));
+    }
+    const reader = new FileReader();
+    reader.onload = () => resolve({ name: file.name, type: file.type, dataUrl: reader.result });
+    reader.onerror = () => reject(new Error('تعذر قراءة الملف.'));
+    reader.readAsDataURL(file);
+  });
+}
+
+window.submitJobApplication = async function(e) {
+  e.preventDefault();
+  const phoneInp = document.getElementById('appPhone');
+  if (!isValidYemeniPhone(phoneInp.value)) {
+    phoneInp.classList.add('input-invalid');
+    phoneInp.focus();
+    return;
+  }
+
+  const btn = document.getElementById('appSubmitBtn');
+  const jobRefCode = document.getElementById('applyJobId').value;
+  const jobTitle = document.getElementById('applyJobTitle').value;
+  const appCode = 'APP-' + Math.floor(1000 + Math.random() * 9000);
+  const fileInp = document.getElementById('appCvFile');
+
+  try {
+    btn.disabled = true;
+    btn.textContent = 'جارٍ رفع الملف وإرسال طلبك...';
+
+    const cvFile = await readFileAsDataUrl(fileInp.files?.[0]);
+    const docRef = await addDoc(collection(db, "job_applications"), {
+      appCode,
+      jobRefCode,
+      jobTitle,
+      fullName: document.getElementById('appFullName').value.trim(),
+      phone: phoneInp.value.trim(),
+      qualification: document.getElementById('appQualification').value.trim(),
+      coverNote: document.getElementById('appCoverNote').value.trim(),
+      cvLink: document.getElementById('appCvLink').value.trim(),
+      cvFileName: cvFile ? cvFile.name : '',
+      cvDataUrl: cvFile ? cvFile.dataUrl : '',
+      status: 'قيد المراجعة',
+      createdAt: serverTimestamp(),
+      createdAtText: new Date().toLocaleString('ar-YE')
+    });
+
+    saveTicketLocally({ type: 'job_applicant', code: appCode, appId: docRef.id, label: `تقديم وظيفة: ${jobTitle}` });
+
+    document.getElementById('jobApplyForm').reset();
+    document.getElementById('appTicketDisplay').textContent = appCode;
+    document.getElementById('jobApplyFormWrap').classList.add('hidden');
+    document.getElementById('jobApplySuccessWrap').classList.remove('hidden');
+    toast('تم إرسال طلب التوظيف والسيرة الذاتية بنجاح!');
+  } catch (err) {
+    toast(err.message || 'تعذر إرسال طلب التوظيف.');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'إرسال طلب التوظيف الآن';
+  }
+};
+
+// بوابة المتابعة الموحدة (تتعرف تلقائياً على REQ- للعميل أو JOB- للشركة)
+window.openTrackModal = function() {
+  renderSavedTicketsQuick();
+  openModal('trackModal');
+};
+
+window.openTrackWith = function(code, pin) {
+  document.getElementById('trackTicketInput').value = code;
+  document.getElementById('trackPinInput').value = pin;
+  openTrackModal();
+  loadUnifiedTicket();
+};
+
+function renderSavedTicketsQuick() {
+  const saved = getSavedTickets().filter(x => x.pin);
+  const box = document.getElementById('savedTicketsQuickList');
+  if (!saved.length) {
+    box.innerHTML = '';
+    return;
+  }
+  box.innerHTML = `<div style="font-size:11px;font-weight:700;color:var(--muted);margin-bottom:6px">تذاكرك المحفوظة في هذا الجهاز (انقر للفتح السريع):</div>` +
+    saved.map(s => `<div class="saved-ticket-pill">
+      <span><b>${esc(s.code)}</b> — ${esc(s.label)}</span>
+      <button type="button" class="textbtn" onclick="openTrackWith('${esc(s.code)}','${esc(s.pin)}')">فتح ←</button>
+    </div>`).join('');
+}
+
+window.loadUnifiedTicket = async function(e) {
   if (e) e.preventDefault();
-  const ticket = document.getElementById('trackTicketInput').value.trim().toUpperCase();
+  const code = document.getElementById('trackTicketInput').value.trim().toUpperCase();
   const pin = document.getElementById('trackPinInput').value.trim();
-  const secretKey = `${ticket}__${pin}`;
   const box = document.getElementById('trackContent');
 
-  box.innerHTML = '<p style="text-align:center;color:var(--muted)">جارٍ التحقق من الكود السري...</p>';
+  if (code.startsWith('JOB-')) {
+    return loadCompanyJobTicket(code, pin, box);
+  }
+  return loadClientUrgentTicket(code, pin, box);
+};
+
+async function loadClientUrgentTicket(ticket, pin, box) {
+  const secretKey = `${ticket}__${pin}`;
+  box.innerHTML = '<p style="text-align:center;color:var(--muted)">جارٍ فتح تذكرة العميل...</p>';
 
   try {
     const secretSnap = await getDoc(doc(db, "urgent_secrets", secretKey));
     const reqSnap = await getDoc(doc(db, "urgent_requests", ticket));
 
     if (!secretSnap.exists() || !reqSnap.exists()) {
-      box.innerHTML = '<div class="notice" style="color:var(--red)">رقم الطلب أو الكود السري غير صحيح.</div>';
+      box.innerHTML = '<div class="notice" style="color:var(--red)">الرمز المرجعي أو الكود السري غير صحيح.</div>';
       return;
     }
 
@@ -560,12 +860,12 @@ window.loadClientTicket = async function(e) {
     const offers = offersSnap.docs.map(d => ({ id: d.id, ...d.data() }));
 
     let statusHeader = reqData.isClosed
-      ? `<div class="notice" style="background:rgba(22,134,91,.12);color:var(--green);font-weight:700">✓ تم الاتفاق مع المهني: ${esc(reqData.acceptedWorkerName)} — المنشور مغلق حالياً. <button class="textbtn" style="text-decoration:underline" onclick="reopenUrgentTicket('${esc(ticket)}','${esc(secretKey)}')">إعادة نشر الطلب 🔄</button></div>`
+      ? `<div class="notice" style="background:rgba(22,134,91,.12);color:var(--green);font-weight:700">✓ تم الاتفاق مع المهني: ${esc(reqData.acceptedWorkerName)} — المنشور مغلق حالياً. <button class="textbtn" style="margin-right:8px" onclick="reopenUrgentTicket('${esc(ticket)}','${esc(secretKey)}')">إعادة نشر الطلب 🔄</button></div>`
       : `<div class="notice">الطلب منشور حالياً للمهنيين (${offers.length} عروض واردة). اختر المهني الأنسب لفتح التواصل المباشر:</div>`;
 
     const offersHtml = offers.length ? offers.map(o => {
-      const cleanPhone = String(o.workerPhone || '').replace(/[^\d]/g, '');
-      const waPhone = cleanPhone.startsWith('967') ? cleanPhone : (cleanPhone.length === 9 ? '967' + cleanPhone : cleanPhone);
+      const cleanPhone = String(o.workerPhone || '').replace(/\D/g, '');
+      const waPhone = cleanPhone.startsWith('967') ? cleanPhone : '967' + cleanPhone;
       const waMsg = encodeURIComponent(`مرحباً ${o.workerName}، تمت الموافقة على عرضك عبر منصة مِهرة بخصوص الطلب ${ticket}.`);
 
       return `<div class="offer-card ${o.accepted ? 'accepted' : ''}">
@@ -590,21 +890,96 @@ window.loadClientTicket = async function(e) {
   } catch (err) {
     box.innerHTML = '<div class="notice" style="color:var(--red)">حدث خطأ أثناء تحميل التذكرة.</div>';
   }
+}
+
+async function loadCompanyJobTicket(jobCode, pin, box) {
+  box.innerHTML = '<p style="text-align:center;color:var(--muted)">جارٍ التحقق من لوحة الشركة والمتقدمين...</p>';
+  try {
+    // البحث عن الوظيفة في المحتوى المنشور أو في طلبات الشركات قيد المراجعة
+    const publishedJob = (siteData?.jobs || []).find(j => String(j.refCode || j.id).toUpperCase() === jobCode && String(j.pin || '') === pin);
+
+    if (!publishedJob) {
+      // التحقق إن كانت لا تزال بانتظار اعتماد الإدارة
+      const subQ = query(collection(db, "job_submissions"), where("refCode", "==", jobCode), where("pin", "==", pin));
+      const subSnap = await getDocs(subQ);
+      if (!subSnap.empty) {
+        box.innerHTML = '<div class="notice" style="color:#b47a08;font-weight:700">⏳ إعلان الوظيفة مسجل بنجاح وهو بانتظار اعتماد النشر من إدارة مِهرة.</div>';
+      } else {
+        box.innerHTML = '<div class="notice" style="color:var(--red)">رمز الوظيفة أو الكود السري غير صحيح.</div>';
+      }
+      return;
+    }
+
+    const appsQ = query(collection(db, "job_applications"), where("jobRefCode", "==", jobCode));
+    const appsSnap = await getDocs(appsQ);
+    const applicants = appsSnap.docs.map(d => ({ docId: d.id, ...d.data() }));
+
+    let headerHtml = publishedJob.filled
+      ? `<div class="notice" style="background:rgba(22,134,91,.12);color:var(--green);font-weight:700">✓ تم شغل هذه الوظيفة (${esc(publishedJob.title)}) — تم فرزها كمغلقة في الموقع. <button class="textbtn" style="margin-right:8px" onclick="toggleJobFilledStatus('${esc(publishedJob.id)}', false, '${esc(jobCode)}', '${esc(pin)}')">إعادة فتح الوظيفة 🔄</button></div>`
+      : `<div class="notice"><b>${esc(publishedJob.title)}</b> — المتقدمون على الوظيفة (${applicants.length}):</div>`;
+
+    const appsHtml = applicants.length ? applicants.map(a => {
+      const cleanPhone = String(a.phone || '').replace(/\D/g, '');
+      const waPhone = '967' + cleanPhone;
+      const waMsg = encodeURIComponent(`مرحباً ${a.fullName}، يسعدنا إبلاغك بقبول طلبك المبدئي لوظيفة (${publishedJob.title}) عبر منصة مِهرة.`);
+      const cvDownload = a.cvDataUrl
+        ? `<a class="btn btn-outline" style="padding:6px 11px;font-size:12px" href="${a.cvDataUrl}" download="${esc(a.cvFileName || 'CV.pdf')}">تحميل السيرة الذاتية (CV) 📄</a>`
+        : (a.cvLink ? `<a class="btn btn-outline" style="padding:6px 11px;font-size:12px" href="${esc(a.cvLink)}" target="_blank" rel="noopener">فتح رابط الـ CV ↗</a>` : '');
+
+      return `<div class="offer-card ${a.status === 'مقبول' ? 'accepted' : ''}">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <b>👤 ${esc(a.fullName)}</b>
+          <small style="color:var(--muted)">${esc(a.createdAtText || '')}</small>
+        </div>
+        <div style="font-size:12px;color:#b47a08;font-weight:700;margin:4px 0">🎓 ${esc(a.qualification)}</div>
+        <p style="font-size:13px;margin:6px 0">${esc(a.coverNote)}</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px">
+          ${cvDownload}
+          <a class="btn btn-green" style="padding:6px 11px;font-size:12px" href="tel:${esc(a.phone)}">اتصال 📞 ${esc(a.phone)}</a>
+          <a class="btn btn-outline" style="padding:6px 11px;font-size:12px" href="https://wa.me/${waPhone}?text=${waMsg}" target="_blank" rel="noopener">واتساب ↗</a>
+          ${a.status !== 'مقبول' ? `<button class="btn btn-primary" style="padding:6px 12px;font-size:12px" onclick="hireApplicant('${esc(publishedJob.id)}','${esc(a.docId)}','${esc(jobCode)}','${esc(pin)}')">✓ قبول الموظف وشغل الوظيفة</button>` : `<span style="color:var(--green);font-weight:700;font-size:12px">✓ تم القبول</span>`}
+        </div>
+      </div>`;
+    }).join('') : '<div class="empty">لا يوجد متقدمون على هذه الوظيفة حتى الآن.</div>';
+
+    box.innerHTML = headerHtml + appsHtml;
+  } catch (err) {
+    box.innerHTML = '<div class="notice" style="color:var(--red)">حدث خطأ أثناء تحميل بيانات الوظيفة.</div>';
+  }
+}
+
+window.hireApplicant = async function(jobId, appDocId, jobCode, pin) {
+  if (!siteData || !Array.isArray(siteData.jobs)) return;
+  try {
+    await updateDoc(doc(db, "job_applications", appDocId), { status: 'مقبول' });
+    siteData.jobs = siteData.jobs.map(j => String(j.id) === String(jobId) ? { ...j, filled: true } : j);
+    await setDoc(doc(db, "mihra", "content"), siteData);
+    toast('✓ تم قبول المرشح وفرز الوظيفة تلقائياً كـ «تم شغل الوظيفة»!');
+    loadCompanyJobTicket(jobCode, pin, document.getElementById('trackContent'));
+  } catch (err) {
+    toast('تعذر إتمام القبول: ' + err.message);
+  }
+};
+
+window.toggleJobFilledStatus = async function(jobId, isFilled, jobCode, pin) {
+  if (!siteData || !Array.isArray(siteData.jobs)) return;
+  try {
+    siteData.jobs = siteData.jobs.map(j => String(j.id) === String(jobId) ? { ...j, filled: isFilled } : j);
+    await setDoc(doc(db, "mihra", "content"), siteData);
+    toast(isFilled ? 'تم إغلاق الوظيفة.' : 'تمت إعادة فتح الوظيفة للمتقدمين من جديد.');
+    loadCompanyJobTicket(jobCode, pin, document.getElementById('trackContent'));
+  } catch (err) {
+    toast('تعذر تحديث حالة الوظيفة.');
+  }
 };
 
 window.acceptWorkerOffer = async function(ticket, secretKey, offerId, workerName, workerPhone) {
   try {
     await updateDoc(doc(db, "urgent_secrets", secretKey, "offers", offerId), { accepted: true });
-    await updateDoc(doc(db, "urgent_secrets", secretKey), {
-      acceptedWorkerName: workerName,
-      acceptedWorkerPhone: workerPhone
-    });
-    await updateDoc(doc(db, "urgent_requests", ticket), {
-      isClosed: true,
-      acceptedWorkerName: workerName
-    });
+    await updateDoc(doc(db, "urgent_secrets", secretKey), { acceptedWorkerName: workerName, acceptedWorkerPhone: workerPhone });
+    await updateDoc(doc(db, "urgent_requests", ticket), { isClosed: true, acceptedWorkerName: workerName });
     toast(`تمت الموافقة على ${workerName}! يمكنك الاتصال به الآن.`);
-    loadClientTicket();
+    loadClientUrgentTicket(ticket, secretKey.split('__')[1], document.getElementById('trackContent'));
   } catch (err) {
     toast('تعذر إتمام الموافقة: ' + err.message);
   }
@@ -612,16 +987,10 @@ window.acceptWorkerOffer = async function(ticket, secretKey, offerId, workerName
 
 window.reopenUrgentTicket = async function(ticket, secretKey) {
   try {
-    await updateDoc(doc(db, "urgent_requests", ticket), {
-      isClosed: false,
-      acceptedWorkerName: ''
-    });
-    await updateDoc(doc(db, "urgent_secrets", secretKey), {
-      acceptedWorkerName: '',
-      acceptedWorkerPhone: ''
-    });
+    await updateDoc(doc(db, "urgent_requests", ticket), { isClosed: false, acceptedWorkerName: '' });
+    await updateDoc(doc(db, "urgent_secrets", secretKey), { acceptedWorkerName: '', acceptedWorkerPhone: '' });
     toast('تمت إعادة نشر الطلب للمهنيين من جديد.');
-    loadClientTicket();
+    loadClientUrgentTicket(ticket, secretKey.split('__')[1], document.getElementById('trackContent'));
   } catch (err) {
     toast('تعذر إعادة النشر: ' + err.message);
   }
@@ -636,19 +1005,24 @@ window.openClaimModal = function(ticket, secretKey) {
 
 window.verifyAcceptedWorker = async function(e) {
   e.preventDefault();
+  const phoneInp = document.getElementById('claimWorkerPhone');
+  if (!isValidYemeniPhone(phoneInp.value)) {
+    phoneInp.classList.add('input-invalid');
+    phoneInp.focus();
+    return;
+  }
   const secretKey = document.getElementById('claimTicketPin').value;
-  const enteredPhone = document.getElementById('claimWorkerPhone').value.replace(/[^\d]/g, '');
+  const enteredPhone = phoneInp.value.trim();
   const resBox = document.getElementById('claimResultBox');
 
   try {
     const snap = await getDoc(doc(db, "urgent_secrets", secretKey));
     if (!snap.exists()) return;
     const data = snap.data();
-    const acceptedPhone = String(data.acceptedWorkerPhone || '').replace(/[^\d]/g, '');
+    const acceptedPhone = String(data.acceptedWorkerPhone || '').replace(/\D/g, '');
 
-    if (enteredPhone && acceptedPhone && (enteredPhone.endsWith(acceptedPhone.slice(-8)) || acceptedPhone.endsWith(enteredPhone.slice(-8)))) {
-      const cleanClient = String(data.clientPhone || '').replace(/[^\d]/g, '');
-      const waClient = cleanClient.startsWith('967') ? cleanClient : (cleanClient.length === 9 ? '967' + cleanClient : cleanClient);
+    if (enteredPhone && acceptedPhone && enteredPhone === acceptedPhone) {
+      const waClient = '967' + String(data.clientPhone || '').replace(/\D/g, '');
       resBox.innerHTML = `<div class="ticket-box">
         <div style="color:var(--green);font-weight:700">✓ تم التحقق بنجاح! رقم العميل هو:</div>
         <div class="ticket-code">${esc(data.clientPhone)}</div>
@@ -674,6 +1048,13 @@ window.copyTicketAndPin = function() {
   toast('تم نسخ رقم الطلب والكود السري!');
 };
 
+window.copyJobAndPin = function() {
+  const t = document.getElementById('jobTicketDisplay').textContent;
+  const p = document.getElementById('jobPinDisplay').textContent;
+  navigator.clipboard?.writeText(`رمز الوظيفة: ${t} | الكود السري: ${p}`);
+  toast('تم نسخ رمز الوظيفة والكود السري!');
+};
+
 window.openCompanyModal = function() {
   document.getElementById('companyFormWrap').classList.remove('hidden');
   document.getElementById('companySuccessWrap').classList.add('hidden');
@@ -682,17 +1063,28 @@ window.openCompanyModal = function() {
 
 window.submitJobProposal = async function(e) {
   e.preventDefault();
+  const phoneInp = document.getElementById('subJobContact');
+  if (!isValidYemeniPhone(phoneInp.value)) {
+    phoneInp.classList.add('input-invalid');
+    phoneInp.focus();
+    return;
+  }
+
   const btn = document.getElementById('subJobBtn');
   const refCode = 'JOB-' + Math.floor(1000 + Math.random() * 9000);
+  const pin = document.getElementById('subJobPin').value.trim();
+  const title = document.getElementById('subJobTitle').value.trim();
+
   const payload = {
     refCode,
-    title: document.getElementById('subJobTitle').value.trim(),
+    pin,
+    title,
     company: document.getElementById('subJobCompany').value.trim(),
     category: document.getElementById('modalCategorySelect').value,
     city: document.getElementById('subJobCity').value.trim(),
     type: document.getElementById('subJobType').value,
     description: document.getElementById('subJobDesc').value.trim(),
-    contact: document.getElementById('subJobContact').value.trim(),
+    contact: phoneInp.value.trim(),
     status: 'بانتظار المراجعة',
     createdAt: serverTimestamp(),
     createdAtText: new Date().toLocaleString('ar-YE')
@@ -701,8 +1093,10 @@ window.submitJobProposal = async function(e) {
     btn.disabled = true;
     btn.textContent = 'جارٍ إرسال الإعلان...';
     await addDoc(collection(db, "job_submissions"), payload);
+    saveTicketLocally({ type: 'job_owner', code: refCode, pin, label: `وظيفة: ${title}` });
     document.getElementById('companyForm').reset();
     document.getElementById('jobTicketDisplay').textContent = refCode;
+    document.getElementById('jobPinDisplay').textContent = pin;
     document.getElementById('companyFormWrap').classList.add('hidden');
     document.getElementById('companySuccessWrap').classList.remove('hidden');
     toast('تم إرسال إعلان الوظيفة للمراجعة برقم ' + refCode);
@@ -714,30 +1108,32 @@ window.submitJobProposal = async function(e) {
   }
 };
 
-window.copyTextEl = function(elId) {
-  const code = document.getElementById(elId).textContent;
-  navigator.clipboard?.writeText(code);
-  toast('تم النسخ: ' + code);
-};
-
 function jobCard(j) {
-  return `<article class="job">
+  const isFilled = j.filled === true;
+  const statusTag = isFilled
+    ? `<span class="tag tag-closed">تم شغل الوظيفة 🔒</span>`
+    : `<span class="tag tag-open">متاحة للتقديم 🟢</span>`;
+
+  return `<article class="job ${isFilled ? 'filled-job' : ''}">
     <div class="company-mark">${esc((j.company || 'م').slice(0, 1))}</div>
     <div class="job-main">
       <h3>${esc(j.title)}</h3>
       <p>${esc(j.company)}</p>
       <div class="meta">
+        ${statusTag}
         <span class="tag">${esc(j.category)}</span>
         <span class="tag">⌖ ${esc(j.city)}</span>
         <span class="tag">${esc(j.type)}</span>
       </div>
     </div>
-    <div class="job-actions"><button class="textbtn" onclick="showJob('${esc(j.id)}')">التفاصيل ←</button></div>
+    <div class="job-actions">
+      <button class="textbtn" onclick="showJob('${esc(j.id)}')">التفاصيل ←</button>
+    </div>
   </article>`;
 }
 
 function renderLatest() {
-  const featured = jobs.filter(j => j.featured);
+  const featured = jobs.filter(j => j.featured && !j.filled);
   const list = featured.length ? featured.slice(0, 4) : jobs.slice(0, 4);
   document.getElementById('latestJobs').innerHTML = list.length ? list.map(jobCard).join('') : '<div class="empty">لا توجد وظائف منشورة حالياً.</div>';
 }
@@ -816,9 +1212,16 @@ window.showJob = function(id) {
   const j = jobs.find(x => String(x.id) === String(id));
   if (!j) return;
   document.getElementById('jobModalTitle').textContent = j.title;
-  const contactHtml = j.contact
-    ? `<div class="notice" style="background:rgba(244,185,66,.15);color:var(--text);font-weight:700">وسيلة التقديم والتواصل: ${esc(j.contact)}</div>`
-    : `<div class="notice">تواصل مع الجهة المعلنة للتقديم على هذه الفرصة.</div>`;
+  const isFilled = j.filled === true;
+  const actionArea = isFilled
+    ? `<div class="notice" style="background:rgba(220,38,38,.1);color:var(--red);font-weight:700">🔒 تم شغل هذه الوظيفة من قِبل جهة العمل ولم تعد متاحة للتقديم.</div>
+       <button class="btn btn-outline" style="width:100%" onclick="closeModal('jobModal')">إغلاق</button>`
+    : `<div class="notice">قدّم سيرتك الذاتية (CV) مباشرة عبر منصة مِهرة لتصل فوراً إلى جهة العمل.</div>
+       <div style="display:flex;gap:8px">
+         <button class="btn btn-primary" style="flex:1" onclick="openJobApplyModal('${esc(j.id)}')">تقديم على الوظيفة وإرفاق CV</button>
+         <button class="btn btn-outline" onclick="closeModal('jobModal')">إغلاق</button>
+       </div>`;
+
   document.getElementById('jobModalBody').innerHTML = `
     <p style="color:var(--muted);font-size:13px">${esc(j.company)}</p>
     <div class="meta" style="margin:12px 0">
@@ -827,8 +1230,7 @@ window.showJob = function(id) {
       <span class="tag">${esc(j.type)}</span>
     </div>
     <p style="font-size:14px;line-height:1.9">${esc(j.description || '')}</p>
-    ${contactHtml}
-    <button class="btn btn-primary" style="width:100%" onclick="closeModal('jobModal')">حسناً</button>`;
+    ${actionArea}`;
   openModal('jobModal');
 };
 
@@ -839,7 +1241,7 @@ window.toast = function(msg) {
   const el = document.getElementById('toast');
   el.textContent = msg;
   el.classList.add('show');
-  setTimeout(() => el.classList.remove('show'), 3500);
+  setTimeout(() => el.classList.remove('show'), 3800);
 };
 window.toggleTheme = function() {
   document.documentElement.classList.toggle('dark');
@@ -847,7 +1249,14 @@ window.toggleTheme = function() {
   localStorage.setItem('mihra-theme', d ? 'dark' : 'light');
   document.getElementById('themeIcon').textContent = d ? '☀' : '☾';
 };
-window.toggleMobileMenu = function() { document.getElementById('mobileMenu').classList.toggle('hidden'); };
+window.openDrawer = function() {
+  document.getElementById('drawerBackdrop').classList.add('open');
+  document.getElementById('mobileDrawer').classList.add('open');
+};
+window.closeDrawer = function() {
+  document.getElementById('drawerBackdrop').classList.remove('open');
+  document.getElementById('mobileDrawer').classList.remove('open');
+};
 
 if (localStorage.getItem('mihra-theme') === 'dark') {
   document.documentElement.classList.add('dark');
