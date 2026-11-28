@@ -17,19 +17,16 @@
 .iconbtn{position:relative;width:40px;height:40px;border:1.5px solid var(--gold);border-radius:12px;background:var(--card);color:var(--text);display:grid;place-items:center;transition:.18s}.iconbtn:hover{background:rgba(244,185,66,.12)}
 .notif-badge{position:absolute;top:-5px;right:-5px;background:var(--red);color:#fff;font-size:10px;font-weight:700;min-width:18px;height:18px;border-radius:20px;display:grid;place-items:center;padding:0 4px}
 .btn{border:1.5px solid var(--gold);border-radius:12px;padding:10px 16px;font-weight:700;font-size:13px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.18s}.btn-primary{background:var(--gold);color:var(--navy);border-color:var(--gold)}.btn-primary:hover{background:var(--gold2);transform:translateY(-1px)}.btn-primary:disabled{opacity:.65;cursor:not-allowed;transform:none}.btn-dark{background:var(--navy);color:white;border-color:var(--gold)}.btn-outline{background:var(--card);border:1.5px solid var(--gold);color:var(--text)}.btn-outline:hover{background:rgba(244,185,66,.12)}.btn-green{background:var(--green);color:#fff;border-color:var(--green)}.menu{display:none}
-/* قائمة الهاتف الجانبية المنزلقة */
 .drawer-backdrop{position:fixed;inset:0;background:rgba(5,13,27,.55);z-index:60;display:none;backdrop-filter:blur(2px)}.drawer-backdrop.open{display:block}
 .mobile-drawer{position:fixed;top:0;right:0;bottom:0;width:min(300px,82vw);background:var(--bg);border-left:1.5px solid var(--gold);z-index:65;padding:20px 16px;display:flex;flex-direction:column;gap:12px;transform:translateX(100%);transition:transform .26s cubic-bezier(.4,0,.2,1);box-shadow:-12px 0 36px rgba(0,0,0,.22)}.mobile-drawer.open{transform:translateX(0)}
-.drawer-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:4px}.dark .drawer-title{color:#fff!important}
 .drawer-item{display:flex;align-items:center;justify-content:space-between;width:100%;padding:12px 14px;border:1.5px solid var(--gold);border-radius:12px;background:var(--card);color:var(--text);font-size:14px;font-weight:700;transition:.18s}.drawer-item:hover,.drawer-item:active{background:rgba(244,185,66,.16);transform:translateX(-2px)}
 .hero{padding:62px 0 38px;background:linear-gradient(180deg,var(--soft),var(--bg) 88%)}.hero-inner{max-width:800px;margin:auto;text-align:center}.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:30px;padding:7px 13px;color:var(--muted);font-size:12px;font-weight:600}.dot{width:8px;height:8px;border-radius:50%;background:var(--gold)}h1{font-size:clamp(30px,5vw,48px);line-height:1.35;color:var(--navy);margin:18px 0 10px}.dark h1{color:white}h1 span{color:#d99a1c}.lead{color:var(--muted);font-size:16px;line-height:1.9;margin:0 auto 24px;max-width:650px}.searchbox{display:flex;gap:8px;max-width:720px;margin:26px auto 0;background:var(--card);padding:9px;border:1.5px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}.searchbox input{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:8px 12px;color:var(--text)}.section{padding:38px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:20px;flex-wrap:wrap}.section-head h2{font-size:23px;margin:0;color:var(--navy)}.dark .section-head h2{color:#fff}.section-head p{margin:5px 0 0;color:var(--muted);font-size:13px}.category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.category{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:18px 14px;text-align:center;transition:.18s;min-height:118px}.category:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:var(--shadow)}.cat-icon{width:42px;height:42px;margin:0 auto 9px;border-radius:13px;background:rgba(244,185,66,.16);color:#b47a08;display:grid;place-items:center;font-size:21px}.category strong{display:block;font-size:14px;color:var(--text)}.category small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.urgent{background:var(--navy);color:white;border-radius:20px;padding:24px 26px;display:flex;align-items:center;justify-content:space-between;gap:18px;border:1.5px solid rgba(244,185,66,.35)}.urgent h2{margin:0 0 6px;font-size:22px}.urgent p{margin:0;color:#d2dbea;font-size:13px;line-height:1.7}.urgent-actions{display:flex;gap:9px;flex-wrap:wrap}.urgent .btn{white-space:nowrap}.jobs-list{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.job{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:17px;display:flex;gap:13px;align-items:flex-start;transition:.18s}.job.filled-job{opacity:.76;background:var(--soft)}.company-mark{width:44px;height:44px;flex:none;border-radius:13px;background:var(--soft);display:grid;place-items:center;color:var(--navy);font-weight:700}.dark .company-mark{color:var(--gold)}.dark .category strong{color:var(--gold)}.dark .category small{color:#fff}.dark .category{color:var(--gold)}.job-main{flex:1;min-width:0}.job h3{font-size:15px;margin:0 0 5px}.job p{font-size:12px;color:var(--muted);margin:0 0 9px;line-height:1.7}.meta{display:flex;flex-wrap:wrap;gap:7px}.tag{font-size:11px;padding:4px 8px;border-radius:7px;background:var(--soft);color:var(--muted)}.tag-open{background:rgba(22,134,91,.13);color:var(--green);font-weight:700}.tag-closed{background:rgba(220,38,38,.12);color:var(--red);font-weight:700}.job-actions{display:flex;flex-direction:column;gap:7px}
-/* توحيد الأزرار الصغيرة بإطار ذهبي واضح */
 .textbtn{border:1.5px solid var(--gold);background:var(--card);color:#b47a08;font-weight:700;font-size:12px;padding:6px 12px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;gap:4px;transition:.18s;white-space:nowrap}.dark .textbtn{color:var(--gold)}.textbtn:hover{background:rgba(244,185,66,.14);transform:translateY(-1px)}
 .back{border:1.5px solid var(--gold);background:var(--card);color:var(--text);padding:7px 14px;border-radius:10px;font-size:12px;font-weight:700;margin-bottom:16px;display:inline-flex;align-items:center;gap:6px;transition:.18s}.back:hover{background:rgba(244,185,66,.14)}
 .empty{padding:30px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:15px;grid-column:1/-1}.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.how-card{padding:19px;border:1px solid var(--line);border-radius:15px;background:var(--card)}.how-card b{display:block;margin-bottom:6px}.how-card p{font-size:13px;line-height:1.8;color:var(--muted);margin:0}.footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:12px}.footer-inner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}.footer-social{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.footer-link{border:1.5px solid var(--gold);background:var(--card);padding:6px 12px;border-radius:10px;color:var(--text);font:inherit;font-size:12px;font-weight:700;cursor:pointer}.footer-link:hover{background:rgba(244,185,66,.14)}.contact-label{color:var(--muted);font-size:12px}.instagram-link{width:34px;height:34px;border-radius:10px;border:1.5px solid var(--gold);background:rgba(244,185,66,.12);color:#d99a1c;display:grid;place-items:center;transition:.18s}.instagram-link svg{width:19px;height:19px}.instagram-link:hover{background:var(--gold);color:var(--navy);transform:translateY(-2px)}.page{display:none;padding:34px 0 55px;min-height:60vh}.page.active{display:block}.page-title{font-size:27px;margin:0 0 7px;color:var(--navy)}.dark .page-title{color:#fff}.page-sub{color:var(--muted);font-size:13px;margin:0 0 22px}.filters{display:flex;gap:9px;margin:18px 0 20px;flex-wrap:wrap}.filters input,.filters select,.field input,.field select,.field textarea{width:100%;border:1.5px solid var(--line);border-radius:11px;background:var(--card);color:var(--text);padding:11px 12px;outline:0;transition:.15s}.filters input:focus,.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)}.filters input{max-width:360px}.filters select{max-width:220px}
-/* التحقق الأحمر الفوري للأرقام اليمنية */
 input.input-invalid{border-color:var(--red)!important;background:rgba(220,38,38,.06)!important;color:var(--red)!important;box-shadow:0 0 0 3px rgba(220,38,38,.15)!important}
-.modal-backdrop{position:fixed;inset:0;background:rgba(5,13,27,.55);z-index:50;display:none;align-items:center;justify-content:center;padding:18px}.modal-backdrop.open{display:flex}.modal{width:min(540px,100%);max-height:90vh;overflow:auto;background:var(--card);border:1.5px solid rgba(244,185,66,.4);border-radius:19px;padding:23px;box-shadow:0 20px 70px rgba(0,0,0,.25)}.modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.modal-head h2{font-size:20px;margin:0}.close{border:1.5px solid var(--gold);background:var(--soft);color:var(--text);border-radius:10px;width:35px;height:35px;font-size:20px;display:grid;place-items:center}.field{margin-bottom:13px}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:6px}.field textarea{min-height:85px;resize:vertical}.notice{background:var(--soft);border-radius:10px;padding:10px 12px;color:var(--muted);font-size:11px;line-height:1.7;margin-bottom:14px}.ticket-box{background:rgba(22,134,91,.1);border:1px solid rgba(22,134,91,.3);border-radius:14px;padding:18px;text-align:center;margin:12px 0}.ticket-code{font-size:23px;font-weight:700;color:var(--green);letter-spacing:1.5px;margin:6px 0}.offer-card{border:1px solid var(--line);border-radius:13px;padding:14px;margin-bottom:10px;background:var(--soft)}.offer-card.accepted{border-color:var(--green);background:rgba(22,134,91,.08)}.track-stack{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}.track-stack input{width:100%;border:1.5px solid var(--line);border-radius:11px;padding:11px 12px;background:var(--card);color:var(--text);outline:0}.track-stack input:focus{border-color:var(--gold)}.saved-ticket-pill{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;border:1.5px solid var(--gold);border-radius:10px;background:var(--soft);margin-bottom:7px;font-size:12px}.toast{position:fixed;bottom:20px;left:20px;z-index:75;background:var(--navy);color:#fff;border:1px solid var(--gold);border-radius:12px;padding:12px 16px;font-size:13px;display:none;box-shadow:var(--shadow)}.toast.show{display:block}.hidden{display:none!important}
+.modal-backdrop{position:fixed;inset:0;background:rgba(5,13,27,.55);z-index:50;display:none;align-items:center;justify-content:center;padding:18px}.modal-backdrop.open{display:flex}.modal{width:min(540px,100%);max-height:90vh;overflow:auto;background:var(--card);border:1.5px solid rgba(244,185,66,.4);border-radius:19px;padding:23px;box-shadow:0 20px 70px rgba(0,0,0,.25)}.modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.modal-head h2{font-size:20px;margin:0}.close{border:1.5px solid var(--gold);background:var(--soft);color:var(--text);border-radius:10px;width:35px;height:35px;font-size:20px;display:grid;place-items:center}.field{margin-bottom:13px}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:6px}.field textarea{min-height:85px;resize:vertical}.notice{background:var(--soft);border-radius:10px;padding:10px 12px;color:var(--muted);font-size:11px;line-height:1.7;margin-bottom:14px}.ticket-box{background:rgba(22,134,91,.1);border:1.5px solid rgba(22,134,91,.35);border-radius:14px;padding:18px;text-align:center;margin:12px 0}.ticket-code{font-size:24px;font-weight:700;color:var(--green);letter-spacing:1.5px;margin:6px 0}.save-alert{background:rgba(244,185,66,.16);border:1px solid var(--gold);border-radius:10px;padding:9px 11px;font-size:12px;font-weight:700;color:#b47a08;margin-top:10px}.dark .save-alert{color:var(--gold)}.offer-card{border:1px solid var(--line);border-radius:13px;padding:14px;margin-bottom:10px;background:var(--soft)}.offer-card.accepted{border-color:var(--green);background:rgba(22,134,91,.08)}.track-stack{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}.track-stack input{width:100%;border:1.5px solid var(--line);border-radius:11px;padding:11px 12px;background:var(--card);color:var(--text);outline:0}.track-stack input:focus{border-color:var(--gold)}.saved-ticket-pill{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;border:1.5px solid var(--gold);border-radius:10px;background:var(--soft);margin-bottom:7px;font-size:12px}.toast{position:fixed;bottom:20px;left:20px;z-index:75;background:var(--navy);color:#fff;border:1px solid var(--gold);border-radius:12px;padding:12px 16px;font-size:13px;display:none;box-shadow:var(--shadow)}.toast.show{display:block}.hidden{display:none!important}
 @media(max-width:800px){.navlinks{display:none}.menu{display:grid}.nav{height:64px}.hero{padding:42px 0 25px}.category-grid{grid-template-columns:repeat(2,1fr)}.urgent{align-items:flex-start;flex-direction:column}.jobs-list{grid-template-columns:1fr}.how-grid{grid-template-columns:1fr}.section{padding:29px 0}.filters{flex-direction:column}.filters input,.filters select{max-width:none}.job{padding:14px;flex-direction:column}.job-actions{width:100%;flex-direction:row;justify-content:flex-end}}
 @media(max-width:600px){.footer-inner{flex-direction:column;align-items:flex-start}.footer-social{margin-top:4px}}
 @media(max-width:420px){.wrap{width:calc(100% - 26px)}.actions .btn{padding:8px 10px;font-size:11px}.brand{font-size:17px}.brand img{width:36px;height:36px}.searchbox{flex-direction:column}.searchbox .btn{width:100%}}
@@ -61,7 +58,6 @@ input.input-invalid{border-color:var(--red)!important;background:rgba(220,38,38,
  </div>
 </header>
 
-<!-- القائمة الجانبية للهواتف -->
 <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeDrawer()"></div>
 <aside class="mobile-drawer" id="mobileDrawer" aria-label="القائمة الجانبية">
  <div class="drawer-head">
@@ -79,6 +75,13 @@ input.input-invalid{border-color:var(--red)!important;background:rgba(220,38,38,
 
 <main id="homeView">
  <section class="hero">
+  <div class="wrap" style="display:flex;justify-content:flex-end;margin-bottom:10px">
+   <div id="promoVisitorsPill" style="display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:4px 11px;font-size:11px;color:var(--muted)">
+    <span style="width:6px;height:6px;border-radius:50%;background:var(--green)"></span>
+    <span id="uiPromoVisitorsLabel">عدد زوار المنصة</span>:
+    <strong id="uiPromoVisitorsCount" style="color:var(--text)">1,250</strong>
+   </div>
+  </div>
   <div class="wrap hero-inner">
    <div class="eyebrow"><span class="dot"></span> <span id="uiHomeEyebrow">منصة الفرص والعمل والخدمات في اليمن</span></div>
    <h1 id="uiHomeTitle">فرصتك القادمة<br><span>تبدأ من هنا.</span></h1>
@@ -197,7 +200,6 @@ input.input-invalid{border-color:var(--red)!important;background:rgba(220,38,38,
 
 <div class="modal-backdrop" id="jobModal" onclick="backdropClose(event,'jobModal')"><div class="modal"><div class="modal-head"><h2 id="jobModalTitle">تفاصيل الوظيفة</h2><button class="close" onclick="closeModal('jobModal')">×</button></div><div id="jobModalBody"></div></div></div>
 
-<!-- نافذة التقديم على وظيفة مع إرفاق CV -->
 <div class="modal-backdrop" id="jobApplyModal" onclick="backdropClose(event,'jobApplyModal')"><div class="modal">
  <div class="modal-head"><h2>التقديم على الوظيفة</h2><button class="close" onclick="closeModal('jobApplyModal')">×</button></div>
  <div id="jobApplyFormWrap">
@@ -222,23 +224,26 @@ input.input-invalid{border-color:var(--red)!important;background:rgba(220,38,38,
    <div style="font-weight:700;color:var(--green)">✓ تم إرسال طلبك وملفك بنجاح إلى جهة العمل</div>
    <div style="font-size:12px;color:var(--muted);margin-top:6px">رقم متابعة طلبك:</div>
    <div class="ticket-code" id="appTicketDisplay">APP-0000</div>
-   <div style="font-size:11px;color:var(--muted)">تم حفظ هذا الطلب في جهازك؛ سيصلك تنبيه في جرس الإشعارات فور رد الشركة.</div>
+   <div class="save-alert">⚠️ يرجى نسخ هذا الرمز أو حفظه في جهازك؛ سيصلك تنبيه في جرس الإشعارات فور رد الشركة.</div>
   </div>
-  <button class="btn btn-primary" style="width:100%" onclick="closeModal('jobApplyModal')">تم</button>
+  <div style="display:flex;gap:8px;margin-top:12px">
+   <button class="btn btn-outline" style="flex:1" onclick="copyTextEl('appTicketDisplay')">نسخ الرمز</button>
+   <button class="btn btn-primary" style="flex:1" onclick="closeModal('jobApplyModal')">تم</button>
+  </div>
  </div>
 </div></div>
 
+<!-- نافذة نشر طلب خدمة عاجلة (توليد الكود والرمز تلقائياً بدون حقل PIN يدوي) -->
 <div class="modal-backdrop" id="urgentModal" onclick="backdropClose(event,'urgentModal')"><div class="modal">
  <div class="modal-head"><h2>نشر طلب خدمة عاجلة</h2><button class="close" onclick="closeModal('urgentModal')">×</button></div>
  <div id="urgentFormWrap">
-  <div class="notice">🔒 خصوصيتك محمية 100%: رقم هاتفك لا يُنشر في الموقع إطلاقاً، ولا يظهر إلا للمهني الذي توافق عليه بنفسك باستخدام كود المتابعة السري.</div>
+  <div class="notice">🔒 خصوصيتك محمية 100%: رقم هاتفك لا يُنشر في الموقع إطلاقاً، وسيقوم النظام بتوليد رمز وكود متابعة تلقائياً لك فور الإرسال.</div>
   <form id="urgentForm" onsubmit="submitUrgentRequest(event)">
    <div class="field"><label>ما الخدمة التي تحتاجها؟</label><select id="urgService" required><option value="">اختر الخدمة</option><option>كهربائي</option><option>سباك</option><option>فني تكييف وتبريد</option><option>نجار</option><option>فني صيانة عامة</option><option>فني شبكات وإنترنت</option><option>خدمة مهنية أخرى</option></select></div>
    <div class="field"><label>المدينة / المنطقة التقريبية (بدون تفاصيل المنزل)</label><input id="urgLocation" required placeholder="مثال: صنعاء - حدة"></div>
    <div class="field"><label>اشرح ما تحتاجه</label><textarea id="urgDetails" required placeholder="صف المشكلة أو الخدمة المطلوبة باختصار..."></textarea></div>
    <div class="field"><label>رقم هاتفك أو واتساب (مخفي حتى توافق على المهني)</label><input id="urgContactValue" class="ye-phone" required type="tel" maxlength="9" inputmode="numeric" placeholder="أدخل رقم الهاتف"></div>
-   <div class="field"><label>اختر كود متابعة سري من 4 أرقام (لإدارة طلبك وقبول المهني)</label><input id="urgPin" required maxlength="4" pattern="[0-9]{4}" inputmode="numeric" placeholder="مثال: 4490"></div>
-   <button class="btn btn-primary" id="urgSubmitBtn" style="width:100%">نشر الطلب في قسم المهنيين</button>
+   <button class="btn btn-primary" id="urgSubmitBtn" style="width:100%">نشر الطلب الآن</button>
   </form>
  </div>
  <div id="urgentSuccessWrap" class="hidden">
@@ -246,11 +251,11 @@ input.input-invalid{border-color:var(--red)!important;background:rgba(220,38,38,
    <div style="font-weight:700;color:var(--green)">✓ تم نشر طلبك بنجاح ورقمك مخفي بأمان</div>
    <div style="font-size:12px;color:var(--muted);margin-top:6px">رقم الطلب المرجعي:</div>
    <div class="ticket-code" id="urgTicketDisplay">REQ-0000</div>
-   <div style="font-size:13px;font-weight:700;margin-top:4px">الكود السري: <span id="urgPinDisplay" style="color:#d99a1c">0000</span></div>
-   <div style="font-size:11px;color:var(--muted);margin-top:8px">تم حفظ التذكرة تلقائياً في جهازك لمتابعة العروض والموافقة على المهني الأنسب.</div>
+   <div style="font-size:14px;font-weight:700;margin-top:4px">الكود السري التلقائي: <span id="urgPinDisplay" style="color:#d99a1c;font-size:18px;letter-spacing:2px">0000</span></div>
+   <div class="save-alert">⚠️ تنبيه مهم: يرجى نسخ وحفظ رقم الطلب والكود السري الآن لتتمكن من فتح «متابعة طلباتي» والموافقة على المهني الأنسب.</div>
   </div>
   <div style="display:flex;gap:8px;margin-top:12px">
-   <button class="btn btn-outline" style="flex:1" onclick="copyTicketAndPin()">نسخ رقم الطلب والكود</button>
+   <button class="btn btn-outline" style="flex:1" onclick="copyTicketAndPin()">نسخ الرمز والكود</button>
    <button class="btn btn-primary" style="flex:1" onclick="closeModal('urgentModal')">تم</button>
   </div>
  </div>
@@ -281,7 +286,6 @@ input.input-invalid{border-color:var(--red)!important;background:rgba(220,38,38,
  <div id="claimResultBox" class="hidden" style="margin-top:14px"></div>
 </div></div>
 
-<!-- بوابة المتابعة الموحدة والعمودية للهواتف (عميل REQ- أو شركة JOB-) -->
 <div class="modal-backdrop" id="trackModal" onclick="backdropClose(event,'trackModal')"><div class="modal">
  <div class="modal-head"><h2>متابعة طلباتي وإعلاناتي</h2><button class="close" onclick="closeModal('trackModal')">×</button></div>
  <div id="savedTicketsQuickList" style="margin-bottom:12px"></div>
@@ -293,16 +297,16 @@ input.input-invalid{border-color:var(--red)!important;background:rgba(220,38,38,
  <div id="trackContent"><p style="font-size:12px;color:var(--muted);text-align:center">أدخل الرمز المرجعي والكود السري لإدارة طلبك العاجل أو مراجعة المتقدمين على وظيفتك.</p></div>
 </div></div>
 
-<!-- نافذة الإشعارات الفورية -->
 <div class="modal-backdrop" id="notifModal" onclick="backdropClose(event,'notifModal')"><div class="modal">
  <div class="modal-head"><h2>التنبيهات والإشعارات</h2><button class="close" onclick="closeModal('notifModal')">×</button></div>
  <div id="notifListBody"><p style="text-align:center;color:var(--muted);font-size:13px">لا توجد إشعارات جديدة حالياً.</p></div>
 </div></div>
 
+<!-- نافذة أعلن عن وظيفة (توليد رمز JOB-XXXX + كود PIN تلقائياً بمجرد إكمال رقم الهاتف) -->
 <div class="modal-backdrop" id="companyModal" onclick="backdropClose(event,'companyModal')"><div class="modal">
  <div class="modal-head"><h2>أعلن عن وظيفة</h2><button class="close" onclick="closeModal('companyModal')">×</button></div>
  <div id="companyFormWrap">
-  <div class="notice">أدخل تفاصيل الشاغر الوظيفي واختر كود متابعة سري لاستقبال طلبات المتقدمين وسيرهم الذاتية (CV) مباشرة.</div>
+  <div class="notice">أدخل تفاصيل الشاغر الوظيفي، وسيولّد النظام تلقائياً رمز الوظيفة والكود السري الخاص بشركتك لاستقبال طلبات المتقدمين وسيرهم الذاتية (CV).</div>
   <form id="companyForm" onsubmit="submitJobProposal(event)">
    <div class="field"><label>المسمى الوظيفي</label><input id="subJobTitle" required placeholder="مثال: محاسب مالي"></div>
    <div class="field"><label>اسم الشركة أو جهة العمل</label><input id="subJobCompany" required placeholder="اسم المؤسسة أو الشركة"></div>
@@ -311,21 +315,20 @@ input.input-invalid{border-color:var(--red)!important;background:rgba(220,38,38,
    <div class="field"><label>نوع الدوام</label><select id="subJobType"><option>دوام كامل</option><option>دوام جزئي</option><option>عن بُعد</option><option>عمل مؤقت</option><option>حسب الاتفاق</option></select></div>
    <div class="field"><label>وصف مختصر للمهام والشروط</label><textarea id="subJobDesc" required placeholder="اذكر المؤهلات المطلوبة وساعات العمل..."></textarea></div>
    <div class="field"><label>رقم هاتف الشركة للتواصل</label><input id="subJobContact" class="ye-phone" required type="tel" maxlength="9" inputmode="numeric" placeholder="أدخل رقم الهاتف"></div>
-   <div class="field"><label>اختر كود متابعة سري من 4 أرقام (لمراجعة المتقدمين وقبول الموظف)</label><input id="subJobPin" required maxlength="4" pattern="[0-9]{4}" inputmode="numeric" placeholder="مثال: 7520"></div>
-   <button class="btn btn-primary" id="subJobBtn" style="width:100%">إرسال إعلان الوظيفة للاعتماد</button>
+   <button class="btn btn-primary" id="subJobBtn" style="width:100%">نشر الإعلان وتوليد كود المتابعة</button>
   </form>
  </div>
  <div id="companySuccessWrap" class="hidden">
   <div class="ticket-box">
-   <div style="font-weight:700;color:var(--green)">✓ تم استلام إعلان الوظيفة بنجاح</div>
+   <div style="font-weight:700;color:var(--green)">✓ تم إرسال إعلان الوظيفة بنجاح</div>
    <div style="font-size:12px;color:var(--muted);margin-top:4px">رمز الوظيفة للمتابعة:</div>
    <div class="ticket-code" id="jobTicketDisplay">JOB-0000</div>
-   <div style="font-size:13px;font-weight:700;margin-top:4px">الكود السري للشركة: <span id="jobPinDisplay" style="color:#d99a1c">0000</span></div>
-   <div style="font-size:11px;color:var(--muted);margin-top:6px">احتفظ بالرمزين للدخول إلى «متابعة طلباتي» ومشاهدة المتقدمين وسيرهم الذاتية فور نشر الوظيفة.</div>
+   <div style="font-size:14px;font-weight:700;margin-top:4px">الكود السري التلقائي: <span id="jobPinDisplay" style="color:#d99a1c;font-size:18px;letter-spacing:2px">0000</span></div>
+   <div class="save-alert">⚠️ تنبيه مهم: يرجى نسخ وحفظ رمز الوظيفة والكود السري الآن لمتابعة المتقدمين وقبول الموظف المناسب من «متابعة طلباتي».</div>
   </div>
   <div style="display:flex;gap:8px;margin-top:12px">
    <button class="btn btn-outline" style="flex:1" onclick="copyJobAndPin()">نسخ الرمز والكود</button>
-   <button class="btn btn-primary" style="flex:1" onclick="closeModal('companyModal')">إغلاق</button>
+   <button class="btn btn-primary" style="flex:1" onclick="closeModal('companyModal')">تم</button>
   </div>
  </div>
 </div></div>
@@ -346,6 +349,11 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
+// عدّاد الزوار الدائم (يسجل +1 عند كل دخول جديد للموقع)
+if (!sessionStorage.getItem('mihra_visit_counted')) {
+  sessionStorage.setItem('mihra_visit_counted', '1');
+  setDoc(doc(db, "stats", "visitors"), { total: increment(1) }, { merge: true }).catch(() => {});
+}
 
 let siteData = null;
 let jobs = [];
@@ -358,7 +366,18 @@ function esc(s) {
   return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
 
-// التحقق الفوري من الأرقام اليمنية (9 أرقام تبدأ بـ 77, 73, 78, 70, 71)
+// توحيد النصوص العربية (تجاهل الهمزات والتشكيل والمسافات الزائدة) لضمان تطابق الأقسام 100%
+function normalizeAr(str) {
+  return String(str || '')
+    .trim()
+    .replace(/[\u064B-\u065F\u0670]/g, '') // إزالة التشكيل مثل الضمة على الباء في (بُعد)
+    .replace(/[أإآٱ]/g, 'ا')
+    .replace(/ة/g, 'ه')
+    .replace(/ى/g, 'ي')
+    .replace(/\s+/g, ' ')
+    .toLowerCase();
+}
+
 const VALID_YE_PREFIXES = ['77', '73', '78', '70', '71'];
 function isValidYemeniPhone(val) {
   const digits = String(val || '').replace(/\D/g, '');
@@ -392,7 +411,6 @@ function attachYemeniPhoneValidation() {
 }
 attachYemeniPhoneValidation();
 
-// إدارة التذاكر المحفوظة في المتصفح للإشعارات والمتابعة السريعة
 function getSavedTickets() {
   try { return JSON.parse(localStorage.getItem('mihra_saved_tickets') || '[]'); } catch { return []; }
 }
@@ -501,6 +519,14 @@ function applySiteContent(data) {
     if (data.brand.logo) document.getElementById('uiBrandLogo').src = data.brand.logo;
     document.title = `${data.brand.name || 'مِهرة'} | ${data.brand.tagline || 'فرصتك تبدأ من هنا'}`;
   }
+  if (data.promoVisitors) {
+    const pill = document.getElementById('promoVisitorsPill');
+    if (pill) {
+      pill.style.display = data.promoVisitors.enabled === false ? 'none' : 'inline-flex';
+      document.getElementById('uiPromoVisitorsLabel').textContent = data.promoVisitors.label || 'عدد زوار المنصة';
+      document.getElementById('uiPromoVisitorsCount').textContent = Number(data.promoVisitors.count || 0).toLocaleString('en-US');
+    }
+  }
   if (data.home) {
     const h = data.home;
     document.getElementById('uiHomeEyebrow').textContent = h.homeEyebrow || '';
@@ -523,6 +549,26 @@ function applySiteContent(data) {
     document.getElementById('uiUrgentTitle').textContent = data.urgent.title || '';
     document.getElementById('uiUrgentDescription').textContent = data.urgent.description || '';
     document.getElementById('uiUrgentButton').textContent = data.urgent.button || 'انشر طلباً عاجلاً';
+  }
+  if (data.ui) {
+    const u = data.ui;
+    const setTxt = (sel, val) => { const el = document.querySelector(sel); if (el && val) el.textContent = val; };
+    setTxt('.navlinks a:nth-child(1)', u.navHome);
+    setTxt('.navlinks a:nth-child(2)', u.navJobs);
+    setTxt('.navlinks a:nth-child(3)', u.navUrgent);
+    setTxt('.navlinks a:nth-child(4)', u.navTrack);
+    setTxt('.navlinks a:nth-child(5)', u.navAbout);
+    setTxt('.actions .btn-primary', u.navPostJobBtn);
+    setTxt('.urgent-actions .btn-outline', u.urgentBrowseBtn);
+    setTxt('#latestSection .section-head .btn-outline', u.viewAllJobsBtn);
+    setTxt('#latestUrgentPreview .section-head h2', u.urgentPreviewTitle);
+    setTxt('#latestUrgentPreview .section-head p', u.urgentPreviewSubtitle);
+    const upBtns = document.querySelectorAll('#latestUrgentPreview .section-head .btn-outline');
+    if (upBtns[0] && u.trackMyOrdersBtn) upBtns[0].textContent = u.trackMyOrdersBtn;
+    if (upBtns[1] && u.viewAllUrgentBtn) upBtns[1].textContent = u.viewAllUrgentBtn;
+    if (data.urgent?.enabled !== false) {
+      document.getElementById('latestUrgentPreview').classList.toggle('hidden', u.showUrgentPreview === false);
+    }
   }
   if (data.about) {
     const paragraphs = (data.about.paragraphs || []).filter(Boolean).map(p => `<p>${esc(p)}</p>`).join('');
@@ -569,7 +615,6 @@ onSnapshot(doc(db, "mihra", "content"), (snap) => {
   fetch('/api/content').then(r => r.json()).then(applySiteContent).catch(() => {});
 });
 
-// الاستماع الفوري للطلبات العاجلة العامة
 onSnapshot(query(collection(db, "urgent_requests"), orderBy("createdAt", "desc")), (snap) => {
   urgentList = snap.docs.map(d => ({ id: d.id, ...d.data() }));
   renderHomeUrgent();
@@ -610,10 +655,10 @@ function renderHomeUrgent() {
 }
 
 window.renderUrgentMarket = function() {
-  const q = (document.getElementById('urgMarketSearch')?.value || '').trim().toLowerCase();
+  const q = normalizeAr(document.getElementById('urgMarketSearch')?.value || '');
   const st = document.getElementById('urgMarketStatus')?.value || '';
   const filtered = urgentList.filter(u =>
-    (!q || ((u.service || '') + ' ' + (u.location || '') + ' ' + (u.details || '') + ' ' + (u.ticket || '')).toLowerCase().includes(q)) &&
+    (!q || normalizeAr((u.service || '') + ' ' + (u.location || '') + ' ' + (u.details || '') + ' ' + (u.ticket || '')).includes(q)) &&
     (!st || (st === 'open' ? !u.isClosed : u.isClosed === true))
   );
   const el = document.getElementById('urgentMarketResults');
@@ -641,7 +686,7 @@ window.submitUrgentRequest = async function(e) {
 
   const btn = document.getElementById('urgSubmitBtn');
   const ticket = 'REQ-' + Math.floor(1000 + Math.random() * 9000);
-  const pin = document.getElementById('urgPin').value.trim();
+  const pin = String(Math.floor(1000 + Math.random() * 9000));
   const secretKey = `${ticket}__${pin}`;
   const service = document.getElementById('urgService').value.trim();
   const location = document.getElementById('urgLocation').value.trim();
@@ -651,7 +696,7 @@ window.submitUrgentRequest = async function(e) {
 
   try {
     btn.disabled = true;
-    btn.textContent = 'جارٍ نشر الطلب وحماية الرقم...';
+    btn.textContent = 'جارٍ نشر الطلب وتوليد الرمز...';
 
     await setDoc(doc(db, "urgent_secrets", secretKey), {
       ticket, pin, clientPhone, acceptedWorkerPhone: '', acceptedWorkerName: '', createdAt: serverTimestamp()
@@ -668,12 +713,12 @@ window.submitUrgentRequest = async function(e) {
     document.getElementById('urgPinDisplay').textContent = pin;
     document.getElementById('urgentFormWrap').classList.add('hidden');
     document.getElementById('urgentSuccessWrap').classList.remove('hidden');
-    toast('تم نشر طلبك للمهنيين وحفظ رقمك بسرية تامة!');
+    toast('تم نشر طلبك وتوليد الرمز والكود السري بنجاح!');
   } catch (err) {
     toast('تعذر نشر الطلب حالياً. تأكد من الاتصال بالإنترنت.');
   } finally {
     btn.disabled = false;
-    btn.textContent = 'نشر الطلب في قسم المهنيين';
+    btn.textContent = 'نشر الطلب الآن';
   }
 };
 
@@ -726,7 +771,6 @@ window.submitWorkerOffer = async function(e) {
   }
 };
 
-// التقديم على الوظائف ورفع الـ CV
 window.openJobApplyModal = function(jobId) {
   const j = jobs.find(x => String(x.id) === String(jobId));
   if (!j || j.filled) return toast('تم شغل هذه الوظيفة.');
@@ -803,7 +847,6 @@ window.submitJobApplication = async function(e) {
   }
 };
 
-// بوابة المتابعة الموحدة (تتعرف تلقائياً على REQ- للعميل أو JOB- للشركة)
 window.openTrackModal = function() {
   renderSavedTicketsQuick();
   openModal('trackModal');
@@ -895,11 +938,9 @@ async function loadClientUrgentTicket(ticket, pin, box) {
 async function loadCompanyJobTicket(jobCode, pin, box) {
   box.innerHTML = '<p style="text-align:center;color:var(--muted)">جارٍ التحقق من لوحة الشركة والمتقدمين...</p>';
   try {
-    // البحث عن الوظيفة في المحتوى المنشور أو في طلبات الشركات قيد المراجعة
     const publishedJob = (siteData?.jobs || []).find(j => String(j.refCode || j.id).toUpperCase() === jobCode && String(j.pin || '') === pin);
 
     if (!publishedJob) {
-      // التحقق إن كانت لا تزال بانتظار اعتماد الإدارة
       const subQ = query(collection(db, "job_submissions"), where("refCode", "==", jobCode), where("pin", "==", pin));
       const subSnap = await getDocs(subQ);
       if (!subSnap.empty) {
@@ -1055,6 +1096,12 @@ window.copyJobAndPin = function() {
   toast('تم نسخ رمز الوظيفة والكود السري!');
 };
 
+window.copyTextEl = function(elId) {
+  const code = document.getElementById(elId).textContent;
+  navigator.clipboard?.writeText(code);
+  toast('تم النسخ: ' + code);
+};
+
 window.openCompanyModal = function() {
   document.getElementById('companyFormWrap').classList.remove('hidden');
   document.getElementById('companySuccessWrap').classList.add('hidden');
@@ -1072,7 +1119,7 @@ window.submitJobProposal = async function(e) {
 
   const btn = document.getElementById('subJobBtn');
   const refCode = 'JOB-' + Math.floor(1000 + Math.random() * 9000);
-  const pin = document.getElementById('subJobPin').value.trim();
+  const pin = String(Math.floor(1000 + Math.random() * 9000));
   const title = document.getElementById('subJobTitle').value.trim();
 
   const payload = {
@@ -1091,7 +1138,7 @@ window.submitJobProposal = async function(e) {
   };
   try {
     btn.disabled = true;
-    btn.textContent = 'جارٍ إرسال الإعلان...';
+    btn.textContent = 'جارٍ إرسال الإعلان وتوليد الرمز...';
     await addDoc(collection(db, "job_submissions"), payload);
     saveTicketLocally({ type: 'job_owner', code: refCode, pin, label: `وظيفة: ${title}` });
     document.getElementById('companyForm').reset();
@@ -1099,12 +1146,12 @@ window.submitJobProposal = async function(e) {
     document.getElementById('jobPinDisplay').textContent = pin;
     document.getElementById('companyFormWrap').classList.add('hidden');
     document.getElementById('companySuccessWrap').classList.remove('hidden');
-    toast('تم إرسال إعلان الوظيفة للمراجعة برقم ' + refCode);
+    toast('تم إرسال إعلان الوظيفة وتوليد الرمز والكود بنجاح!');
   } catch (err) {
     toast('تعذر إرسال الإعلان حالياً.');
   } finally {
     btn.disabled = false;
-    btn.textContent = 'إرسال إعلان الوظيفة للاعتماد';
+    btn.textContent = 'نشر الإعلان وتوليد كود المتابعة';
   }
 };
 
@@ -1179,13 +1226,27 @@ window.openCategory = function(category) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 };
 
+// مطابقة ذكية للأقسام: تشمل مطابقة الاسم المطبّع + مطابقة نوع الدوام (عن بُعد) عند فتح قسم وظائف عن بُعد
+function matchesCategory(job, selectedCat) {
+  if (!selectedCat) return true;
+  const normCat = normalizeAr(selectedCat);
+  const jobCat = normalizeAr(job.category);
+  const jobType = normalizeAr(job.type);
+
+  if (jobCat === normCat) return true;
+  if (normCat.includes('عن بعد') && (jobType.includes('عن بعد') || jobCat.includes('عن بعد'))) {
+    return true;
+  }
+  return false;
+}
+
 window.renderJobs = function() {
-  const q = (document.getElementById('jobsSearch').value || '').trim().toLowerCase();
-  const city = document.getElementById('jobsCity').value;
+  const q = normalizeAr(document.getElementById('jobsSearch').value || '');
+  const city = normalizeAr(document.getElementById('jobsCity').value || '');
   const filtered = jobs.filter(j =>
-    (!activeCategory || j.category === activeCategory) &&
-    (!q || ((j.title || '') + ' ' + (j.company || '') + ' ' + (j.category || '')).toLowerCase().includes(q)) &&
-    (!city || j.city === city)
+    matchesCategory(j, activeCategory) &&
+    (!q || normalizeAr((j.title || '') + ' ' + (j.company || '') + ' ' + (j.category || '') + ' ' + (j.type || '')).includes(q)) &&
+    (!city || normalizeAr(j.city) === city)
   );
   document.getElementById('jobsResults').innerHTML = filtered.length
     ? filtered.map(jobCard).join('')
