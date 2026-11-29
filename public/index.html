@@ -233,7 +233,6 @@ input.input-invalid{border-color:var(--red)!important;background:rgba(220,38,38,
  </div>
 </div></div>
 
-<!-- نافذة نشر طلب خدمة عاجلة (توليد الكود والرمز تلقائياً بدون حقل PIN يدوي) -->
 <div class="modal-backdrop" id="urgentModal" onclick="backdropClose(event,'urgentModal')"><div class="modal">
  <div class="modal-head"><h2>نشر طلب خدمة عاجلة</h2><button class="close" onclick="closeModal('urgentModal')">×</button></div>
  <div id="urgentFormWrap">
@@ -302,7 +301,6 @@ input.input-invalid{border-color:var(--red)!important;background:rgba(220,38,38,
  <div id="notifListBody"><p style="text-align:center;color:var(--muted);font-size:13px">لا توجد إشعارات جديدة حالياً.</p></div>
 </div></div>
 
-<!-- نافذة أعلن عن وظيفة (توليد رمز JOB-XXXX + كود PIN تلقائياً بمجرد إكمال رقم الهاتف) -->
 <div class="modal-backdrop" id="companyModal" onclick="backdropClose(event,'companyModal')"><div class="modal">
  <div class="modal-head"><h2>أعلن عن وظيفة</h2><button class="close" onclick="closeModal('companyModal')">×</button></div>
  <div id="companyFormWrap">
@@ -336,7 +334,7 @@ input.input-invalid{border-color:var(--red)!important;background:rgba(220,38,38,
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
-import { getFirestore, doc, setDoc, getDoc, getDocs, updateDoc, onSnapshot, collection, addDoc, query, where, orderBy, increment, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+import { getFirestore, doc, setDoc, getDoc, getDocs, updateDoc, deleteDoc, onSnapshot, collection, addDoc, query, where, orderBy, increment, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyCIs30TN4T6XaEYPeNj0f9yN9Fwq7HZEs0",
@@ -349,7 +347,7 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
-// عدّاد الزوار الدائم (يسجل +1 عند كل دخول جديد للموقع)
+
 if (!sessionStorage.getItem('mihra_visit_counted')) {
   sessionStorage.setItem('mihra_visit_counted', '1');
   setDoc(doc(db, "stats", "visitors"), { total: increment(1) }, { merge: true }).catch(() => {});
@@ -359,6 +357,7 @@ let siteData = null;
 let jobs = [];
 let categories = [];
 let urgentList = [];
+let jobStatusesMap = {};
 let activeCategory = '';
 let localNotifications = JSON.parse(localStorage.getItem('mihra_notifs') || '[]');
 
@@ -366,11 +365,10 @@ function esc(s) {
   return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
 
-// توحيد النصوص العربية (تجاهل الهمزات والتشكيل والمسافات الزائدة) لضمان تطابق الأقسام 100%
 function normalizeAr(str) {
   return String(str || '')
     .trim()
-    .replace(/[\u064B-\u065F\u0670]/g, '') // إزالة التشكيل مثل الضمة على الباء في (بُعد)
+    .replace(/[\u064B-\u065F\u0670]/g, '')
     .replace(/[أإآٱ]/g, 'ا')
     .replace(/ة/g, 'ه')
     .replace(/ى/g, 'ي')
@@ -421,10 +419,10 @@ function saveTicketLocally(item) {
   setupTicketWatchers();
 }
 
-function pushNotification(text, code = '', pin = '') {
-  const id = code + '_' + text;
+function pushNotification(text, code = '', pin = '', appId = '') {
+  const id = (code || appId) + '_' + text;
   if (localNotifications.some(n => n.id === id)) return;
-  localNotifications.unshift({ id, text, code, pin, time: new Date().toLocaleTimeString('ar-YE', { hour: '2-digit', minute: '2-digit' }), read: false });
+  localNotifications.unshift({ id, text, code, pin, appId, time: new Date().toLocaleTimeString('ar-YE', { hour: '2-digit', minute: '2-digit' }), read: false });
   localStorage.setItem('mihra_notifs', JSON.stringify(localNotifications.slice(0, 20)));
   updateNotifBadge();
   toast('🔔 ' + text);
@@ -476,7 +474,7 @@ function setupTicketWatchers() {
         if (!snap.exists()) return;
         const d = snap.data();
         if (d.status === 'مقبول') {
-          pushNotification(`مبارك! تم قبول طلب توظيفك (${t.code}) في وظيفة: ${d.jobTitle}`, t.code, '');
+          pushNotification(`مبارك! تم قبول طلب توظيفك (${t.code}) في وظيفة: ${d.jobTitle}`, t.code, '', t.appId);
         }
       });
       activeWatchers.push(unsub);
@@ -493,17 +491,56 @@ window.openNotificationsModal = function() {
   if (!localNotifications.length) {
     body.innerHTML = '<p style="text-align:center;color:var(--muted);font-size:13px">لا توجد تنبيهات حالياً.</p>';
   } else {
-    body.innerHTML = localNotifications.map(n => `
-      <div class="offer-card" style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+    body.innerHTML = localNotifications.map(n => {
+      let actionBtn = '';
+      if (n.appId) {
+        actionBtn = `<button class="textbtn" onclick="closeModal('notifModal');openApplicantResult('${esc(n.appId)}')">فتح ←</button>`;
+      } else if (n.code && n.pin && !n.pin.includes('__')) {
+        actionBtn = `<button class="textbtn" onclick="closeModal('notifModal');openTrackWith('${esc(n.code)}','${esc(n.pin)}')">فتح ←</button>`;
+      }
+      return `<div class="offer-card" style="display:flex;justify-content:space-between;align-items:center;gap:10px">
         <div>
           <div style="font-size:13px;font-weight:700">${esc(n.text)}</div>
           <small style="color:var(--muted)">${esc(n.time)}</small>
         </div>
-        ${n.code && n.pin && !n.pin.includes('__') ? `<button class="textbtn" onclick="closeModal('notifModal');openTrackWith('${esc(n.code)}','${esc(n.pin)}')">فتح</button>` : ''}
-      </div>
-    `).join('');
+        ${actionBtn}
+      </div>`;
+    }).join('');
   }
   openModal('notifModal');
+};
+
+window.openApplicantResult = async function(appId) {
+  try {
+    const snap = await getDoc(doc(db, "job_applications", appId));
+    if (!snap.exists()) return toast('تعذر العثور على تفاصيل الطلب.');
+    const appData = snap.data();
+    const jobObj = (siteData?.jobs || []).find(j => String(j.refCode || j.id) === String(appData.jobRefCode));
+    const companyPhone = jobObj?.contact || '';
+    const cleanPhone = String(companyPhone).replace(/\D/g, '');
+    const waPhone = cleanPhone.startsWith('967') ? cleanPhone : (cleanPhone.length === 9 ? '967' + cleanPhone : cleanPhone);
+
+    document.getElementById('jobModalTitle').textContent = 'تفاصيل قبول الوظيفة';
+    document.getElementById('jobModalBody').innerHTML = `
+      <div class="ticket-box">
+        <div style="font-weight:700;color:var(--green);font-size:16px">🎉 مبارك ${esc(appData.fullName)}! تم قبول طلبك</div>
+        <div style="font-size:13px;margin-top:6px">الوظيفة: <b>${esc(appData.jobTitle)}</b></div>
+        ${jobObj ? `<div style="font-size:12px;color:var(--muted);margin-top:4px">الجهة: ${esc(jobObj.company)} · ${esc(jobObj.city)}</div>` : ''}
+        <div style="font-size:12px;color:var(--muted);margin-top:4px">رقم الطلب: ${esc(appData.appCode)}</div>
+      </div>
+      ${companyPhone ? `
+        <div class="notice" style="font-weight:700;color:var(--text)">تواصل مع جهة العمل لإتمام إجراءات المباشرة: ${esc(companyPhone)}</div>
+        <div style="display:flex;gap:8px;margin-bottom:10px">
+          <a class="btn btn-green" style="flex:1" href="tel:${esc(companyPhone)}">اتصال بالشركة 📞</a>
+          <a class="btn btn-outline" style="flex:1" href="https://wa.me/${waPhone}" target="_blank" rel="noopener">واتساب ↗</a>
+        </div>
+      ` : `<div class="notice">ستتواصل معك جهة العمل عبر رقمك المسجل (${esc(appData.phone)}) قريباً.</div>`}
+      <button class="btn btn-primary" style="width:100%" onclick="closeModal('jobModal')">حسناً</button>
+    `;
+    openModal('jobModal');
+  } catch (err) {
+    toast('تعذر فتح تفاصيل القبول.');
+  }
 };
 
 function applySiteContent(data) {
@@ -594,8 +631,10 @@ function applySiteContent(data) {
 
   document.getElementById('modalCategorySelect').innerHTML = '<option value="">اختر المجال</option>' + categories.map(c => `<option>${esc(c.name)}</option>`).join('');
 
-  // الفرز التلقائي: الوظائف المتاحة أولاً، والوظائف التي تم شغلها في الأسفل
-  const rawJobs = (data.jobs || []).filter(j => j.enabled !== false);
+  const rawJobs = (data.jobs || []).filter(j => j.enabled !== false).map(j => {
+    const st = jobStatusesMap[String(j.id)] || jobStatusesMap[String(j.refCode || '')];
+    return st ? { ...j, filled: st.filled === true } : j;
+  });
   jobs = [
     ...rawJobs.filter(j => !j.filled),
     ...rawJobs.filter(j => j.filled === true)
@@ -607,6 +646,12 @@ function applySiteContent(data) {
   renderLatest();
   renderJobs();
 }
+
+onSnapshot(collection(db, "job_statuses"), (snap) => {
+  jobStatusesMap = {};
+  snap.docs.forEach(d => { jobStatusesMap[d.id] = d.data(); });
+  if (siteData) applySiteContent(siteData);
+});
 
 onSnapshot(doc(db, "mihra", "content"), (snap) => {
   if (snap.exists()) applySiteContent(snap.data());
@@ -938,24 +983,33 @@ async function loadClientUrgentTicket(ticket, pin, box) {
 async function loadCompanyJobTicket(jobCode, pin, box) {
   box.innerHTML = '<p style="text-align:center;color:var(--muted)">جارٍ التحقق من لوحة الشركة والمتقدمين...</p>';
   try {
-    const publishedJob = (siteData?.jobs || []).find(j => String(j.refCode || j.id).toUpperCase() === jobCode && String(j.pin || '') === pin);
+    let publishedJob = (siteData?.jobs || []).find(j => String(j.refCode || j.id).toUpperCase() === jobCode && String(j.pin || '') === pin);
 
     if (!publishedJob) {
-      const subQ = query(collection(db, "job_submissions"), where("refCode", "==", jobCode), where("pin", "==", pin));
+      const subQ = query(collection(db, "job_submissions"), where("refCode", "==", jobCode));
       const subSnap = await getDocs(subQ);
-      if (!subSnap.empty) {
-        box.innerHTML = '<div class="notice" style="color:#b47a08;font-weight:700">⏳ إعلان الوظيفة مسجل بنجاح وهو بانتظار اعتماد النشر من إدارة مِهرة.</div>';
+      const matchedSub = subSnap.docs.map(d => d.data()).find(s => String(s.pin || '') === pin);
+      if (matchedSub) {
+        if (matchedSub.status === 'تم النشر') {
+          publishedJob = { id: jobCode, refCode: jobCode, pin, title: matchedSub.title, filled: false };
+        } else {
+          box.innerHTML = '<div class="notice" style="color:#b47a08;font-weight:700">⏳ إعلان الوظيفة مسجل بنجاح وهو بانتظار اعتماد النشر من إدارة مِهرة.</div>';
+          return;
+        }
       } else {
         box.innerHTML = '<div class="notice" style="color:var(--red)">رمز الوظيفة أو الكود السري غير صحيح.</div>';
+        return;
       }
-      return;
     }
+
+    const st = jobStatusesMap[String(publishedJob.id)] || jobStatusesMap[jobCode];
+    const isFilled = st ? st.filled === true : (publishedJob.filled === true);
 
     const appsQ = query(collection(db, "job_applications"), where("jobRefCode", "==", jobCode));
     const appsSnap = await getDocs(appsQ);
     const applicants = appsSnap.docs.map(d => ({ docId: d.id, ...d.data() }));
 
-    let headerHtml = publishedJob.filled
+    let headerHtml = isFilled
       ? `<div class="notice" style="background:rgba(22,134,91,.12);color:var(--green);font-weight:700">✓ تم شغل هذه الوظيفة (${esc(publishedJob.title)}) — تم فرزها كمغلقة في الموقع. <button class="textbtn" style="margin-right:8px" onclick="toggleJobFilledStatus('${esc(publishedJob.id)}', false, '${esc(jobCode)}', '${esc(pin)}')">إعادة فتح الوظيفة 🔄</button></div>`
       : `<div class="notice"><b>${esc(publishedJob.title)}</b> — المتقدمون على الوظيفة (${applicants.length}):</div>`;
 
@@ -985,17 +1039,19 @@ async function loadCompanyJobTicket(jobCode, pin, box) {
 
     box.innerHTML = headerHtml + appsHtml;
   } catch (err) {
+    console.error(err);
     box.innerHTML = '<div class="notice" style="color:var(--red)">حدث خطأ أثناء تحميل بيانات الوظيفة.</div>';
   }
 }
 
 window.hireApplicant = async function(jobId, appDocId, jobCode, pin) {
-  if (!siteData || !Array.isArray(siteData.jobs)) return;
   try {
     await updateDoc(doc(db, "job_applications", appDocId), { status: 'مقبول' });
-    siteData.jobs = siteData.jobs.map(j => String(j.id) === String(jobId) ? { ...j, filled: true } : j);
-    await setDoc(doc(db, "mihra", "content"), siteData);
-    toast('✓ تم قبول المرشح وفرز الوظيفة تلقائياً كـ «تم شغل الوظيفة»!');
+    await setDoc(doc(db, "job_statuses", String(jobId)), { filled: true, jobRefCode: jobCode, updatedAt: serverTimestamp() }, { merge: true });
+    if (jobCode && String(jobCode) !== String(jobId)) {
+      await setDoc(doc(db, "job_statuses", String(jobCode)), { filled: true, jobRefCode: jobCode, updatedAt: serverTimestamp() }, { merge: true });
+    }
+    toast('✓ تم قبول المرشح وتحويل الوظيفة إلى «تم شغل الوظيفة» بنجاح!');
     loadCompanyJobTicket(jobCode, pin, document.getElementById('trackContent'));
   } catch (err) {
     toast('تعذر إتمام القبول: ' + err.message);
@@ -1003,10 +1059,11 @@ window.hireApplicant = async function(jobId, appDocId, jobCode, pin) {
 };
 
 window.toggleJobFilledStatus = async function(jobId, isFilled, jobCode, pin) {
-  if (!siteData || !Array.isArray(siteData.jobs)) return;
   try {
-    siteData.jobs = siteData.jobs.map(j => String(j.id) === String(jobId) ? { ...j, filled: isFilled } : j);
-    await setDoc(doc(db, "mihra", "content"), siteData);
+    await setDoc(doc(db, "job_statuses", String(jobId)), { filled: isFilled, jobRefCode: jobCode, updatedAt: serverTimestamp() }, { merge: true });
+    if (jobCode && String(jobCode) !== String(jobId)) {
+      await setDoc(doc(db, "job_statuses", String(jobCode)), { filled: isFilled, jobRefCode: jobCode, updatedAt: serverTimestamp() }, { merge: true });
+    }
     toast(isFilled ? 'تم إغلاق الوظيفة.' : 'تمت إعادة فتح الوظيفة للمتقدمين من جديد.');
     loadCompanyJobTicket(jobCode, pin, document.getElementById('trackContent'));
   } catch (err) {
@@ -1226,7 +1283,6 @@ window.openCategory = function(category) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 };
 
-// مطابقة ذكية للأقسام: تشمل مطابقة الاسم المطبّع + مطابقة نوع الدوام (عن بُعد) عند فتح قسم وظائف عن بُعد
 function matchesCategory(job, selectedCat) {
   if (!selectedCat) return true;
   const normCat = normalizeAr(selectedCat);

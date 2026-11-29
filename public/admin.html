@@ -57,7 +57,7 @@
      <div class="stat"><small>الوظائف المنشورة</small><b id="statJobs">—</b></div>
     </div>
     <div class="panel"><div class="panel-head"><div><h2>مرحباً بك في إدارة مِهرة الفورية</h2><p>إحصائية «الزوار الحقيقيون» أعلاه محمية سحابياً ولا يمكن تعديلها أو حذفها، وتظهر للإدارة فقط.</p></div></div>
-     <div class="help">لتعديل الرقم الترويجي للزوار الذي يظهر في زاوية الصفحة الرئيسية للعامة، انتقل إلى تبويب <b>«الصفحة الرئيسية والزوار»</b> ضمن قسم تعديل العرض والمحتوى.</div>
+     <div class="help">يمكنك تعديل أو حذف أي وظيفة مباشرة من تبويب <b>«إعلانات الشركات»</b> أو تبويب <b>«الوظائف المنشورة»</b> وسيتم تحديث الموقع العام فوراً.</div>
     </div>
     <div class="panel"><h2>حالة الربط والجلسة</h2><p class="muted" id="publishStatus">متصل بقاعدة البيانات الفورية Firebase Firestore · الجلسة محمية وتنتهي تلقائياً بعد ساعة من مغادرة جميع الموظفين للوحة.</p></div>
    </section>
@@ -65,7 +65,7 @@
    <section class="section" id="tab-submissions">
     <div class="panel">
      <div class="panel-head">
-      <div><h2>إعلانات الوظائف الواردة من الشركات (بث مباشر)</h2><p>راجع بيانات الإعلان واضغط «اعتماد ونشر في الموقع» ليظهر فوراً للباحثين عن عمل.</p></div>
+      <div><h2>إعلانات الوظائف الواردة من الشركات (بث مباشر)</h2><p>راجع بيانات الإعلان واعتمد النشر، أو عدّل الوظيفة أو احذفها من الموقع نهائياً بضغطة زر.</p></div>
      </div>
      <div id="submissionsList"><p class="muted">جارٍ تحميل الإعلانات الواردة...</p></div>
     </div>
@@ -140,13 +140,13 @@
    </section>
 
    <section class="section" id="tab-jobs">
-    <div class="panel"><div class="panel-head"><div><h2>الوظائف المنشورة حالياً</h2><p>أضف فرص العمل وعدّل تفاصيلها وانسخ رمز المتابعة والكود السري لتسليمه للشركات.</p></div><button class="btn primary" id="addJob">＋ إضافة وظيفة</button></div><div id="jobList"></div></div>
+    <div class="panel"><div class="panel-head"><div><h2>الوظائف المنشورة حالياً</h2><p>أضف فرص العمل أو عدّلها أو احذفها من الموقع مباشرة.</p></div><button class="btn primary" id="addJob">＋ إضافة وظيفة</button></div><div id="jobList"></div></div>
     <div class="panel hidden" id="jobEditor"><div class="panel-head"><div><h2 id="jobEditorTitle">إضافة وظيفة</h2><p>أدخل بيانات الإعلان ثم احفظ (يولّد النظام الرمز والكود تلقائياً).</p></div><button class="mini" id="cancelJob">إغلاق</button></div>
      <input type="hidden" id="jobId">
      <div class="grid2"><div class="field"><label>المسمى الوظيفي</label><input id="jobTitle"></div><div class="field"><label>اسم الشركة</label><input id="jobCompany"></div><div class="field"><label>المدينة</label><input id="jobCity"></div><div class="field"><label>نوع الدوام</label><select id="jobType"><option>دوام كامل</option><option>دوام جزئي</option><option>عن بُعد</option><option>عمل مؤقت</option><option>حسب الاتفاق</option></select></div><div class="field"><label>القسم</label><select id="jobCategory"></select></div><div class="field"><label>وسيلة التقديم / التواصل</label><input id="jobContact" placeholder="رقم هاتف الشركة"></div></div>
      <div class="field"><label>وصف الوظيفة</label><textarea id="jobDescription"></textarea></div>
      <div class="grid2"><label class="checkrow"><input type="checkbox" id="jobEnabled" checked> نشر الوظيفة على الموقع</label><label class="checkrow"><input type="checkbox" id="jobFeatured"> تمييز الوظيفة في الأحدث</label></div>
-     <button class="btn primary" id="saveJob">تأكيد بيانات الوظيفة</button>
+     <button class="btn primary" id="saveJob">حفظ ونشر الوظيفة في الموقع</button>
     </div>
    </section>
 
@@ -209,7 +209,6 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 const contentDocRef = doc(db, "mihra", "content");
 
-// إدارة انتهاء الجلسة الذكية (تنتهي بعد ساعة واحدة فقط إذا لم يكن أي موظف فاتحاً للوحة الإدارة)
 const ONE_HOUR_MS = 60 * 60 * 1000;
 const LAST_ACTIVE_KEY = 'mihra_admin_last_active';
 const OPEN_TABS_KEY = 'mihra_admin_open_tabs';
@@ -220,7 +219,6 @@ function registerOpenTab() {
   try {
     const tabs = JSON.parse(localStorage.getItem(OPEN_TABS_KEY) || '{}');
     tabs[TAB_ID] = Date.now();
-    // تنظيف التبويبات المغلقة منذ أكثر من دقيقة
     for (const k of Object.keys(tabs)) {
       if (Date.now() - tabs[k] > 60000) delete tabs[k];
     }
@@ -348,7 +346,6 @@ function showLogin() { $('adminApp').classList.add('hidden'); $('loginScreen').c
 
 onAuthStateChanged(auth, async (user) => {
   if (user) {
-    // التحقق من مرور أكثر من ساعة دون وجود أي تبويب إدارة نشط
     const lastActive = Number(localStorage.getItem(LAST_ACTIVE_KEY) || 0);
     if (lastActive > 0 && (Date.now() - lastActive > ONE_HOUR_MS) && !hasOtherActiveAdminTabs()) {
       localStorage.removeItem(LAST_ACTIVE_KEY);
@@ -391,24 +388,24 @@ $('logoutBtn').onclick = async () => {
 };
 
 document.querySelectorAll('.navbtn').forEach(b => b.onclick = () => switchTab(b.dataset.tab));
-function switchTab(tab) {
+window.switchTab = function(tab) {
   document.querySelectorAll('.navbtn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
   document.querySelectorAll('.section').forEach(s => s.classList.toggle('active', s.id === 'tab-' + tab));
   const labels = {
     dashboard: ['نظرة عامة', 'إدارة محتوى موقع مِهرة والزوار الحقيقيين وإعلانات الشركات لحظياً.'],
-    submissions: ['إعلانات الشركات الواردة', 'راجع إعلانات الوظائف المرسلة من الشركات وانشرها بضغطة زر.'],
+    submissions: ['إعلانات الشركات الواردة', 'راجع إعلانات الوظائف المرسلة من الشركات وانشرها أو عدّلها أو احذفها.'],
     requests: ['الطلبات العاجلة الواردة', 'متابعة طلبات الزوار في السوق الذاتي.'],
     home: ['الصفحة الرئيسية والزوار', 'تحرير العناوين والنصوص والعداد الترويجي للزوار في الواجهة.'],
     uiControls: ['نصوص القوائم والأزرار', 'تعديل جميع مسميات القوائم والأزرار التفاعلية في الموقع.'],
     categories: ['الأقسام والتخصصات', 'إضافة وتعديل وترتيب مجالات الوظائف.'],
-    jobs: ['الوظائف المنشورة', 'إضافة فرص العمل وتحديثها ونسخ أكواد المتابعة للشركات.'],
+    jobs: ['الوظائف المنشورة', 'إضافة فرص العمل أو تعديلها أو حذفها من الموقع مباشرة.'],
     urgent: ['إعدادات الطلب العاجل', 'إدارة مربع طلب الخدمات المهنية العاجلة في الموقع.'],
     about: ['من نحن والتواصل', 'تحديث نبذة المؤسسة وروابط التواصل.'],
     how: ['طريقة الاستخدام', 'تعديل خطوات استخدام الموقع.']
   };
   $('pageTitle').textContent = labels[tab][0];
   $('pageDesc').textContent = labels[tab][1];
-}
+};
 
 function listenVisitorsCounter() {
   if (unsubVisitors) unsubVisitors();
@@ -440,6 +437,7 @@ window.renderSubmissions = function() {
   $('submissionsList').innerHTML = jobSubmissions.map(s => {
     const isApproved = s.status === 'تم النشر';
     const pillClass = isApproved ? 'pill-done' : 'pill-proc';
+    const publishedIdx = (content?.jobs || []).findIndex(j => j.refCode === s.refCode);
     return `<div class="item">
       <span class="item-icon">🏢</span>
       <div class="item-main">
@@ -450,7 +448,8 @@ window.renderSubmissions = function() {
       </div>
       <div class="item-actions">
         ${!isApproved ? `<button class="mini wa" onclick="approveJobSubmission('${s.docId}')">✓ اعتماد ونشر في الموقع</button>` : ''}
-        <button class="mini del" onclick="deleteJobSubmission('${s.docId}')">حذف</button>
+        ${publishedIdx >= 0 ? `<button class="mini" onclick="switchTab('jobs');editJob(${publishedIdx})">تعديل الوظيفة ✎</button>` : ''}
+        <button class="mini del" onclick="deleteJobSubmission('${s.docId}','${escapeAttr(s.refCode || '')}')">حذف من الموقع 🗑️</button>
       </div>
     </div>`;
   }).join('');
@@ -480,6 +479,7 @@ window.approveJobSubmission = async function(docId) {
     await setDoc(contentDocRef, content);
     await updateDoc(doc(db, "job_submissions", docId), { status: 'تم النشر' });
     renderJobs();
+    renderSubmissions();
     updateStats();
     toast('⚡ تم اعتماد الوظيفة ونشرها في الموقع العام فوراً!');
   } catch (e) {
@@ -487,11 +487,20 @@ window.approveJobSubmission = async function(docId) {
   }
 };
 
-window.deleteJobSubmission = async function(docId) {
-  if (!confirm('هل تريد حذف هذا الإعلان؟')) return;
+window.deleteJobSubmission = async function(docId, refCode) {
+  if (!confirm('هل تريد حذف هذا الإعلان والوظيفة المرتبطة به من الموقع نهائياً؟')) return;
   try {
     await deleteDoc(doc(db, "job_submissions", docId));
-    toast('تم حذف الإعلان.');
+    if (refCode && content && Array.isArray(content.jobs)) {
+      const before = content.jobs.length;
+      content.jobs = content.jobs.filter(j => j.refCode !== refCode);
+      if (content.jobs.length !== before) {
+        await setDoc(contentDocRef, content);
+        renderJobs();
+        updateStats();
+      }
+    }
+    toast('🗑️ تم حذف الإعلان والوظيفة من الموقع نهائياً.');
   } catch (e) {
     toast('تعذر الحذف: ' + e.message);
   }
@@ -563,6 +572,7 @@ async function loadContent() {
     fillForms();
     renderCategories();
     renderJobs();
+    renderSubmissions();
     updateStats();
   } catch (err) {
     toast('تعذر تحميل البيانات: ' + err.message);
@@ -666,7 +676,7 @@ window.deleteCategory = function(i) { if (!confirm('هل تريد حذف هذا 
 $('addCategory').onclick = () => window.editCategory(-1);
 
 function renderJobs() {
-  $('jobList').innerHTML = (content.jobs || []).map((j, i) => `<div class="item"><span class="item-icon">▤</span><div class="item-main"><b>${escapeAttr(j.title)} ${j.refCode ? `<span style="color:#b57c12">(${escapeAttr(j.refCode)} · الكود: ${escapeAttr(j.pin || '—')})</span>` : ''}</b><small>${escapeAttr(j.company)} · ${escapeAttr(j.category)} · ${escapeAttr(j.type)} · ${j.filled ? 'تم شغلها 🔒' : (j.enabled === false ? 'متوقفة' : 'منشورة')}</small></div><div class="item-actions">${j.refCode ? `<button class="mini wa" onclick="copyJobCreds('${escapeAttr(j.refCode)}','${escapeAttr(j.pin || '')}')">نسخ الكود 📋</button>` : ''}<button class="mini" onclick="editJob(${i})">تعديل</button><button class="mini del" onclick="deleteJob(${i})">حذف</button></div></div>`).join('') || '<p class="muted">لا توجد وظائف مضافة.</p>';
+  $('jobList').innerHTML = (content.jobs || []).map((j, i) => `<div class="item"><span class="item-icon">▤</span><div class="item-main"><b>${escapeAttr(j.title)} ${j.refCode ? `<span style="color:#b57c12">(${escapeAttr(j.refCode)} · الكود: ${escapeAttr(j.pin || '—')})</span>` : ''}</b><small>${escapeAttr(j.company)} · ${escapeAttr(j.category)} · ${escapeAttr(j.type)} · ${j.filled ? 'تم شغلها 🔒' : (j.enabled === false ? 'متوقفة' : 'منشورة')}</small></div><div class="item-actions">${j.refCode ? `<button class="mini wa" onclick="copyJobCreds('${escapeAttr(j.refCode)}','${escapeAttr(j.pin || '')}')">نسخ الكود 📋</button>` : ''}<button class="mini" onclick="editJob(${i})">تعديل ✎</button><button class="mini del" onclick="deleteJob(${i})">حذف 🗑️</button></div></div>`).join('') || '<p class="muted">لا توجد وظائف مضافة.</p>';
 }
 
 window.copyJobCreds = function(code, pin) {
@@ -685,7 +695,7 @@ window.editJob = function(i) {
 
 $('addJob').onclick = () => window.editJob(-1);
 $('cancelJob').onclick = () => $('jobEditor').classList.add('hidden');
-$('saveJob').onclick = () => {
+$('saveJob').onclick = async () => {
   const existing = Number($('saveJob').dataset.index) >= 0 ? content.jobs[Number($('saveJob').dataset.index)] : null;
   const refCode = existing?.refCode || ('JOB-' + Math.floor(1000 + Math.random() * 9000));
   const pin = existing?.pin || String(Math.floor(1000 + Math.random() * 9000));
@@ -707,11 +717,32 @@ $('saveJob').onclick = () => {
   if (!j.title || !j.company || !j.city) return toast('أدخل المسمى الوظيفي واسم الشركة والمدينة');
   const i = Number($('saveJob').dataset.index);
   if (i === -1) content.jobs.unshift(j); else content.jobs[i] = j;
-  renderJobs(); updateStats(); $('jobEditor').classList.add('hidden');
-  toast(`تم تجهيز الوظيفة (${refCode} | الكود: ${pin}) — اضغط «حفظ ونشر التعديلات فوراً»`);
+  try {
+    await setDoc(contentDocRef, content);
+    renderJobs(); renderSubmissions(); updateStats(); $('jobEditor').classList.add('hidden');
+    toast(`⚡ تم حفظ ونشر الوظيفة (${refCode} | الكود: ${pin}) في الموقع فوراً!`);
+  } catch (e) {
+    toast('تعذر حفظ الوظيفة: ' + e.message);
+  }
 };
 
-window.deleteJob = function(i) { if (!confirm('هل تريد حذف هذه الوظيفة؟')) return; content.jobs.splice(i, 1); renderJobs(); updateStats(); };
+window.deleteJob = async function(i) {
+  if (!confirm('هل تريد حذف هذه الوظيفة من الموقع نهائياً؟')) return;
+  try {
+    const removed = content.jobs.splice(i, 1)[0];
+    await setDoc(contentDocRef, content);
+    if (removed?.refCode) {
+      const matchedSub = jobSubmissions.find(s => s.refCode === removed.refCode);
+      if (matchedSub) await deleteDoc(doc(db, "job_submissions", matchedSub.docId));
+    }
+    renderJobs();
+    renderSubmissions();
+    updateStats();
+    toast('🗑️ تم حذف الوظيفة من الموقع نهائياً.');
+  } catch (e) {
+    toast('تعذر الحذف: ' + e.message);
+  }
+};
 
 $('publishBtn').onclick = async () => {
   try {
