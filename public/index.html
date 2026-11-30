@@ -16,7 +16,7 @@
 .topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--navy);font-size:20px}.dark .brand{color:#fff}.brand img{width:42px;height:42px;object-fit:contain;background:var(--navy);border-radius:12px;padding:5px}.brand small{font:600 10px Arial;color:var(--muted);display:block;letter-spacing:1px}.navlinks{display:flex;align-items:center;gap:20px;font-size:14px;color:var(--muted)}.navlinks a:hover,.navlinks a.active{color:var(--navy);font-weight:700}.dark .navlinks a:hover,.dark .navlinks a.active{color:var(--gold)}.actions{display:flex;align-items:center;gap:8px}
 .iconbtn{position:relative;width:40px;height:40px;border:1.5px solid var(--gold);border-radius:12px;background:var(--card);color:var(--text);display:grid;place-items:center;transition:.18s}.iconbtn:hover{background:rgba(244,185,66,.12)}
 .notif-badge{position:absolute;top:-5px;right:-5px;background:var(--red);color:#fff;font-size:10px;font-weight:700;min-width:18px;height:18px;border-radius:20px;display:grid;place-items:center;padding:0 4px}
-.btn{border:1.5px solid var(--gold);border-radius:12px;padding:10px 16px;font-weight:700;font-size:13px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.18s}.btn-primary{background:var(--gold);color:var(--navy);border-color:var(--gold)}.btn-primary:hover{background:var(--gold2);transform:translateY(-1px)}.btn-primary:disabled{opacity:.65;cursor:not-allowed;transform:none}.btn-dark{background:var(--navy);color:white;border-color:var(--gold)}.btn-outline{background:var(--card);border:1.5px solid var(--gold);color:var(--text)}.btn-outline:hover{background:rgba(244,185,66,.12)}.btn-green{background:var(--green);color:#fff;border-color:var(--green)}.menu{display:none}
+.btn{border:1.5px solid var(--gold);border-radius:12px;padding:10px 16px;font-weight:700;font-size:13px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.18s}.btn-primary{background:var(--gold);color:var(--navy);border-color:var(--gold)}.btn-primary:hover{background:var(--gold2);transform:translateY(-1px)}.btn-primary:disabled{opacity:.45;cursor:not-allowed;transform:none}.btn-dark{background:var(--navy);color:white;border-color:var(--gold)}.btn-outline{background:var(--card);border:1.5px solid var(--gold);color:var(--text)}.btn-outline:hover{background:rgba(244,185,66,.12)}.btn-green{background:var(--green);color:#fff;border-color:var(--green)}.menu{display:none}
 .drawer-backdrop{position:fixed;inset:0;background:rgba(5,13,27,.55);z-index:60;display:none;backdrop-filter:blur(2px)}.drawer-backdrop.open{display:block}
 .mobile-drawer{position:fixed;top:0;right:0;bottom:0;width:min(300px,82vw);background:var(--bg);border-left:1.5px solid var(--gold);z-index:65;padding:20px 16px;display:flex;flex-direction:column;gap:12px;transform:translateX(100%);transition:transform .26s cubic-bezier(.4,0,.2,1);box-shadow:-12px 0 36px rgba(0,0,0,.22)}.mobile-drawer.open{transform:translateX(0)}
 .drawer-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:4px}.dark .drawer-title{color:#fff!important}
@@ -26,7 +26,13 @@
 .back{border:1.5px solid var(--gold);background:var(--card);color:var(--text);padding:7px 14px;border-radius:10px;font-size:12px;font-weight:700;margin-bottom:16px;display:inline-flex;align-items:center;gap:6px;transition:.18s}.back:hover{background:rgba(244,185,66,.14)}
 .empty{padding:30px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:15px;grid-column:1/-1}.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.how-card{padding:19px;border:1px solid var(--line);border-radius:15px;background:var(--card)}.how-card b{display:block;margin-bottom:6px}.how-card p{font-size:13px;line-height:1.8;color:var(--muted);margin:0}.footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:12px}.footer-inner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}.footer-social{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.footer-link{border:1.5px solid var(--gold);background:var(--card);padding:6px 12px;border-radius:10px;color:var(--text);font:inherit;font-size:12px;font-weight:700;cursor:pointer}.footer-link:hover{background:rgba(244,185,66,.14)}.contact-label{color:var(--muted);font-size:12px}.instagram-link{width:34px;height:34px;border-radius:10px;border:1.5px solid var(--gold);background:rgba(244,185,66,.12);color:#d99a1c;display:grid;place-items:center;transition:.18s}.instagram-link svg{width:19px;height:19px}.instagram-link:hover{background:var(--gold);color:var(--navy);transform:translateY(-2px)}.page{display:none;padding:34px 0 55px;min-height:60vh}.page.active{display:block}.page-title{font-size:27px;margin:0 0 7px;color:var(--navy)}.dark .page-title{color:#fff}.page-sub{color:var(--muted);font-size:13px;margin:0 0 22px}.filters{display:flex;gap:9px;margin:18px 0 20px;flex-wrap:wrap}.filters input,.filters select,.field input,.field select,.field textarea{width:100%;border:1.5px solid var(--line);border-radius:11px;background:var(--card);color:var(--text);padding:11px 12px;outline:0;transition:.15s}.filters input:focus,.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)}.filters input{max-width:360px}.filters select{max-width:220px}
 input.input-invalid{border-color:var(--red)!important;background:rgba(220,38,38,.06)!important;color:var(--red)!important;box-shadow:0 0 0 3px rgba(220,38,38,.15)!important}
-.modal-backdrop{position:fixed;inset:0;background:rgba(5,13,27,.55);z-index:50;display:none;align-items:center;justify-content:center;padding:18px}.modal-backdrop.open{display:flex}.modal{width:min(540px,100%);max-height:90vh;overflow:auto;background:var(--card);border:1.5px solid rgba(244,185,66,.4);border-radius:19px;padding:23px;box-shadow:0 20px 70px rgba(0,0,0,.25)}.modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.modal-head h2{font-size:20px;margin:0}.close{border:1.5px solid var(--gold);background:var(--soft);color:var(--text);border-radius:10px;width:35px;height:35px;font-size:20px;display:grid;place-items:center}.field{margin-bottom:13px}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:6px}.field textarea{min-height:85px;resize:vertical}.notice{background:var(--soft);border-radius:10px;padding:10px 12px;color:var(--muted);font-size:11px;line-height:1.7;margin-bottom:14px}.ticket-box{background:rgba(22,134,91,.1);border:1.5px solid rgba(22,134,91,.35);border-radius:14px;padding:18px;text-align:center;margin:12px 0}.ticket-code{font-size:24px;font-weight:700;color:var(--green);letter-spacing:1.5px;margin:6px 0}.save-alert{background:rgba(244,185,66,.16);border:1px solid var(--gold);border-radius:10px;padding:9px 11px;font-size:12px;font-weight:700;color:#b47a08;margin-top:10px}.dark .save-alert{color:var(--gold)}.offer-card{border:1px solid var(--line);border-radius:13px;padding:14px;margin-bottom:10px;background:var(--soft)}.offer-card.accepted{border-color:var(--green);background:rgba(22,134,91,.08)}.track-stack{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}.track-stack input{width:100%;border:1.5px solid var(--line);border-radius:11px;padding:11px 12px;background:var(--card);color:var(--text);outline:0}.track-stack input:focus{border-color:var(--gold)}.saved-ticket-pill{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;border:1.5px solid var(--gold);border-radius:10px;background:var(--soft);margin-bottom:7px;font-size:12px}.toast{position:fixed;bottom:20px;left:20px;z-index:75;background:var(--navy);color:#fff;border:1px solid var(--gold);border-radius:12px;padding:12px 16px;font-size:13px;display:none;box-shadow:var(--shadow)}.toast.show{display:block}.hidden{display:none!important}
+.modal-backdrop{position:fixed;inset:0;background:rgba(5,13,27,.55);z-index:50;display:none;align-items:center;justify-content:center;padding:18px}.modal-backdrop.open{display:flex}.modal{width:min(540px,100%);max-height:90vh;overflow:auto;background:var(--card);border:1.5px solid rgba(244,185,66,.4);border-radius:19px;padding:23px;box-shadow:0 20px 70px rgba(0,0,0,.25)}.modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.modal-head h2{font-size:20px;margin:0}.close{border:1.5px solid var(--gold);background:var(--soft);color:var(--text);border-radius:10px;width:35px;height:35px;font-size:20px;display:grid;place-items:center}.field{margin-bottom:13px}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:6px}.field textarea{min-height:85px;resize:vertical}.notice{background:var(--soft);border-radius:10px;padding:10px 12px;color:var(--muted);font-size:11px;line-height:1.7;margin-bottom:14px}.ticket-box{background:rgba(22,134,91,.1);border:1.5px solid rgba(22,134,91,.35);border-radius:14px;padding:18px;text-align:center;margin:12px 0}.ticket-code{font-size:24px;font-weight:700;color:var(--green);letter-spacing:1.5px;margin:6px 0}
+.consent-box{display:flex;align-items:flex-start;gap:10px;text-align:right;background:rgba(244,185,66,.14);border:1.5px solid var(--gold);border-radius:12px;padding:12px;margin-top:12px;cursor:pointer;font-size:12px;line-height:1.7;font-weight:600;color:var(--text)}
+.consent-box input{width:19px;height:19px;margin-top:2px;accent-color:var(--green);flex:none;cursor:pointer}
+.consent-confirmed{background:rgba(22,134,91,.12);border-color:var(--green);color:var(--green)}
+.forgot-link{border:0;background:none;color:#b47a08;font-size:12px;font-weight:700;text-decoration:underline;padding:4px 0;display:inline-flex;align-items:center;gap:5px}.dark .forgot-link{color:var(--gold)}
+.forgot-hint-box{background:rgba(244,185,66,.15);border:1.5px solid var(--gold);border-radius:12px;padding:12px;font-size:12px;line-height:1.8;color:var(--text);margin-top:8px}
+.offer-card{border:1px solid var(--line);border-radius:13px;padding:14px;margin-bottom:10px;background:var(--soft)}.offer-card.accepted{border-color:var(--green);background:rgba(22,134,91,.08)}.track-stack{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}.track-stack input{width:100%;border:1.5px solid var(--line);border-radius:11px;padding:11px 12px;background:var(--card);color:var(--text);outline:0}.track-stack input:focus{border-color:var(--gold)}.saved-ticket-pill{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;border:1.5px solid var(--gold);border-radius:10px;background:var(--soft);margin-bottom:7px;font-size:12px}.toast{position:fixed;bottom:20px;left:20px;z-index:75;background:var(--navy);color:#fff;border:1px solid var(--gold);border-radius:12px;padding:12px 16px;font-size:13px;display:none;box-shadow:var(--shadow)}.toast.show{display:block}.hidden{display:none!important}
 @media(max-width:800px){.navlinks{display:none}.menu{display:grid}.nav{height:64px}.hero{padding:42px 0 25px}.category-grid{grid-template-columns:repeat(2,1fr)}.urgent{align-items:flex-start;flex-direction:column}.jobs-list{grid-template-columns:1fr}.how-grid{grid-template-columns:1fr}.section{padding:29px 0}.filters{flex-direction:column}.filters input,.filters select{max-width:none}.job{padding:14px;flex-direction:column}.job-actions{width:100%;flex-direction:row;justify-content:flex-end}}
 @media(max-width:600px){.footer-inner{flex-direction:column;align-items:flex-start}.footer-social{margin-top:4px}}
 @media(max-width:420px){.wrap{width:calc(100% - 26px)}.actions .btn{padding:8px 10px;font-size:11px}.brand{font-size:17px}.brand img{width:36px;height:36px}.searchbox{flex-direction:column}.searchbox .btn{width:100%}}
@@ -200,8 +206,9 @@ input.input-invalid{border-color:var(--red)!important;background:rgba(220,38,38,
 
 <div class="modal-backdrop" id="jobModal" onclick="backdropClose(event,'jobModal')"><div class="modal"><div class="modal-head"><h2 id="jobModalTitle">تفاصيل الوظيفة</h2><button class="close" onclick="closeModal('jobModal')">×</button></div><div id="jobModalBody"></div></div></div>
 
-<div class="modal-backdrop" id="jobApplyModal" onclick="backdropClose(event,'jobApplyModal')"><div class="modal">
- <div class="modal-head"><h2>التقديم على الوظيفة</h2><button class="close" onclick="closeModal('jobApplyModal')">×</button></div>
+<!-- نافذة التقديم على الوظيفة (إخفاء زر X عند ظهور التذكرة + شرط حفظ البطاقة كصورة قبل تفعيل زر تم) -->
+<div class="modal-backdrop" id="jobApplyModal" onclick="backdropCloseGuard(event,'jobApplyModal','jobApplySuccessWrap')"><div class="modal">
+ <div class="modal-head"><h2>التقديم على الوظيفة</h2><button class="close" id="jobApplyCloseBtn" onclick="closeModal('jobApplyModal')">×</button></div>
  <div id="jobApplyFormWrap">
   <div id="jobApplySummary" class="notice"></div>
   <form id="jobApplyForm" onsubmit="submitJobApplication(event)">
@@ -222,19 +229,24 @@ input.input-invalid{border-color:var(--red)!important;background:rgba(220,38,38,
  <div id="jobApplySuccessWrap" class="hidden">
   <div class="ticket-box">
    <div style="font-weight:700;color:var(--green)">✓ تم إرسال طلبك وملفك بنجاح إلى جهة العمل</div>
+   <div style="font-size:12px;color:var(--muted);margin-top:4px" id="appSavedItemTitle"></div>
    <div style="font-size:12px;color:var(--muted);margin-top:6px">رقم متابعة طلبك:</div>
    <div class="ticket-code" id="appTicketDisplay">APP-0000</div>
-   <div class="save-alert">⚠️ يرجى نسخ هذا الرمز أو حفظه في جهازك؛ سيصلك تنبيه في جرس الإشعارات فور رد الشركة.</div>
+   <label class="consent-box" id="appConsentLabel">
+    <input type="checkbox" id="appConsentCheck" onchange="handleTicketConsent('app')">
+    <span>أوافق على حفظ بطاقة الرمز المرجعي كصورة في معرض هاتفي (باسم مِهرة | Mihra) للرجوع إليها بسهولة في حال نسيان الرمز.</span>
+   </label>
   </div>
   <div style="display:flex;gap:8px;margin-top:12px">
    <button class="btn btn-outline" style="flex:1" onclick="copyTextEl('appTicketDisplay')">نسخ الرمز</button>
-   <button class="btn btn-primary" style="flex:1" onclick="closeModal('jobApplyModal')">تم</button>
+   <button class="btn btn-primary" id="appDoneBtn" style="flex:1" disabled onclick="closeModal('jobApplyModal')">تم</button>
   </div>
  </div>
 </div></div>
 
-<div class="modal-backdrop" id="urgentModal" onclick="backdropClose(event,'urgentModal')"><div class="modal">
- <div class="modal-head"><h2>نشر طلب خدمة عاجلة</h2><button class="close" onclick="closeModal('urgentModal')">×</button></div>
+<!-- نافذة نشر طلب خدمة عاجلة -->
+<div class="modal-backdrop" id="urgentModal" onclick="backdropCloseGuard(event,'urgentModal','urgentSuccessWrap')"><div class="modal">
+ <div class="modal-head"><h2>نشر طلب خدمة عاجلة</h2><button class="close" id="urgentCloseBtn" onclick="closeModal('urgentModal')">×</button></div>
  <div id="urgentFormWrap">
   <div class="notice">🔒 خصوصيتك محمية 100%: رقم هاتفك لا يُنشر في الموقع إطلاقاً، وسيقوم النظام بتوليد رمز وكود متابعة تلقائياً لك فور الإرسال.</div>
   <form id="urgentForm" onsubmit="submitUrgentRequest(event)">
@@ -248,14 +260,18 @@ input.input-invalid{border-color:var(--red)!important;background:rgba(220,38,38,
  <div id="urgentSuccessWrap" class="hidden">
   <div class="ticket-box">
    <div style="font-weight:700;color:var(--green)">✓ تم نشر طلبك بنجاح ورقمك مخفي بأمان</div>
+   <div style="font-size:12px;color:var(--muted);margin-top:4px" id="urgSavedItemTitle"></div>
    <div style="font-size:12px;color:var(--muted);margin-top:6px">رقم الطلب المرجعي:</div>
    <div class="ticket-code" id="urgTicketDisplay">REQ-0000</div>
    <div style="font-size:14px;font-weight:700;margin-top:4px">الكود السري التلقائي: <span id="urgPinDisplay" style="color:#d99a1c;font-size:18px;letter-spacing:2px">0000</span></div>
-   <div class="save-alert">⚠️ تنبيه مهم: يرجى نسخ وحفظ رقم الطلب والكود السري الآن لتتمكن من فتح «متابعة طلباتي» والموافقة على المهني الأنسب.</div>
+   <label class="consent-box" id="urgConsentLabel">
+    <input type="checkbox" id="urgConsentCheck" onchange="handleTicketConsent('urg')">
+    <span>أوافق على حفظ بطاقة الرمز والكود كصورة في معرض هاتفي (باسم مِهرة | Mihra) للرجوع إليها بسهولة في حال نسيانهما.</span>
+   </label>
   </div>
   <div style="display:flex;gap:8px;margin-top:12px">
    <button class="btn btn-outline" style="flex:1" onclick="copyTicketAndPin()">نسخ الرمز والكود</button>
-   <button class="btn btn-primary" style="flex:1" onclick="closeModal('urgentModal')">تم</button>
+   <button class="btn btn-primary" id="urgDoneBtn" style="flex:1" disabled onclick="closeModal('urgentModal')">تم</button>
   </div>
  </div>
 </div></div>
@@ -285,6 +301,7 @@ input.input-invalid{border-color:var(--red)!important;background:rgba(220,38,38,
  <div id="claimResultBox" class="hidden" style="margin-top:14px"></div>
 </div></div>
 
+<!-- بوابة المتابعة الموحدة مع خيار «نسيت الرمز أو الكود؟» -->
 <div class="modal-backdrop" id="trackModal" onclick="backdropClose(event,'trackModal')"><div class="modal">
  <div class="modal-head"><h2>متابعة طلباتي وإعلاناتي</h2><button class="close" onclick="closeModal('trackModal')">×</button></div>
  <div id="savedTicketsQuickList" style="margin-bottom:12px"></div>
@@ -293,6 +310,13 @@ input.input-invalid{border-color:var(--red)!important;background:rgba(220,38,38,
   <input id="trackPinInput" required maxlength="4" inputmode="numeric" placeholder="الكود السري (4 أرقام)">
   <button class="btn btn-primary" style="width:100%" type="submit">فتح المتابعة</button>
  </form>
+ <div style="margin-bottom:12px;text-align:right">
+  <button type="button" class="forgot-link" onclick="toggleForgotHint()">❓ نسيت الرمز المرجعي أو الكود السري؟</button>
+  <div id="forgotHintBox" class="forgot-hint-box hidden">
+   🖼️ <b>ستجد الرمز والكود محفوظين في معرض الصور بهاتفك!</b><br>
+   افتح تطبيق الصور أو مجلد التنزيلات في هاتفك وابحث عن صورة البطاقة المحفوظة باسم <b>«مِهرة | Mihra»</b>، وستجد بداخلها اسم الوظيفة أو الطلب مع الرمز المرجعي والكود السري بوضوح.
+  </div>
+ </div>
  <div id="trackContent"><p style="font-size:12px;color:var(--muted);text-align:center">أدخل الرمز المرجعي والكود السري لإدارة طلبك العاجل أو مراجعة المتقدمين على وظيفتك.</p></div>
 </div></div>
 
@@ -301,8 +325,9 @@ input.input-invalid{border-color:var(--red)!important;background:rgba(220,38,38,
  <div id="notifListBody"><p style="text-align:center;color:var(--muted);font-size:13px">لا توجد إشعارات جديدة حالياً.</p></div>
 </div></div>
 
-<div class="modal-backdrop" id="companyModal" onclick="backdropClose(event,'companyModal')"><div class="modal">
- <div class="modal-head"><h2>أعلن عن وظيفة</h2><button class="close" onclick="closeModal('companyModal')">×</button></div>
+<!-- نافذة أعلن عن وظيفة -->
+<div class="modal-backdrop" id="companyModal" onclick="backdropCloseGuard(event,'companyModal','companySuccessWrap')"><div class="modal">
+ <div class="modal-head"><h2>أعلن عن وظيفة</h2><button class="close" id="companyCloseBtn" onclick="closeModal('companyModal')">×</button></div>
  <div id="companyFormWrap">
   <div class="notice">أدخل تفاصيل الشاغر الوظيفي، وسيولّد النظام تلقائياً رمز الوظيفة والكود السري الخاص بشركتك لاستقبال طلبات المتقدمين وسيرهم الذاتية (CV).</div>
   <form id="companyForm" onsubmit="submitJobProposal(event)">
@@ -319,14 +344,18 @@ input.input-invalid{border-color:var(--red)!important;background:rgba(220,38,38,
  <div id="companySuccessWrap" class="hidden">
   <div class="ticket-box">
    <div style="font-weight:700;color:var(--green)">✓ تم إرسال إعلان الوظيفة بنجاح</div>
+   <div style="font-size:12px;color:var(--muted);margin-top:4px" id="jobSavedItemTitle"></div>
    <div style="font-size:12px;color:var(--muted);margin-top:4px">رمز الوظيفة للمتابعة:</div>
    <div class="ticket-code" id="jobTicketDisplay">JOB-0000</div>
    <div style="font-size:14px;font-weight:700;margin-top:4px">الكود السري التلقائي: <span id="jobPinDisplay" style="color:#d99a1c;font-size:18px;letter-spacing:2px">0000</span></div>
-   <div class="save-alert">⚠️ تنبيه مهم: يرجى نسخ وحفظ رمز الوظيفة والكود السري الآن لمتابعة المتقدمين وقبول الموظف المناسب من «متابعة طلباتي».</div>
+   <label class="consent-box" id="jobConsentLabel">
+    <input type="checkbox" id="jobConsentCheck" onchange="handleTicketConsent('job')">
+    <span>أوافق على حفظ بطاقة الرمز والكود كصورة في معرض هاتفي (باسم مِهرة | Mihra) للرجوع إليها بسهولة في حال نسيانهما.</span>
+   </label>
   </div>
   <div style="display:flex;gap:8px;margin-top:12px">
    <button class="btn btn-outline" style="flex:1" onclick="copyJobAndPin()">نسخ الرمز والكود</button>
-   <button class="btn btn-primary" style="flex:1" onclick="closeModal('companyModal')">تم</button>
+   <button class="btn btn-primary" id="jobDoneBtn" style="flex:1" disabled onclick="closeModal('companyModal')">تم</button>
   </div>
  </div>
 </div></div>
@@ -360,6 +389,7 @@ let urgentList = [];
 let jobStatusesMap = {};
 let activeCategory = '';
 let localNotifications = JSON.parse(localStorage.getItem('mihra_notifs') || '[]');
+let pendingTicketCards = {};
 
 function esc(s) {
   return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -375,6 +405,136 @@ function normalizeAr(str) {
     .replace(/\s+/g, ' ')
     .toLowerCase();
 }
+
+// توليد وتحميل بطاقة التذكرة كصورة PNG أنيقة في الهاتف باسم (مِهرة | Mihra)
+async function downloadTicketCardImage({ typeLabel, itemTitle, code, pin }) {
+  const canvas = document.createElement('canvas');
+  canvas.width = 900;
+  canvas.height = pin ? 560 : 500;
+  const ctx = canvas.getContext('2d');
+
+  // الخلفية الكحلية الفاخرة
+  const grad = ctx.createLinearGradient(0, 0, 900, canvas.height);
+  grad.addColorStop(0, '#101f3b');
+  grad.addColorStop(1, '#1b3154');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  // الإطار الذهبي الخارجي
+  ctx.strokeStyle = '#f4b942';
+  ctx.lineWidth = 6;
+  ctx.strokeRect(22, 22, canvas.width - 44, canvas.height - 44);
+
+  // رسم الشعار إن وُجد
+  try {
+    const logoImg = document.getElementById('uiBrandLogo');
+    if (logoImg && logoImg.complete && logoImg.naturalWidth > 0) {
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.roundRect(740, 48, 96, 96, 20);
+      ctx.fill();
+      ctx.drawImage(logoImg, 750, 58, 76, 76);
+    }
+  } catch {}
+
+  // عنوان المنصة
+  ctx.textAlign = 'right';
+  ctx.fillStyle = '#f4b942';
+  ctx.font = 'bold 34px "IBM Plex Sans Arabic", Arial, sans-serif';
+  ctx.fillText('مِهرة | MIHRA', 715, 92);
+
+  ctx.fillStyle = '#d2dbea';
+  ctx.font = '20px "IBM Plex Sans Arabic", Arial, sans-serif';
+  ctx.fillText('بطاقة حفظ بيانات المتابعة والتذكرة', 715, 130);
+
+  // خط فاصل ذهبي خفيف
+  ctx.strokeStyle = 'rgba(244, 185, 66, 0.35)';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(60, 165);
+  ctx.lineTo(840, 165);
+  ctx.stroke();
+
+  // نوع العملية واسم الوظيفة أو الخدمة
+  ctx.fillStyle = '#aab6c8';
+  ctx.font = '22px "IBM Plex Sans Arabic", Arial, sans-serif';
+  ctx.fillText(typeLabel, 835, 212);
+
+  ctx.fillStyle = '#ffffff';
+  ctx.font = 'bold 30px "IBM Plex Sans Arabic", Arial, sans-serif';
+  const safeTitle = String(itemTitle || '').slice(0, 46);
+  ctx.fillText(safeTitle, 835, 256);
+
+  // صندوق الرمز المرجعي والكود السري
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.08)';
+  ctx.beginPath();
+  ctx.roundRect(60, 290, 780, pin ? 175 : 120, 18);
+  ctx.fill();
+  ctx.strokeStyle = '#f4b942';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  ctx.fillStyle = '#d2dbea';
+  ctx.font = '22px "IBM Plex Sans Arabic", Arial, sans-serif';
+  ctx.fillText('الرمز المرجعي:', 810, 345);
+
+  ctx.fillStyle = '#4ade80';
+  ctx.font = 'bold 38px Arial, sans-serif';
+  ctx.textAlign = 'left';
+  ctx.fillText(code, 95, 348);
+
+  if (pin) {
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#d2dbea';
+    ctx.font = '22px "IBM Plex Sans Arabic", Arial, sans-serif';
+    ctx.fillText('الكود السري للمتابعة:', 810, 422);
+
+    ctx.fillStyle = '#f4b942';
+    ctx.font = 'bold 40px Arial, sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText(pin, 95, 425);
+  }
+
+  // تذييل البطاقة
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#aab6c8';
+  ctx.font = '18px "IBM Plex Sans Arabic", Arial, sans-serif';
+  const dateStr = new Date().toLocaleDateString('ar-YE');
+  ctx.fillText(`مجلد: مِهرة | Mihra  •  تاريخ الإصدار: ${dateStr}`, 450, canvas.height - 42);
+
+  const dataUrl = canvas.toDataURL('image/png');
+  const link = document.createElement('a');
+  link.href = dataUrl;
+  link.download = `مِهرة _ Mihra - ${code}.png`;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+}
+
+window.handleTicketConsent = async function(kind) {
+  const check = document.getElementById(kind + 'ConsentCheck');
+  const label = document.getElementById(kind + 'ConsentLabel');
+  const doneBtn = document.getElementById(kind + 'DoneBtn');
+  if (!check || !doneBtn) return;
+
+  if (check.checked) {
+    doneBtn.disabled = false;
+    label?.classList.add('consent-confirmed');
+    const cardData = pendingTicketCards[kind];
+    if (cardData && !cardData.downloaded) {
+      cardData.downloaded = true;
+      await downloadTicketCardImage(cardData);
+      toast('📥 تم حفظ صورة البطاقة في معرض الصور بهاتفك (مِهرة | Mihra)!');
+    }
+  } else {
+    doneBtn.disabled = true;
+    label?.classList.remove('consent-confirmed');
+  }
+};
+
+window.toggleForgotHint = function() {
+  document.getElementById('forgotHintBox').classList.toggle('hidden');
+};
 
 const VALID_YE_PREFIXES = ['77', '73', '78', '70', '71'];
 function isValidYemeniPhone(val) {
@@ -717,6 +877,10 @@ window.renderUrgentMarket = function() {
 window.openUrgentModal = function() {
   document.getElementById('urgentFormWrap').classList.remove('hidden');
   document.getElementById('urgentSuccessWrap').classList.add('hidden');
+  document.getElementById('urgentCloseBtn').classList.remove('hidden');
+  document.getElementById('urgConsentCheck').checked = false;
+  document.getElementById('urgConsentLabel').classList.remove('consent-confirmed');
+  document.getElementById('urgDoneBtn').disabled = true;
   openModal('urgentModal');
 };
 
@@ -752,13 +916,16 @@ window.submitUrgentRequest = async function(e) {
     });
 
     saveTicketLocally({ type: 'urgent', code: ticket, pin, label: `طلب عاجل: ${service}` });
+    pendingTicketCards.urg = { typeLabel: 'طلب خدمة عاجلة', itemTitle: `${service} (${location})`, code: ticket, pin, downloaded: false };
 
     document.getElementById('urgentForm').reset();
+    document.getElementById('urgSavedItemTitle').textContent = `الخدمة: ${service} — ${location}`;
     document.getElementById('urgTicketDisplay').textContent = ticket;
     document.getElementById('urgPinDisplay').textContent = pin;
     document.getElementById('urgentFormWrap').classList.add('hidden');
     document.getElementById('urgentSuccessWrap').classList.remove('hidden');
-    toast('تم نشر طلبك وتوليد الرمز والكود السري بنجاح!');
+    document.getElementById('urgentCloseBtn').classList.add('hidden');
+    toast('تم نشر طلبك! وافق على حفظ البطاقة كصورة لإتمام العملية.');
   } catch (err) {
     toast('تعذر نشر الطلب حالياً. تأكد من الاتصال بالإنترنت.');
   } finally {
@@ -824,6 +991,10 @@ window.openJobApplyModal = function(jobId) {
   document.getElementById('jobApplySummary').innerHTML = `<b>${esc(j.title)}</b> — ${esc(j.company)} (${esc(j.city)})`;
   document.getElementById('jobApplyFormWrap').classList.remove('hidden');
   document.getElementById('jobApplySuccessWrap').classList.add('hidden');
+  document.getElementById('jobApplyCloseBtn').classList.remove('hidden');
+  document.getElementById('appConsentCheck').checked = false;
+  document.getElementById('appConsentLabel').classList.remove('consent-confirmed');
+  document.getElementById('appDoneBtn').disabled = true;
   closeModal('jobModal');
   openModal('jobApplyModal');
 };
@@ -878,12 +1049,15 @@ window.submitJobApplication = async function(e) {
     });
 
     saveTicketLocally({ type: 'job_applicant', code: appCode, appId: docRef.id, label: `تقديم وظيفة: ${jobTitle}` });
+    pendingTicketCards.app = { typeLabel: 'تقديم على وظيفة', itemTitle: jobTitle, code: appCode, pin: '', downloaded: false };
 
     document.getElementById('jobApplyForm').reset();
+    document.getElementById('appSavedItemTitle').textContent = `الوظيفة: ${jobTitle}`;
     document.getElementById('appTicketDisplay').textContent = appCode;
     document.getElementById('jobApplyFormWrap').classList.add('hidden');
     document.getElementById('jobApplySuccessWrap').classList.remove('hidden');
-    toast('تم إرسال طلب التوظيف والسيرة الذاتية بنجاح!');
+    document.getElementById('jobApplyCloseBtn').classList.add('hidden');
+    toast('تم إرسال طلب التوظيف! وافق على حفظ البطاقة كصورة لإتمام العملية.');
   } catch (err) {
     toast(err.message || 'تعذر إرسال طلب التوظيف.');
   } finally {
@@ -893,6 +1067,7 @@ window.submitJobApplication = async function(e) {
 };
 
 window.openTrackModal = function() {
+  document.getElementById('forgotHintBox').classList.add('hidden');
   renderSavedTicketsQuick();
   openModal('trackModal');
 };
@@ -1162,6 +1337,10 @@ window.copyTextEl = function(elId) {
 window.openCompanyModal = function() {
   document.getElementById('companyFormWrap').classList.remove('hidden');
   document.getElementById('companySuccessWrap').classList.add('hidden');
+  document.getElementById('companyCloseBtn').classList.remove('hidden');
+  document.getElementById('jobConsentCheck').checked = false;
+  document.getElementById('jobConsentLabel').classList.remove('consent-confirmed');
+  document.getElementById('jobDoneBtn').disabled = true;
   openModal('companyModal');
 };
 
@@ -1178,12 +1357,13 @@ window.submitJobProposal = async function(e) {
   const refCode = 'JOB-' + Math.floor(1000 + Math.random() * 9000);
   const pin = String(Math.floor(1000 + Math.random() * 9000));
   const title = document.getElementById('subJobTitle').value.trim();
+  const company = document.getElementById('subJobCompany').value.trim();
 
   const payload = {
     refCode,
     pin,
     title,
-    company: document.getElementById('subJobCompany').value.trim(),
+    company,
     category: document.getElementById('modalCategorySelect').value,
     city: document.getElementById('subJobCity').value.trim(),
     type: document.getElementById('subJobType').value,
@@ -1198,12 +1378,16 @@ window.submitJobProposal = async function(e) {
     btn.textContent = 'جارٍ إرسال الإعلان وتوليد الرمز...';
     await addDoc(collection(db, "job_submissions"), payload);
     saveTicketLocally({ type: 'job_owner', code: refCode, pin, label: `وظيفة: ${title}` });
+    pendingTicketCards.job = { typeLabel: 'إعلان وظيفة (للمؤسسة)', itemTitle: `${title} — ${company}`, code: refCode, pin, downloaded: false };
+
     document.getElementById('companyForm').reset();
+    document.getElementById('jobSavedItemTitle').textContent = `الوظيفة: ${title} — ${company}`;
     document.getElementById('jobTicketDisplay').textContent = refCode;
     document.getElementById('jobPinDisplay').textContent = pin;
     document.getElementById('companyFormWrap').classList.add('hidden');
     document.getElementById('companySuccessWrap').classList.remove('hidden');
-    toast('تم إرسال إعلان الوظيفة وتوليد الرمز والكود بنجاح!');
+    document.getElementById('companyCloseBtn').classList.add('hidden');
+    toast('تم إرسال الإعلان! وافق على حفظ البطاقة كصورة لإتمام العملية.');
   } catch (err) {
     toast('تعذر إرسال الإعلان حالياً.');
   } finally {
@@ -1354,6 +1538,12 @@ window.showJob = function(id) {
 window.openModal = function(id) { document.getElementById(id).classList.add('open'); };
 window.closeModal = function(id) { document.getElementById(id).classList.remove('open'); };
 window.backdropClose = function(e, id) { if (e.target.id === id) closeModal(id); };
+// منع إغلاق نافذة التأكيد بالنقر خارجها حتى يوافق المستخدم على حفظ الصورة
+window.backdropCloseGuard = function(e, modalId, successWrapId) {
+  if (e.target.id !== modalId) return;
+  const successVisible = !document.getElementById(successWrapId).classList.contains('hidden');
+  if (!successVisible) closeModal(modalId);
+};
 window.toast = function(msg) {
   const el = document.getElementById('toast');
   el.textContent = msg;
