@@ -1,199 +1,295 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>إدارة مِهرة</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة إدارة مِهرة | Mihra Admin & Super Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#101f3b;--navy2:#1b3154;--gold:#f4b942;--bg:#f4f6fa;--card:#fff;--text:#1c2a40;--muted:#778398;--line:#e6eaf0;--green:#16865b;--red:#c54d4d;--shadow:0 8px 30px rgba(16,31,59,.07)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:'IBM Plex Sans Arabic',sans-serif;color:var(--text)}button,input,textarea,select{font:inherit}button{cursor:pointer}.hidden{display:none!important}
-.login-wrap{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 50% 0,#263c60,var(--navy) 65%)}.login{width:min(420px,100%);background:#fff;border-radius:22px;padding:30px;box-shadow:0 24px 70px #0004}.logo{display:flex;align-items:center;gap:12px;margin-bottom:22px}.logo img{width:48px;height:48px;object-fit:contain;background:var(--navy);border-radius:14px;padding:5px}.logo strong{font-size:22px;color:var(--navy)}.logo small{display:block;color:var(--muted);font-size:11px}.login h1{font-size:22px;margin:0 0 6px}.muted{color:var(--muted);font-size:13px;line-height:1.8}.field{margin:15px 0}.field label{display:block;font-weight:700;font-size:12px;margin-bottom:7px}.field input,.field textarea,.field select{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--text);outline:0}.field textarea{min-height:90px;resize:vertical}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--gold);box-shadow:0 0 0 3px #f4b94222}.btn{border:0;border-radius:11px;padding:11px 16px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px}.primary{background:var(--gold);color:var(--navy)}.darkbtn{background:var(--navy);color:#fff}.outline{background:#fff;border:1px solid var(--line);color:var(--text)}.danger{background:#fff0f0;color:var(--red);border:1px solid #f3d1d1}.full{width:100%}
-.app{min-height:100vh}.top{height:68px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 24px;position:sticky;top:0;z-index:10;box-shadow:0 5px 20px #101f3b22}.top-brand{display:flex;align-items:center;gap:10px;font-weight:700}.top-brand img{width:37px;height:37px;object-fit:contain;background:#fff;border-radius:10px;padding:4px}.top-brand span{font-size:17px}.top-brand small{display:block;color:#c5cfdd;font-size:10px;font-weight:400}.top-actions{display:flex;align-items:center;gap:10px}.top-actions a,.top-actions button{color:#fff;background:transparent;border:1px solid #ffffff35;border-radius:9px;padding:8px 12px;font-size:12px}
-.layout{display:grid;grid-template-columns:265px 1fr;max-width:1500px;margin:auto;min-height:calc(100vh - 68px)}.sidebar{background:#fff;border-left:1px solid var(--line);padding:20px 14px}.side-title{font-size:11px;font-weight:700;color:#8c98ab;padding:4px 12px 8px}.side-divider{margin:14px 10px 8px;padding-top:14px;border-top:1px solid var(--line);font-size:11px;font-weight:700;color:#b57c12;display:flex;align-items:center;gap:6px}.navbtn{width:100%;display:flex;align-items:center;gap:10px;border:0;background:transparent;color:#536176;text-align:right;padding:11px 12px;border-radius:11px;margin:3px 0;font-size:13px}.navbtn:hover,.navbtn.active{background:#fff6e5;color:var(--navy);font-weight:700}.navbtn .ico{width:28px;height:28px;border-radius:8px;background:#f4f6fa;display:grid;place-items:center;color:#b57c12;font-size:15px;flex:none}.badge{margin-right:auto;background:var(--red);color:#fff;font-size:11px;font-weight:700;padding:2px 7px;border-radius:20px}.main{padding:26px;min-width:0}.pagehead{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:22px}.pagehead h1{font-size:24px;margin:0 0 4px}.pagehead p{margin:0;color:var(--muted);font-size:12px}.status{font-size:11px;padding:6px 10px;border-radius:20px;background:#e9f7f0;color:var(--green);font-weight:700}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}.stat{background:#fff;border:1px solid var(--line);border-radius:15px;padding:16px}.stat small{color:var(--muted);font-size:11px}.stat b{display:block;font-size:25px;color:var(--navy);margin-top:5px}.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px;box-shadow:var(--shadow)}.panel h2{font-size:16px;margin:0 0 5px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.panel-head p{margin:4px 0 0;color:var(--muted);font-size:11px}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 14px}.checkrow{display:flex;align-items:center;gap:9px;font-size:13px;margin:12px 0}.checkrow input{accent-color:#c58a1b;width:17px;height:17px}.item{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;padding:13px;margin:9px 0}.item-icon{width:38px;height:38px;background:#fff6e5;color:#b57c12;border-radius:10px;display:grid;place-items:center;font-size:18px;flex:none}.item-main{flex:1;min-width:0}.item-main b{display:block;font-size:13px}.item-main small{color:var(--muted);font-size:11px;line-height:1.7;display:block}.item-actions{display:flex;gap:6px;flex-wrap:wrap}.mini{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 10px;font-size:11px;font-weight:600}.mini.del{color:var(--red)}.mini.wa{background:#e9f7f0;color:var(--green);border-color:#bfe8d3}.pill{display:inline-block;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:700;margin-right:6px}.pill-new{background:#fff0f0;color:var(--red)}.pill-proc{background:#fff6e5;color:#b57c12}.pill-done{background:#e9f7f0;color:var(--green)}.section{display:none}.section.active{display:block}.savebar{position:sticky;bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#101f3bf2;color:#fff;border-radius:15px;padding:12px 14px;margin-top:20px;box-shadow:0 8px 28px #101f3b33;backdrop-filter:blur(10px)}.savebar small{color:#d0d8e5;font-size:11px}.save-actions{display:flex;gap:8px}.save-actions .btn{font-size:12px}.toast{position:fixed;bottom:25px;left:25px;background:var(--navy);color:#fff;padding:13px 18px;border-radius:11px;z-index:50;display:none;font-size:13px;box-shadow:var(--shadow)}.toast.show{display:block}.help{background:#f7f9fc;border:1px solid var(--line);border-radius:10px;padding:11px 13px;color:var(--muted);font-size:11px;line-height:1.8;margin:10px 0 15px}
-@media(max-width:850px){.layout{grid-template-columns:1fr}.sidebar{display:flex;overflow:auto;gap:5px;padding:9px;border-left:0;border-bottom:1px solid var(--line);position:sticky;top:68px;z-index:8}.side-title,.side-divider{display:none}.navbtn{width:auto;white-space:nowrap;margin:0;padding:9px}.navbtn .ico{display:none}.main{padding:18px}.stats{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:560px){.top{padding:0 12px}.top-actions a{display:none}.main{padding:13px}.pagehead h1{font-size:20px}.stats{gap:7px}.stat{padding:11px}.stat b{font-size:20px}.stat small{font-size:9px}.panel{padding:14px}.grid2,.grid3{grid-template-columns:1fr}.savebar{align-items:flex-start;flex-direction:column}.save-actions{width:100%}.save-actions .btn{flex:1}.item{align-items:flex-start;flex-direction:column}}
+:root{--navy:#101f3b;--navy2:#1b3154;--gold:#f4b942;--gold2:#e9aa2b;--bg:#f5f7fb;--card:#fff;--text:#17243a;--muted:#68768c;--line:#e3e8f0;--green:#16865b;--red:#dc2626;--shadow:0 10px 30px rgba(16,31,59,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:'IBM Plex Sans Arabic',sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}
+.login-screen{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at top,#1b3154,#0d1729 65%)}.login-card{width:min(430px,100%);background:#fff;border-radius:22px;padding:28px;border:1.5px solid rgba(244,185,66,.45);box-shadow:0 24px 80px rgba(0,0,0,.35);text-align:center}.login-card img{width:64px;height:64px;object-fit:contain;background:var(--navy);border-radius:16px;padding:8px}.login-card h1{margin:14px 0 6px;font-size:24px;color:var(--navy)}.login-card p{margin:0 0 20px;color:var(--muted);font-size:13px;line-height:1.7}
+.field{text-align:right;margin-bottom:13px}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:6px;color:var(--text)}.field input,.field select,.field textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;color:var(--text);outline:0}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)}.field textarea{min-height:85px;resize:vertical}
+.btn{border:1.5px solid var(--gold);border-radius:12px;padding:10px 15px;font-weight:700;font-size:13px;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:.16s}.btn-primary{background:var(--gold);color:var(--navy);border-color:var(--gold)}.btn-primary:hover{background:var(--gold2)}.btn-primary:disabled{opacity:.5;cursor:not-allowed}.btn-dark{background:var(--navy);color:#fff}.btn-outline{background:#fff;border:1.5px solid var(--gold);color:var(--text)}.btn-danger{background:rgba(220,38,38,.1);color:var(--red);border:1.5px solid rgba(220,38,38,.35)}
+.app{display:none;min-height:100vh}.layout{display:grid;grid-template-columns:275px 1fr;min-height:100vh}.sidebar{background:var(--navy);color:#fff;padding:20px 15px;display:flex;flex-direction:column;gap:8px;position:sticky;top:0;height:100vh;overflow:auto}.sb-brand{display:flex;align-items:center;gap:10px;padding:6px 6px 14px;border-bottom:1px solid rgba(255,255,255,.1)}.sb-brand img{width:42px;height:42px;border-radius:11px;background:rgba(255,255,255,.08);padding:4px}.sb-brand strong{display:block;font-size:16px}.sb-brand small{color:var(--gold);font-size:11px;font-weight:700}
+.sb-group-title{font-size:11px;color:rgba(255,255,255,.5);padding:10px 10px 4px;font-weight:700}.tab{border:0;background:transparent;color:#d6dfed;text-align:right;padding:10px 12px;border-radius:11px;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:space-between;transition:.15s}.tab:hover,.tab.active{background:rgba(244,185,66,.16);color:#fff}.tab.active{border-right:3px solid var(--gold)}.badge{background:var(--gold);color:var(--navy);font-size:11px;padding:1px 7px;border-radius:20px;font-weight:700}.badge-red{background:var(--red);color:#fff}.sb-foot{margin-top:auto;padding-top:12px;border-top:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;gap:8px}
+.main{padding:24px 26px 85px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}.topbar h1{margin:0;font-size:23px;color:var(--navy)}.topbar p{margin:4px 0 0;color:var(--muted);font-size:13px}.top-actions{display:flex;gap:8px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:20px}.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}.stat small{color:var(--muted);display:block;font-size:12px}.stat strong{font-size:26px;color:var(--navy);display:block;margin-top:4px}.stat.highlight{background:linear-gradient(135deg,#101f3b,#1b3154);color:#fff;border-color:var(--gold)}.stat.highlight small{color:#d2dbea}.stat.highlight strong{color:var(--gold)}
+.panel{display:none;background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}.panel.active{display:block}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px;padding-bottom:13px;border-bottom:1px solid var(--line)}.panel-head h2{margin:0;font-size:18px;color:var(--navy)}.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.card-box{border:1px solid var(--line);border-radius:14px;padding:15px;background:#fafbfe;margin-bottom:12px}
+.list{display:flex;flex-direction:column;gap:10px}.item{border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;flex-wrap:wrap}.item-main{flex:1;min-width:220px}.item-main b{display:block;font-size:14px;margin-bottom:3px}.item-main small{color:var(--muted);font-size:12px;display:block;line-height:1.6}.item-icon{width:40px;height:40px;border-radius:11px;background:rgba(244,185,66,.16);color:#b57c12;display:grid;place-items:center;font-size:20px;flex:none}.item-actions{display:flex;gap:6px;flex-wrap:wrap}.mini{border:1.5px solid var(--gold);background:#fff;border-radius:9px;padding:6px 10px;font-size:12px;font-weight:700}.mini.del{color:var(--red);border-color:rgba(220,38,38,.45)}.mini.wa{background:rgba(22,134,91,.1);color:var(--green);border-color:rgba(22,134,91,.4)}
+.switch{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;cursor:pointer}.switch input{width:18px;height:18px;accent-color:var(--gold)}
+.perm-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px;margin:10px 0}
+.pill{display:inline-block;padding:2px 9px;border-radius:20px;font-size:11px;font-weight:700}.pill-new{background:rgba(220,38,38,.12);color:var(--red)}.pill-proc{background:rgba(244,185,66,.22);color:#9c6806}.pill-done{background:rgba(22,134,91,.13);color:var(--green)}
+.modal-backdrop{position:fixed;inset:0;background:rgba(5,13,27,.55);z-index:50;display:none;align-items:center;justify-content:center;padding:18px}.modal-backdrop.open{display:flex}.modal{width:min(540px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:18px;padding:22px;border:1.5px solid rgba(244,185,66,.5)}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.modal-head h3{margin:0}.close{border:1.5px solid var(--gold);background:#f3f5f9;width:33px;height:33px;border-radius:9px;font-size:18px}
+.savebar{position:fixed;bottom:16px;left:22px;right:295px;background:var(--navy);color:#fff;border:1.5px solid var(--gold);border-radius:14px;padding:11px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 16px 40px rgba(0,0,0,.22);z-index:30}.savebar span{font-size:13px}
+.toast{position:fixed;bottom:78px;left:22px;background:var(--navy);color:#fff;border:1.5px solid var(--gold);padding:11px 15px;border-radius:12px;font-size:13px;display:none;z-index:60}.toast.show{display:block}.err{color:var(--red);font-size:12px;margin-top:10px;display:none}.muted{color:var(--muted);font-size:13px}
+.hidden{display:none!important}
+@media(max-width:960px){.layout{grid-template-columns:1fr}.sidebar{position:static;height:auto}.stats{grid-template-columns:repeat(2,1fr)}.grid-2,.perm-grid{grid-template-columns:1fr}.savebar{right:16px;left:16px}}
 </style>
 </head>
 <body>
-<section id="loginScreen" class="login-wrap">
- <form class="login" id="loginForm">
-  <div class="logo"><img src="mihra-logo.png" alt="مهره"><div><strong>مِهرة</strong><small>لوحة الإدارة السحابية الفورية</small></div></div>
-  <h1>تسجيل دخول الإدارة</h1><p class="muted">أدخل البريد الإلكتروني وكلمة المرور المسجلة في Firebase.</p>
-  <div class="field"><label>البريد الإلكتروني للإدارة</label><input id="username" type="email" autocomplete="username" required placeholder="admin@mihra.com"></div>
-  <div class="field"><label>كلمة المرور</label><input id="password" type="password" autocomplete="current-password" required placeholder="كلمة المرور"></div>
-  <button class="btn primary full" type="submit">دخول إلى لوحة الإدارة</button>
-  <p class="muted" id="loginError" style="color:#c54d4d"></p>
+
+<div class="login-screen" id="loginScreen">
+ <form class="login-card" onsubmit="login(event)">
+  <img src="mihra-logo.png" alt="شعار مهره">
+  <h1>لوحة إدارة مِهرة</h1>
+  <p>تسجيل دخول السوبر أدمن والموظفين المعتمدين عبر Firebase.</p>
+  <div class="field"><label>البريد الإلكتروني</label><input id="emailInput" type="email" required placeholder="أدخل البريد الإلكتروني المعتمد"></div>
+  <div class="field"><label>كلمة المرور / رمز الدخول</label><input id="passInput" type="password" required placeholder="أدخل رمز الدخول"></div>
+  <button class="btn btn-primary" id="loginBtn" style="width:100%" type="submit">دخول إلى لوحة الإدارة</button>
+  <div class="err" id="loginErr">بيانات الدخول غير صحيحة أو الحساب غير مفعل.</div>
  </form>
-</section>
-<div id="adminApp" class="app hidden">
- <header class="top">
-  <div class="top-brand"><img src="mihra-logo.png" alt=""><span>مِهرة<small>نظام إدارة الموقع الفوري</small></span></div>
-  <div class="top-actions"><a href="/" target="_blank">عرض الموقع ↗</a><button id="logoutBtn">تسجيل الخروج</button></div>
- </header>
+</div>
+
+<div class="app" id="app">
  <div class="layout">
   <aside class="sidebar">
-   <div class="side-title">إدارة الموقع والطلبات</div>
-   <button class="navbtn active" data-tab="dashboard"><span class="ico">⌂</span>الرئيسية</button>
-   <button class="navbtn" data-tab="submissions"><span class="ico">🏢</span>إعلانات الشركات <span class="badge hidden" id="subBadge">0</span></button>
-   <button class="navbtn" data-tab="requests"><span class="ico">🔔</span>الطلبات العاجلة <span class="badge hidden" id="reqBadge">0</span></button>
+   <div class="sb-brand">
+    <img src="mihra-logo.png" alt="شعار مهره">
+    <div><strong id="sbName">مِهرة</strong><small id="sbRoleBadge">جارٍ التحقق...</small></div>
+   </div>
 
-   <div class="side-divider">✎ تعديل العرض والمحتوى</div>
-   <button class="navbtn" data-tab="home"><span class="ico">▣</span>الصفحة الرئيسية والزوار</button>
-   <button class="navbtn" data-tab="uiControls"><span class="ico">🎛️</span>نصوص القوائم والأزرار</button>
-   <button class="navbtn" data-tab="categories"><span class="ico">▦</span>الأقسام والتخصصات</button>
-   <button class="navbtn" data-tab="jobs"><span class="ico">▤</span>الوظائف المنشورة</button>
-   <button class="navbtn" data-tab="urgent"><span class="ico">⚡</span>إعدادات الطلب العاجل</button>
-   <button class="navbtn" data-tab="about"><span class="ico">ⓘ</span>من نحن والتواصل</button>
-   <button class="navbtn" data-tab="how"><span class="ico">☷</span>طريقة الاستخدام</button>
+   <div class="sb-group-title" id="grpSuperTitle">👑 الإدارة العليا والأمان</div>
+   <button class="tab hidden" id="tabBtnStaff" data-tab="staff" onclick="switchTab('staff')"><span>🛡️ السوبر أدمن والموظفين</span><span class="badge" id="staffCount">0</span></button>
+
+   <div class="sb-group-title">📥 العمليات والطلبات الحية</div>
+   <button class="tab active" id="tabBtnSubmissions" data-tab="submissions" onclick="switchTab('submissions')"><span>إعلانات الشركات</span><span class="badge badge-red" id="subCount">0</span></button>
+   <button class="tab" id="tabBtnUrgentOrders" data-tab="urgentOrders" onclick="switchTab('urgentOrders')"><span>الطلبات العاجلة</span><span class="badge" id="urgOrdersCount">0</span></button>
+
+   <div class="sb-group-title">✎ تعديل العرض والمحتوى</div>
+   <button class="tab" id="tabBtnJobs" data-tab="jobs" onclick="switchTab('jobs')"><span>الوظائف المنشورة</span><span class="badge" id="jobsCount">0</span></button>
+   <button class="tab" id="tabBtnCategories" data-tab="categories" onclick="switchTab('categories')"><span>الأقسام والتخصصات الفرعية</span><span class="badge" id="catsCount">0</span></button>
+   <button class="tab" id="tabBtnHome" data-tab="home" onclick="switchTab('home')"><span>الواجهة الرئيسية</span></button>
+   <button class="tab" id="tabBtnUrgent" data-tab="urgent" onclick="switchTab('urgent')"><span>إعدادات الطلب العاجل</span></button>
+   <button class="tab" id="tabBtnAbout" data-tab="about" onclick="switchTab('about')"><span>صفحة من نحن</span></button>
+   <button class="tab" id="tabBtnSteps" data-tab="steps" onclick="switchTab('steps')"><span>خطوات العمل</span></button>
+   <button class="tab" id="tabBtnBrand" data-tab="brand" onclick="switchTab('brand')"><span>الهوية والتذييل</span></button>
+   <button class="tab" id="tabBtnSecurity" data-tab="security" onclick="switchTab('security')"><span>حسابي وكلمة المرور</span></button>
+
+   <div class="sb-foot">
+    <a class="btn btn-outline" href="/" target="_blank">معاينة الموقع العام ↗</a>
+    <button class="btn btn-danger" onclick="logout()">تسجيل الخروج</button>
+   </div>
   </aside>
+
   <main class="main">
-   <div class="pagehead"><div><h1 id="pageTitle">نظرة عامة</h1><p id="pageDesc">إدارة محتوى موقع مِهرة والزوار الحقيقيين وإعلانات الشركات لحظياً.</p></div><span class="status">● متصل بـ Firebase Live</span></div>
+   <div class="topbar">
+    <div><h1>مركز إدارة منصة مِهرة</h1><p id="loggedUserText">متصل مباشرة بـ Firebase Firestore</p></div>
+    <div class="top-actions">
+     <button class="btn btn-outline" onclick="exportBackup()">تنزيل نسخة JSON</button>
+     <button class="btn btn-primary" id="topSaveBtn" onclick="saveAll(true)">حفظ ونشر جميع التعديلات</button>
+    </div>
+   </div>
 
-   <section class="section active" id="tab-dashboard">
-    <div class="stats">
-     <div class="stat" style="border-color:var(--green)"><small>الزوار الحقيقيون للموقع (دائم)</small><b id="statVisitors" style="color:var(--green)">0</b></div>
-     <div class="stat"><small>إعلانات شركات للمراجعة</small><b id="statNewSubs" style="color:#b57c12">0</b></div>
-     <div class="stat"><small>طلبات عاجلة نشطة</small><b id="statNewReqs" style="color:var(--red)">0</b></div>
-     <div class="stat"><small>الوظائف المنشورة</small><b id="statJobs">—</b></div>
+   <div class="stats">
+    <div class="stat highlight">
+     <small>👁️ زوار المنصة الحقيقيون</small>
+     <strong id="realVisitorsNum">0</strong>
+     <small style="margin-top:4px;font-size:11px;color:#aab6c8">عداد الترويج المعروض للزوار: <b id="promoVisitorsPreview" style="color:#fff">0</b></small>
     </div>
-    <div class="panel"><div class="panel-head"><div><h2>مرحباً بك في إدارة مِهرة الفورية</h2><p>إحصائية «الزوار الحقيقيون» أعلاه محمية سحابياً ولا يمكن تعديلها أو حذفها، وتظهر للإدارة فقط.</p></div></div>
-     <div class="help">يمكنك تعديل أو حذف أي وظيفة مباشرة من تبويب <b>«إعلانات الشركات»</b> أو تبويب <b>«الوظائف المنشورة»</b> وسيتم تحديث الموقع العام فوراً.</div>
+    <div class="stat"><small>إعلانات الشركات</small><strong id="statSubs">0</strong></div>
+    <div class="stat"><small>الوظائف المنشورة</small><strong id="statJobs">0</strong></div>
+    <div class="stat"><small>الطلبات العاجلة</small><strong id="statUrg">0</strong></div>
+   </div>
+
+   <!-- تبويب السوبر أدمن: إضافة موظفين وتحديد صلاحياتهم وتوليد كلمة سر تلقائية -->
+   <section class="panel" id="tab-staff">
+    <div class="panel-head">
+     <h2>🛡️ إدارة الموظفين والصلاحيات (Super Admin)</h2>
     </div>
-    <div class="panel"><h2>حالة الربط والجلسة</h2><p class="muted" id="publishStatus">متصل بقاعدة البيانات الفورية Firebase Firestore · الجلسة محمية وتنتهي تلقائياً بعد ساعة من مغادرة جميع الموظفين للوحة.</p></div>
+    <div class="card-box">
+     <h3 style="margin:0 0 8px;font-size:15px;color:var(--navy)">➕ تعيين موظف (أدمن فرعي) وتوليد رمز دخول تلقائي</h3>
+     <p class="muted" style="margin:0 0 12px">أدخل بريد الموظف وحدد صلاحياته بدقة؛ سيولّد النظام كلمة مرور مشفرة تلقائياً وينشئ حسابه فوراً مع رسالة جاهزة لإرسالها إليه.</p>
+     <form onsubmit="createSubAdmin(event)">
+      <div class="grid-2">
+       <div class="field"><label>اسم الموظف / المشرف</label><input id="newStaffName" required placeholder="مثال: أ. سالم العولقي"></div>
+       <div class="field"><label>البريد الإلكتروني للموظف</label><input id="newStaffEmail" type="email" required placeholder="staff@gmail.com"></div>
+      </div>
+      <label style="font-size:12px;font-weight:700;display:block;margin-bottom:6px">حدد الصلاحيات المسموحة لهذا الموظف:</label>
+      <div class="perm-grid">
+       <label class="switch"><input type="checkbox" id="permManageJobs" checked> إدارة الوظائف واعتماد إعلانات الشركات</label>
+       <label class="switch"><input type="checkbox" id="permManageUrgent" checked> إدارة الطلبات العاجلة وتفاصيلها</label>
+       <label class="switch"><input type="checkbox" id="permEditContent"> تعديل نصوص الواجهة والأقسام والهوية</label>
+       <label class="switch"><input type="checkbox" id="permCanDelete"> السماح بالحذف النهائي للسجلات والوظائف</label>
+      </div>
+      <button class="btn btn-primary" id="createStaffBtn" type="submit">إنشاء حساب الموظف وتوليد رمز الدخول</button>
+     </form>
+
+     <div id="generatedStaffInviteBox" class="hidden" style="margin-top:14px;background:rgba(22,134,91,.1);border:1.5px solid var(--green);border-radius:13px;padding:14px">
+      <div style="font-weight:700;color:var(--green);margin-bottom:6px">✓ تم إنشاء حساب الموظف وتفعيل صلاحياته بنجاح!</div>
+      <textarea id="staffInviteMessage" readonly style="width:100%;min-height:110px;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:12px;background:#fff"></textarea>
+      <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+       <button type="button" class="btn btn-primary" onclick="copyStaffInvite()">📋 نسخ رسالة الدخول لإرسالها للموظف</button>
+      </div>
+     </div>
+    </div>
+
+    <h3 style="margin:16px 0 10px;font-size:15px;color:var(--navy)">قائمة الموظفين وصلاحياتهم الحالية</h3>
+    <div class="list" id="staffList"></div>
    </section>
 
-   <section class="section" id="tab-submissions">
-    <div class="panel">
-     <div class="panel-head">
-      <div><h2>إعلانات الوظائف الواردة من الشركات (بث مباشر)</h2><p>راجع بيانات الإعلان واعتمد النشر، أو عدّل الوظيفة أو احذفها من الموقع نهائياً بضغطة زر.</p></div>
-     </div>
-     <div id="submissionsList"><p class="muted">جارٍ تحميل الإعلانات الواردة...</p></div>
-    </div>
+   <section class="panel active" id="tab-submissions">
+    <div class="panel-head"><h2>إعلانات الوظائف الواردة من الشركات</h2><span class="muted">اعتمد الإعلان لينشر فوراً في الموقع برمز الشركة وكودها السري</span></div>
+    <div class="list" id="submissionsList"></div>
    </section>
 
-   <section class="section" id="tab-requests">
-    <div class="panel">
-     <div class="panel-head">
-      <div><h2>الطلبات العاجلة الواردة (بث مباشر)</h2><p>متابعة الطلبات العاجلة المنشورة في السوق الذاتي.</p></div>
-      <select id="reqFilter" style="padding:8px 12px;border:1px solid var(--line);border-radius:10px;font-size:12px" onchange="renderRequests()">
-       <option value="">كل الطلبات</option>
-       <option value="open">المتاحة حالياً</option>
-       <option value="closed">تم الاتفاق / مغلقة</option>
-      </select>
-     </div>
-     <div id="requestsList"><p class="muted">جارٍ تحميل الطلبات...</p></div>
-    </div>
+   <section class="panel" id="tab-urgentOrders">
+    <div class="panel-head"><h2>الطلبات العاجلة الواردة من العملاء</h2><span class="muted">متابعة الطلبات، صور الأعطال المرفقة، وعدد عروض المهنيين</span></div>
+    <div class="list" id="urgentOrdersList"></div>
    </section>
 
-   <section class="section" id="tab-home">
-    <div class="panel" style="border-color:var(--gold)"><div class="panel-head"><div><h2>عدّاد الزوار الترويجي (الظاهر في زاوية الصفحة الرئيسية للعامة)</h2><p>تحكم في الرقم الترويجي والنص الذي يظهر بخط صغير في زاوية الواجهة الرئيسية للزوار.</p></div></div>
-     <label class="checkrow"><input type="checkbox" id="promoVisitorsEnabled"> إظهار شارة عدد الزوار الترويجية في زاوية الصفحة الرئيسية</label>
-     <div class="grid2">
-      <div class="field"><label>النص المرافق للرقم (مثال: عدد زوار المنصة)</label><input id="promoVisitorsLabel" placeholder="عدد زوار المنصة"></div>
-      <div class="field"><label>العدد الترويجي المعروض للزوار (يمكنك مضاعفته أو تعديله)</label><input id="promoVisitorsCount" type="number" min="0" placeholder="1540"></div>
+   <section class="panel" id="tab-jobs">
+    <div class="panel-head"><h2>الوظائف المنشورة في الموقع</h2><button class="btn btn-primary" id="addJobBtn" onclick="openJobModal()">+ إضافة وظيفة جديدة</button></div>
+    <div class="list" id="jobsList"></div>
+   </section>
+
+   <section class="panel" id="tab-categories">
+    <div class="panel-head"><h2>الأقسام الرئيسية والتخصصات الفرعية</h2><button class="btn btn-primary" id="addCatBtn" onclick="openCategoryModal()">+ إضافة قسم رئيسي</button></div>
+    <p class="muted" style="margin-top:0">كل قسم رئيسي يحتوي على قائمة تخصصات فرعية تظهر في شريط التنقل الحديث 3D عند دخول الزائر للقسم.</p>
+    <div class="list" id="categoriesList"></div>
+   </section>
+
+   <section class="panel" id="tab-home">
+    <div class="panel-head"><h2>نصوص الواجهة الرئيسية</h2><label class="switch"><input type="checkbox" id="showLatest"> إظهار قسم أحدث الوظائف</label></div>
+    <div class="card-box" style="border-color:var(--gold)">
+     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px">
+      <strong style="color:var(--navy)">📊 عدّاد الزوار الترويجي المعروض في الواجهة</strong>
+      <label class="switch"><input type="checkbox" id="promoVisitorsEnabled"> إظهار شريط عدد الزوار للزوار</label>
+     </div>
+     <div class="grid-2">
+      <div class="field"><label>نص العداد</label><input id="promoVisitorsLabel" placeholder="مثال: عدد زوار المنصة"></div>
+      <div class="field"><label>الرقم الترويجي المعروض</label><input id="promoVisitorsCount" type="number" min="0" placeholder="1250"></div>
      </div>
     </div>
-
-    <div class="panel"><div class="panel-head"><div><h2>هوية الموقع ومحتوى الصفحة الرئيسية</h2><p>كل هذه النصوص تظهر للزوار في الواجهة العامة.</p></div></div>
-     <div class="grid2"><div class="field"><label>اسم العلامة التجارية</label><input id="brandName"></div><div class="field"><label>النص الصغير بجانب الشعار</label><input id="brandTagline"></div></div><div class="field"><label>مسار الشعار أو رابطه</label><input id="brandLogo"></div><div class="grid2"><div class="field"><label>اللون الكحلي الأساسي</label><input id="colorNavy" type="color"></div><div class="field"><label>اللون الذهبي</label><input id="colorGold" type="color"></div></div><div class="field"><label>الشريط التعريفي الصغير</label><input id="homeEyebrow"></div>
-     <div class="field"><label>العنوان الرئيسي (يدعم HTML بسيطاً مثل سطر جديد و span)</label><textarea id="homeTitle"></textarea></div>
-     <div class="field"><label>الوصف أسفل العنوان</label><textarea id="homeDescription"></textarea></div>
-     <div class="grid2"><div class="field"><label>نص زر البحث</label><input id="searchButton"></div><div class="field"><label>نص حقل البحث</label><input id="searchPlaceholder"></div></div>
-     <div class="field"><label>عنوان أقسام الوظائف</label><input id="categoriesTitle"></div>
-     <div class="field"><label>وصف أقسام الوظائف</label><input id="categoriesSubtitle"></div>
+    <div class="grid-2">
+     <div class="field"><label>الشريط العلوي الصغير</label><input id="homeEyebrow"></div>
+     <div class="field"><label>نص زر البحث</label><input id="searchButton"></div>
+     <div class="field"><label>العنوان الرئيسي (يدعم &lt;br&gt; و &lt;span&gt;)</label><input id="homeTitle"></div>
+     <div class="field"><label>نص خانة البحث</label><input id="searchPlaceholder"></div>
+     <div class="field"><label>عنوان قسم المجالات</label><input id="categoriesTitle"></div>
+     <div class="field"><label>وصف قسم المجالات</label><input id="categoriesSubtitle"></div>
      <div class="field"><label>عنوان أحدث الوظائف</label><input id="latestTitle"></div>
      <div class="field"><label>وصف أحدث الوظائف</label><input id="latestSubtitle"></div>
-     <div class="grid2"><label class="checkrow"><input type="checkbox" id="showLatest"> إظهار قسم أحدث الوظائف</label><label class="checkrow"><input type="checkbox" id="showHow"> إظهار قسم طريقة الاستخدام</label></div>
     </div>
+    <div class="field"><label>الوصف الرئيسي تحت العنوان</label><textarea id="homeDescription"></textarea></div>
    </section>
 
-   <section class="section" id="tab-uiControls">
-    <div class="panel"><div class="panel-head"><div><h2>التحكم الكامل بنصوص القوائم والأزرار في الموقع</h2><p>عدّل مسميات القائمة العلوية وأزرار التفاعل وقسم سوق الطلبات العاجلة بسهولة.</p></div></div>
-     <div class="grid3">
-      <div class="field"><label>رابط القائمة 1 (الرئيسية)</label><input id="navHomeLabel"></div>
-      <div class="field"><label>رابط القائمة 2 (الوظائف)</label><input id="navJobsLabel"></div>
-      <div class="field"><label>رابط القائمة 3 (طلبات عاجلة)</label><input id="navUrgentLabel"></div>
-     </div>
-     <div class="grid3">
-      <div class="field"><label>رابط القائمة 4 (متابعة الطلبات)</label><input id="navTrackLabel"></div>
-      <div class="field"><label>رابط القائمة 5 (عن مِهرة)</label><input id="navAboutLabel"></div>
-      <div class="field"><label>زر الشريط العلوي (أعلن عن وظيفة)</label><input id="navPostJobBtn"></div>
-     </div>
-     <div class="grid2">
-      <div class="field"><label>زر تصفح طلبات العملاء (في المربع الكحلي)</label><input id="urgentBrowseBtn"></div>
-      <div class="field"><label>زر عرض جميع الوظائف</label><input id="viewAllJobsBtn"></div>
-     </div>
-     <div class="grid2">
-      <div class="field"><label>عنوان قسم الطلبات العاجلة بالرئيسية</label><input id="urgentPreviewTitle"></div>
-      <div class="field"><label>وصف قسم الطلبات العاجلة بالرئيسية</label><input id="urgentPreviewSubtitle"></div>
-     </div>
-     <div class="grid2">
-      <div class="field"><label>زر متابعة طلباتي / إعلاناتي</label><input id="trackMyOrdersBtn"></div>
-      <div class="field"><label>زر عرض كل الطلبات العاجلة</label><input id="viewAllUrgentBtn"></div>
-     </div>
-     <label class="checkrow"><input type="checkbox" id="showUrgentPreview"> إظهار قسم «أحدث الطلبات العاجلة المتاحة للمهنيين» في الصفحة الرئيسية</label>
-    </div>
-   </section>
-
-   <section class="section" id="tab-categories">
-    <div class="panel"><div class="panel-head"><div><h2>الأقسام والتخصصات</h2><p>الأقسام التي تظهر في الصفحة الرئيسية وصفحة الوظائف.</p></div><button class="btn primary" id="addCategory">＋ إضافة قسم</button></div><div id="categoryList"></div></div>
-   </section>
-
-   <section class="section" id="tab-jobs">
-    <div class="panel"><div class="panel-head"><div><h2>الوظائف المنشورة حالياً</h2><p>أضف فرص العمل أو عدّلها أو احذفها من الموقع مباشرة.</p></div><button class="btn primary" id="addJob">＋ إضافة وظيفة</button></div><div id="jobList"></div></div>
-    <div class="panel hidden" id="jobEditor"><div class="panel-head"><div><h2 id="jobEditorTitle">إضافة وظيفة</h2><p>أدخل بيانات الإعلان ثم احفظ (يولّد النظام الرمز والكود تلقائياً).</p></div><button class="mini" id="cancelJob">إغلاق</button></div>
-     <input type="hidden" id="jobId">
-     <div class="grid2"><div class="field"><label>المسمى الوظيفي</label><input id="jobTitle"></div><div class="field"><label>اسم الشركة</label><input id="jobCompany"></div><div class="field"><label>المدينة</label><input id="jobCity"></div><div class="field"><label>نوع الدوام</label><select id="jobType"><option>دوام كامل</option><option>دوام جزئي</option><option>عن بُعد</option><option>عمل مؤقت</option><option>حسب الاتفاق</option></select></div><div class="field"><label>القسم</label><select id="jobCategory"></select></div><div class="field"><label>وسيلة التقديم / التواصل</label><input id="jobContact" placeholder="رقم هاتف الشركة"></div></div>
-     <div class="field"><label>وصف الوظيفة</label><textarea id="jobDescription"></textarea></div>
-     <div class="grid2"><label class="checkrow"><input type="checkbox" id="jobEnabled" checked> نشر الوظيفة على الموقع</label><label class="checkrow"><input type="checkbox" id="jobFeatured"> تمييز الوظيفة في الأحدث</label></div>
-     <button class="btn primary" id="saveJob">حفظ ونشر الوظيفة في الموقع</button>
-    </div>
-   </section>
-
-   <section class="section" id="tab-urgent">
-    <div class="panel"><h2>إعدادات مربع الطلبات العاجلة في الصفحة الرئيسية</h2><p class="muted">تحكم في ظهور مربع الخدمات العاجلة والنصوص المعروضة فيه.</p>
-     <label class="checkrow"><input type="checkbox" id="urgentEnabled"> إظهار قسم الطلب العاجل</label>
-     <div class="field"><label>العنوان</label><input id="urgentTitle"></div>
-     <div class="field"><label>الوصف</label><textarea id="urgentDescription"></textarea></div>
+   <section class="panel" id="tab-urgent">
+    <div class="panel-head"><h2>قسم الطلب العاجل</h2><label class="switch"><input type="checkbox" id="urgentEnabled"> تفعيل القسم</label></div>
+    <div class="grid-2">
+     <div class="field"><label>عنوان البطاقة</label><input id="urgentTitle"></div>
      <div class="field"><label>نص الزر</label><input id="urgentButton"></div>
     </div>
+    <div class="field"><label>وصف الخدمة العاجلة</label><textarea id="urgentDescription"></textarea></div>
    </section>
 
-   <section class="section" id="tab-about">
-    <div class="panel"><h2>من نحن</h2><p class="muted">النص الذي يظهر في نافذة «من نحن» في أسفل الموقع.</p>
-     <div class="field"><label>اسم المؤسسة / عنوان النبذة</label><input id="aboutTitle"></div>
-     <div class="field"><label>الفقرة الأولى</label><textarea id="aboutP0"></textarea></div>
-     <div class="field"><label>الفقرة الثانية</label><textarea id="aboutP1"></textarea></div>
-     <div class="field"><label>الفقرة الثالثة / الرسالة</label><textarea id="aboutP2"></textarea></div>
+   <section class="panel" id="tab-about">
+    <div class="panel-head"><h2>محتوى نافذة «من نحن»</h2></div>
+    <div class="field"><label>العنوان البارز</label><input id="aboutTitle"></div>
+    <div class="field"><label>الفقرة الأولى</label><textarea id="aboutP1"></textarea></div>
+    <div class="field"><label>الفقرة الثانية</label><textarea id="aboutP2"></textarea></div>
+    <div class="field"><label>الفقرة الثالثة</label><textarea id="aboutP3"></textarea></div>
+   </section>
+
+   <section class="panel" id="tab-steps">
+    <div class="panel-head"><h2>قسم خطوات العمل</h2><label class="switch"><input type="checkbox" id="showHow"> إظهار القسم في الرئيسية</label></div>
+    <div class="grid-2">
+     <div class="field"><label>عنوان القسم</label><input id="howTitle"></div>
+     <div class="field"><label>الوصف الفرعي</label><input id="howSubtitle"></div>
     </div>
-    <div class="panel"><h2>بيانات الفوتر والتواصل</h2>
-     <div class="field"><label>نص حقوق النشر</label><input id="footerCopyright"></div>
-     <div class="field"><label>الوصف أسفل الموقع</label><input id="footerDescription"></div>
-     <div class="field"><label>عنوان التواصل</label><input id="contactLabel"></div>
-     <div class="field"><label>رابط إنستغرام</label><input id="instagram"></div>
-     <div class="field"><label>اسم الحساب</label><input id="instagramHandle"></div>
+    <div id="stepsEditor"></div>
+   </section>
+
+   <section class="panel" id="tab-brand">
+    <div class="panel-head"><h2>الهوية البصرية والتذييل</h2></div>
+    <div class="grid-2">
+     <div class="field"><label>اسم المنصة</label><input id="brandName"></div>
+     <div class="field"><label>الاسم الإنجليزي</label><input id="brandTagline"></div>
+     <div class="field"><label>رابط أو مسار الشعار</label><input id="brandLogo"></div>
+     <div class="field"><label>رابط إنستغرام</label><input id="footerInstagram"></div>
+     <div class="field"><label>عبارة الحقوق</label><input id="footerCopyright"></div>
+     <div class="field"><label>الوصف المختصر في التذييل</label><input id="footerDescription"></div>
     </div>
    </section>
 
-   <section class="section" id="tab-how">
-    <div class="panel"><h2>قسم طريقة الاستخدام</h2><p class="muted">يمكن تعديل الخطوات الثلاث الظاهرة أسفل الصفحة الرئيسية.</p>
-     <div class="field"><label>عنوان القسم</label><input id="howTitle"></div><div class="field"><label>الوصف</label><input id="howSubtitle"></div>
-     <div id="howFields"></div>
+   <section class="panel" id="tab-security">
+    <div class="panel-head"><h2>إدارة حسابي وكلمة المرور</h2></div>
+    <p class="muted">لتغيير كلمة مرور حسابك الشخصي في Firebase:</p>
+    <div class="grid-2">
+     <div class="field"><label>كلمة المرور الجديدة (6 أحرف على الأقل)</label><input id="newPass" type="password"></div>
+     <div class="field"><label>تأكيد كلمة المرور الجديدة</label><input id="confirmPass" type="password"></div>
     </div>
+    <button class="btn btn-primary" onclick="changePassword()">تحديث كلمة المرور الآن</button>
    </section>
-
-   <div class="savebar">
-    <div><b>البث المباشر لموقع مِهرة</b><br><small id="saveHint">أي تعديل في النصوص أو الوظائف يُحدّث الموقع عند الزوار في جزء من الثانية.</small></div>
-    <div class="save-actions"><button class="btn primary" id="publishBtn">⚡ حفظ ونشر التعديلات فوراً</button></div>
-   </div>
   </main>
  </div>
+
+ <div class="savebar" id="saveBar">
+  <span>⚡ التغييرات في النصوص والوظائف والأقسام جاهزة للنشر الفوري</span>
+  <button class="btn btn-primary" onclick="saveAll(true)">حفظ ونشر التعديلات فوراً</button>
+ </div>
 </div>
+
+<!-- نافذة إضافة/تعديل وظيفة -->
+<div class="modal-backdrop" id="jobEditModal" onclick="closeBackdrop(event,'jobEditModal')"><div class="modal">
+ <div class="modal-head"><h3 id="jobModalHeading">إضافة وظيفة</h3><button class="close" onclick="closeModal('jobEditModal')">×</button></div>
+ <form onsubmit="saveJob(event)">
+  <input type="hidden" id="editJobIndex">
+  <input type="hidden" id="editJobRefCode">
+  <input type="hidden" id="editJobPin">
+  <div class="field"><label>المسمى الوظيفي</label><input id="jobTitleInput" required></div>
+  <div class="field"><label>اسم الشركة أو الجهة</label><input id="jobCompanyInput" required></div>
+  <div class="grid-2">
+   <div class="field"><label>المجال الرئيسي</label><select id="jobCategoryInput" required onchange="populateModalJobSubcats()"></select></div>
+   <div class="field"><label>التخصص الفرعي</label><select id="jobSubCategoryInput"></select></div>
+  </div>
+  <div class="grid-2">
+   <div class="field"><label>المدينة</label><input id="jobCityInput" required></div>
+   <div class="field"><label>نوع الدوام</label><select id="jobTypeInput"><option>دوام كامل</option><option>دوام جزئي</option><option>عن بُعد</option><option>عمل مؤقت</option><option>حسب الاتفاق</option></select></div>
+  </div>
+  <div class="field"><label>رقم هاتف الشركة (للتواصل بعد قبول المتقدم)</label><input id="jobContactInput" placeholder="77XXXXXXX"></div>
+  <div class="field"><label>وصف الوظيفة ومتطلباتها</label><textarea id="jobDescInput" required></textarea></div>
+  <div class="grid-2">
+   <label class="switch"><input type="checkbox" id="jobFeaturedInput"> تمييز في الرئيسية</label>
+   <label class="switch"><input type="checkbox" id="jobEnabledInput" checked> منشورة ومفعّلة</label>
+  </div>
+  <div style="margin-top:16px;display:flex;gap:8px;justify-content:flex-end">
+   <button type="button" class="btn btn-outline" onclick="closeModal('jobEditModal')">إلغاء</button>
+   <button type="submit" class="btn btn-primary">حفظ الوظيفة</button>
+  </div>
+ </form>
+</div></div>
+
+<!-- نافذة إضافة/تعديل قسم وتخصصاته الفرعية -->
+<div class="modal-backdrop" id="catEditModal" onclick="closeBackdrop(event,'catEditModal')"><div class="modal">
+ <div class="modal-head"><h3 id="catModalHeading">إضافة قسم</h3><button class="close" onclick="closeModal('catEditModal')">×</button></div>
+ <form onsubmit="saveCategory(event)">
+  <input type="hidden" id="editCatIndex">
+  <div class="grid-2">
+   <div class="field"><label>اسم القسم الرئيسي</label><input id="catNameInput" required></div>
+   <div class="field"><label>أيقونة القسم</label><input id="catIconInput" value="▦"></div>
+  </div>
+  <div class="field"><label>الوصف المختصر</label><input id="catDescInput" required></div>
+  <div class="field">
+   <label>التخصصات الفرعية داخل هذا القسم (افصل بين كل تخصص بفاصلة ، أو سطر جديد)</label>
+   <textarea id="catSubcatsInput" placeholder="مثال: تطوير مواقع الويب، تطوير تطبيقات الجوال، تصميم UI/UX، الدعم الفني"></textarea>
+  </div>
+  <label class="switch"><input type="checkbox" id="catEnabledInput" checked> تفعيل القسم في الواجهة</label>
+  <div style="margin-top:16px;display:flex;gap:8px;justify-content:flex-end">
+   <button type="button" class="btn btn-outline" onclick="closeModal('catEditModal')">إلغاء</button>
+   <button type="submit" class="btn btn-primary">حفظ القسم والتخصصات</button>
+  </div>
+ </form>
+</div></div>
+
 <div class="toast" id="toast"></div>
+
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
-import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
-import { getFirestore, doc, getDoc, setDoc, collection, onSnapshot, query, orderBy, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged, updatePassword } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, onSnapshot, collection, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyCIs30TN4T6XaEYPeNj0f9yN9Fwq7HZEs0",
@@ -204,229 +300,353 @@ const firebaseConfig = {
   appId: "1:395496319226:web:06de5ae958e7948dbd0143"
 };
 
+const SUPER_ADMIN_EMAIL = 'lingoocall@gmail.com';
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 const contentDocRef = doc(db, "mihra", "content");
 
-const ONE_HOUR_MS = 60 * 60 * 1000;
-const LAST_ACTIVE_KEY = 'mihra_admin_last_active';
-const OPEN_TABS_KEY = 'mihra_admin_open_tabs';
-const TAB_ID = 'tab_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
-let heartbeatInterval = null;
+// تطبيق ثانوي معزول لإنشاء حسابات الموظفين دون تسجيل خروج السوبر أدمن
+const secondaryApp = getApps().find(a => a.name === 'SecondaryStaffApp') || initializeApp(firebaseConfig, 'SecondaryStaffApp');
+const secondaryAuth = getAuth(secondaryApp);
 
-function registerOpenTab() {
+let content = null;
+let jobSubmissions = [];
+let urgentOrders = [];
+let staffMembers = [];
+let currentUserRole = { isSuper: false, permissions: {} };
+
+const $ = id => document.getElementById(id);
+
+function escapeAttr(s) {
+  return String(s ?? '').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function generateStrongPassword(len = 10) {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789@#';
+  const arr = new Uint32Array(len);
+  crypto.getRandomValues(arr);
+  return Array.from(arr, x => chars[x % chars.length]).join('');
+}
+
+// حماية ضد تخمين كلمات المرور (Anti-Brute-Force)
+let failedLogins = Number(sessionStorage.getItem('mihra_failed_logins') || 0);
+let lockUntil = Number(sessionStorage.getItem('mihra_lock_until') || 0);
+
+window.login = async function(e) {
+  e.preventDefault();
+  const now = Date.now();
+  if (now < lockUntil) {
+    const sec = Math.ceil((lockUntil - now) / 1000);
+    $('loginErr').textContent = `تم قفل المحاولات مؤقتاً للحماية. انتظر ${sec} ثانية.`;
+    $('loginErr').style.display = 'block';
+    return;
+  }
+
+  const email = $('emailInput').value.trim().toLowerCase();
+  const pass = $('passInput').value;
+  const btn = $('loginBtn');
+  $('loginErr').style.display = 'none';
   try {
-    const tabs = JSON.parse(localStorage.getItem(OPEN_TABS_KEY) || '{}');
-    tabs[TAB_ID] = Date.now();
-    for (const k of Object.keys(tabs)) {
-      if (Date.now() - tabs[k] > 60000) delete tabs[k];
+    btn.disabled = true;
+    btn.textContent = 'جارٍ التحقق وتأمين الجلسة...';
+    await signInWithEmailAndPassword(auth, email, pass);
+    sessionStorage.removeItem('mihra_failed_logins');
+    sessionStorage.removeItem('mihra_lock_until');
+  } catch (err) {
+    failedLogins++;
+    sessionStorage.setItem('mihra_failed_logins', String(failedLogins));
+    if (failedLogins >= 5) {
+      lockUntil = Date.now() + 60000;
+      sessionStorage.setItem('mihra_lock_until', String(lockUntil));
     }
-    localStorage.setItem(OPEN_TABS_KEY, JSON.stringify(tabs));
-    localStorage.setItem(LAST_ACTIVE_KEY, String(Date.now()));
-  } catch {}
-}
-
-function unregisterOpenTab() {
-  try {
-    const tabs = JSON.parse(localStorage.getItem(OPEN_TABS_KEY) || '{}');
-    delete tabs[TAB_ID];
-    localStorage.setItem(OPEN_TABS_KEY, JSON.stringify(tabs));
-    localStorage.setItem(LAST_ACTIVE_KEY, String(Date.now()));
-  } catch {}
-}
-
-function hasOtherActiveAdminTabs() {
-  try {
-    const tabs = JSON.parse(localStorage.getItem(OPEN_TABS_KEY) || '{}');
-    return Object.entries(tabs).some(([id, ts]) => id !== TAB_ID && (Date.now() - ts < 60000));
-  } catch { return false; }
-}
-
-function startSessionHeartbeat() {
-  registerOpenTab();
-  if (heartbeatInterval) clearInterval(heartbeatInterval);
-  heartbeatInterval = setInterval(registerOpenTab, 20000);
-}
-
-function stopSessionHeartbeat() {
-  if (heartbeatInterval) clearInterval(heartbeatInterval);
-  heartbeatInterval = null;
-  unregisterOpenTab();
-}
-
-window.addEventListener('beforeunload', () => {
-  if (auth.currentUser) unregisterOpenTab();
-});
-
-const defaultContent = {
-  brand: { name: "مِهرة", tagline: "MIHRA", logo: "mihra-logo.png" },
-  settings: { navy: "#101F3B", gold: "#F4B942" },
-  promoVisitors: {
-    enabled: true,
-    label: "عدد زوار المنصة",
-    count: 1250
-  },
-  ui: {
-    navHome: "الرئيسية",
-    navJobs: "الوظائف",
-    navUrgent: "طلبات عاجلة",
-    navTrack: "متابعة الطلبات",
-    navAbout: "عن مِهرة",
-    navPostJobBtn: "أعلن عن وظيفة",
-    urgentBrowseBtn: "تصفح طلبات العملاء (للمهنيين)",
-    viewAllJobsBtn: "عرض جميع الوظائف",
-    urgentPreviewTitle: "أحدث الطلبات العاجلة المتاحة للمهنيين",
-    urgentPreviewSubtitle: "أرقام العملاء محمية بالكامل ولا تظهر إلا للمهني الذي يوافق عليه العميل.",
-    trackMyOrdersBtn: "متابعة طلباتي / إعلاناتي",
-    viewAllUrgentBtn: "عرض كل الطلبات العاجلة",
-    showUrgentPreview: true
-  },
-  home: {
-    homeEyebrow: "منصة الفرص والعمل والخدمات في اليمن",
-    homeTitle: "فرصتك القادمة<br><span>تبدأ من هنا.</span>",
-    homeDescription: "ابحث عن وظيفة تناسب مهاراتك، أو اعثر على صاحب مهنة تحتاجه. كل شيء واضح وفي مكان واحد.",
-    searchButton: "ابحث عن وظيفة ←",
-    searchPlaceholder: "ما الوظيفة أو التخصص الذي تبحث عنه؟",
-    categoriesTitle: "تصفح الوظائف حسب المجال",
-    categoriesSubtitle: "اختر المجال لتشاهد الوظائف المتاحة فيه.",
-    latestTitle: "أحدث الوظائف",
-    latestSubtitle: "أحدث الفرص الوظيفية المتاحة على منصة مِهرة.",
-    howTitle: "مِهرة ببساطة",
-    howSubtitle: "ثلاث خطوات واضحة لتصل إلى ما تبحث عنه.",
-    showLatest: true,
-    showHow: true
-  },
-  urgent: {
-    enabled: true,
-    title: "هل تحتاج إلى فني أو صاحب مهنة الآن؟",
-    description: "انشر طلبك مجاناً برقم هاتف مخفي تماماً، واستقبل عروض المهنيين القريبين منك واختر الأنسب.",
-    button: "انشر طلباً عاجلاً"
-  },
-  about: {
-    title: "مؤسسة مِهرة لمكافحة البطالة والتوظيف",
-    paragraphs: [
-      "مِهرة منصة يمنية تهدف إلى ربط الباحثين عن فرص العمل بأصحاب الشركات والمؤسسات، وتسهيل الوصول إلى الوظائف بحسب التخصص والمجال.",
-      "كما تسعى مِهرة إلى مساعدة الأفراد في الوصول إلى أصحاب المهن والخدمات المهنية عند الحاجة، وبناء مساحة موثوقة تجمع الفرص وأصحاب المهارات في مكان واحد.",
-      "رسالتنا: تسهيل الوصول إلى العمل، وإبراز المهارات، وفتح فرص جديدة أمام الجميع."
-    ]
-  },
-  footer: {
-    copyright: "© مِهرة MIHRA — فرصتك تبدأ من هنا.",
-    description: "منصة للوظائف والخدمات المهنية في اليمن",
-    contactLabel: "تواصل معنا",
-    instagram: "https://www.instagram.com/mihra__1/",
-    instagramHandle: "mihra__1"
-  },
-  how: [
-    { title: "١. اختر المجال", description: "تصفح الوظائف حسب تخصصك أو ابحث عن المسمى الوظيفي مباشرة." },
-    { title: "٢. افتح تفاصيل الفرصة", description: "اقرأ الشروط ومكان العمل وطريقة التقديم قبل التواصل." },
-    { title: "٣. تواصل أو أرسل طلبك", description: "تقدم للوظيفة أو أرسل طلب خدمة مهنية عند الحاجة." }
-  ],
-  categories: [
-    { id: "cat-1", name: "البرمجة وتقنية المعلومات", description: "برمجة، شبكات، دعم فني", icon: "💻", enabled: true },
-    { id: "cat-2", name: "الهندسة والبناء", description: "مهندسون، مقاولات، إشراف", icon: "🏗️", enabled: true },
-    { id: "cat-3", name: "الصيانة والكهرباء", description: "كهرباء، سباكة، تكييف", icon: "⚡", enabled: true },
-    { id: "cat-4", name: "الإدارة والمحاسبة", description: "إدارة، موارد بشرية، حسابات", icon: "📊", enabled: true },
-    { id: "cat-5", name: "التسويق والمبيعات", description: "تسويق، مبيعات، خدمة عملاء", icon: "📢", enabled: true },
-    { id: "cat-6", name: "التعليم والتدريب", description: "معلمون، مدربون، أكاديميون", icon: "🎓", enabled: true },
-    { id: "cat-7", name: "النقل والخدمات", description: "سائقون، توصيل، خدمات", icon: "🚚", enabled: true },
-    { id: "cat-8", name: "وظائف عن بُعد", description: "فرص من المنزل", icon: "🌐", enabled: true }
-  ],
-  jobs: []
+    $('loginErr').textContent = 'بيانات الدخول غير صحيحة أو الحساب غير مفعل.';
+    $('loginErr').style.display = 'block';
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'دخول إلى لوحة الإدارة';
+  }
 };
 
-let content = null, urgentRequests = [], jobSubmissions = [], unsubRequests = null, unsubSubmissions = null, unsubVisitors = null;
-const $ = id => document.getElementById(id);
-const txt = (id, v) => $(id).value = v ?? '';
-const val = id => $(id).value;
-function toast(s) { $('toast').textContent = s; $('toast').style.display = 'block'; setTimeout(() => $('toast').style.display = 'none', 3600); }
-function showApp() { $('loginScreen').classList.add('hidden'); $('adminApp').classList.remove('hidden'); }
-function showLogin() { $('adminApp').classList.add('hidden'); $('loginScreen').classList.remove('hidden'); }
+window.logout = async function() {
+  await signOut(auth);
+  location.reload();
+};
+
+function applyRolePermissionsUI() {
+  const isSuper = currentUserRole.isSuper;
+  const p = currentUserRole.permissions || {};
+
+  $('sbRoleBadge').textContent = isSuper ? '👑 السوبر أدمن (صلاحية كاملة)' : '🛡️ مشرف / موظف معتمد';
+  $('tabBtnStaff').classList.toggle('hidden', !isSuper);
+  $('grpSuperTitle').classList.toggle('hidden', !isSuper);
+
+  const canJobs = isSuper || p.manageJobs === true;
+  const canUrgent = isSuper || p.manageUrgent === true;
+  const canContent = isSuper || p.editContent === true;
+
+  $('tabBtnSubmissions').classList.toggle('hidden', !canJobs);
+  $('tabBtnJobs').classList.toggle('hidden', !canJobs);
+  $('tabBtnUrgentOrders').classList.toggle('hidden', !canUrgent);
+
+  ['tabBtnCategories', 'tabBtnHome', 'tabBtnUrgent', 'tabBtnAbout', 'tabBtnSteps', 'tabBtnBrand'].forEach(id => {
+    $(id).classList.toggle('hidden', !canContent);
+  });
+
+  if (!canContent && !canJobs) {
+    $('saveBar').classList.add('hidden');
+    $('topSaveBtn').classList.add('hidden');
+  } else {
+    $('saveBar').classList.remove('hidden');
+    $('topSaveBtn').classList.remove('hidden');
+  }
+
+  // توجيه الموظف تلقائياً لأول تبويب يملك صلاحيته
+  if (!canJobs && canUrgent) switchTab('urgentOrders');
+  else if (!canJobs && !canUrgent && canContent) switchTab('home');
+}
 
 onAuthStateChanged(auth, async (user) => {
   if (user) {
-    const lastActive = Number(localStorage.getItem(LAST_ACTIVE_KEY) || 0);
-    if (lastActive > 0 && (Date.now() - lastActive > ONE_HOUR_MS) && !hasOtherActiveAdminTabs()) {
-      localStorage.removeItem(LAST_ACTIVE_KEY);
-      await signOut(auth);
-      showLogin();
-      $('loginError').textContent = 'انتهت الجلسة لمرور أكثر من ساعة على المغادرة. يرجى تسجيل الدخول مجدداً.';
-      return;
+    const email = (user.email || '').toLowerCase();
+    const isSuper = email === SUPER_ADMIN_EMAIL.toLowerCase();
+
+    if (isSuper) {
+      currentUserRole = { isSuper: true, permissions: { manageJobs: true, manageUrgent: true, editContent: true, canDelete: true } };
+      await setDoc(doc(db, "admin_roles", email), {
+        email, name: 'السوبر أدمن', role: 'super_admin', active: true,
+        permissions: currentUserRole.permissions, updatedAt: serverTimestamp()
+      }, { merge: true }).catch(() => {});
+    } else {
+      const roleSnap = await getDoc(doc(db, "admin_roles", email));
+      if (!roleSnap.exists() || roleSnap.data().active !== true) {
+        await signOut(auth);
+        $('loginErr').textContent = 'هذا الحساب غير مصرح له بدخول لوحة الإدارة أو تم إيقافه من السوبر أدمن.';
+        $('loginErr').style.display = 'block';
+        return;
+      }
+      const rData = roleSnap.data();
+      currentUserRole = { isSuper: rData.role === 'super_admin', permissions: rData.permissions || {} };
     }
 
-    startSessionHeartbeat();
-    showApp();
-    await loadContent();
-    listenUrgentRequests();
-    listenJobSubmissions();
-    listenVisitorsCounter();
+    $('loginScreen').style.display = 'none';
+    $('app').style.display = 'block';
+    $('loggedUserText').textContent = `مسجل الدخول بصفتك: ${user.email}`;
+    applyRolePermissionsUI();
+    initRealtimeListeners();
   } else {
-    stopSessionHeartbeat();
-    if (unsubRequests) unsubRequests();
-    if (unsubSubmissions) unsubSubmissions();
-    if (unsubVisitors) unsubVisitors();
-    showLogin();
+    $('loginScreen').style.display = 'grid';
+    $('app').style.display = 'none';
   }
 });
 
-$('loginForm').addEventListener('submit', async e => {
-  e.preventDefault();
-  $('loginError').textContent = '';
-  try {
-    localStorage.setItem(LAST_ACTIVE_KEY, String(Date.now()));
-    await signInWithEmailAndPassword(auth, val('username').trim(), val('password'));
-  } catch (err) {
-    $('loginError').textContent = 'بيانات الدخول غير صحيحة أو الحساب غير مفعل في Firebase.';
-  }
-});
+let listenersStarted = false;
+function initRealtimeListeners() {
+  if (listenersStarted) return;
+  listenersStarted = true;
 
-$('logoutBtn').onclick = async () => {
-  stopSessionHeartbeat();
-  localStorage.removeItem(LAST_ACTIVE_KEY);
-  await signOut(auth);
-};
-
-document.querySelectorAll('.navbtn').forEach(b => b.onclick = () => switchTab(b.dataset.tab));
-window.switchTab = function(tab) {
-  document.querySelectorAll('.navbtn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
-  document.querySelectorAll('.section').forEach(s => s.classList.toggle('active', s.id === 'tab-' + tab));
-  const labels = {
-    dashboard: ['نظرة عامة', 'إدارة محتوى موقع مِهرة والزوار الحقيقيين وإعلانات الشركات لحظياً.'],
-    submissions: ['إعلانات الشركات الواردة', 'راجع إعلانات الوظائف المرسلة من الشركات وانشرها أو عدّلها أو احذفها.'],
-    requests: ['الطلبات العاجلة الواردة', 'متابعة طلبات الزوار في السوق الذاتي.'],
-    home: ['الصفحة الرئيسية والزوار', 'تحرير العناوين والنصوص والعداد الترويجي للزوار في الواجهة.'],
-    uiControls: ['نصوص القوائم والأزرار', 'تعديل جميع مسميات القوائم والأزرار التفاعلية في الموقع.'],
-    categories: ['الأقسام والتخصصات', 'إضافة وتعديل وترتيب مجالات الوظائف.'],
-    jobs: ['الوظائف المنشورة', 'إضافة فرص العمل أو تعديلها أو حذفها من الموقع مباشرة.'],
-    urgent: ['إعدادات الطلب العاجل', 'إدارة مربع طلب الخدمات المهنية العاجلة في الموقع.'],
-    about: ['من نحن والتواصل', 'تحديث نبذة المؤسسة وروابط التواصل.'],
-    how: ['طريقة الاستخدام', 'تعديل خطوات استخدام الموقع.']
-  };
-  $('pageTitle').textContent = labels[tab][0];
-  $('pageDesc').textContent = labels[tab][1];
-};
-
-function listenVisitorsCounter() {
-  if (unsubVisitors) unsubVisitors();
-  unsubVisitors = onSnapshot(doc(db, "stats", "visitors"), (snap) => {
+  onSnapshot(doc(db, "stats", "visitors"), (snap) => {
     const total = snap.exists() ? Number(snap.data().total || 0) : 0;
-    $('statVisitors').textContent = total.toLocaleString('en-US');
+    $('realVisitorsNum').textContent = total.toLocaleString('en-US');
+  });
+
+  if (currentUserRole.isSuper) {
+    onSnapshot(collection(db, "admin_roles"), (snap) => {
+      staffMembers = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      $('staffCount').textContent = staffMembers.length;
+      renderStaffList();
+    });
+  }
+
+  onSnapshot(contentDocRef, (snap) => {
+    if (snap.exists()) {
+      content = snap.data();
+      fillForms();
+    } else {
+      fetch('/api/content').then(r => r.json()).then(async (initialData) => {
+        content = initialData;
+        await setDoc(contentDocRef, content);
+        fillForms();
+      });
+    }
+  });
+
+  onSnapshot(query(collection(db, "job_submissions"), orderBy("createdAt", "desc")), (snap) => {
+    jobSubmissions = snap.docs.map(d => ({ docId: d.id, ...d.data() }));
+    $('subCount').textContent = jobSubmissions.filter(s => s.status !== 'تم النشر').length;
+    $('statSubs').textContent = jobSubmissions.length;
+    renderSubmissions();
+  });
+
+  onSnapshot(query(collection(db, "urgent_requests"), orderBy("createdAt", "desc")), (snap) => {
+    urgentOrders = snap.docs.map(d => ({ docId: d.id, ...d.data() }));
+    $('urgOrdersCount').textContent = urgentOrders.length;
+    $('statUrg').textContent = urgentOrders.length;
+    renderUrgentOrders();
   });
 }
 
-function listenJobSubmissions() {
-  if (unsubSubmissions) unsubSubmissions();
-  const q = query(collection(db, "job_submissions"), orderBy("createdAt", "desc"));
-  unsubSubmissions = onSnapshot(q, (snapshot) => {
-    jobSubmissions = snapshot.docs.map(d => ({ docId: d.id, ...d.data() }));
-    const pendingCount = jobSubmissions.filter(s => s.status === 'بانتظار المراجعة').length;
-    $('statNewSubs').textContent = pendingCount;
-    const badge = $('subBadge');
-    badge.textContent = pendingCount;
-    badge.classList.toggle('hidden', pendingCount === 0);
-    renderSubmissions();
-  });
+// إنشاء حساب موظف (أدمن فرعي) وتوليد كلمة مرور تلقائية
+window.createSubAdmin = async function(e) {
+  e.preventDefault();
+  if (!currentUserRole.isSuper) return toast('هذه الصلاحية للسوبر أدمن فقط.');
+
+  const name = $('newStaffName').value.trim();
+  const email = $('newStaffEmail').value.trim().toLowerCase();
+  const autoPass = generateStrongPassword(10);
+  const permissions = {
+    manageJobs: $('permManageJobs').checked,
+    manageUrgent: $('permManageUrgent').checked,
+    editContent: $('permEditContent').checked,
+    canDelete: $('permCanDelete').checked
+  };
+
+  const btn = $('createStaffBtn');
+  try {
+    btn.disabled = true;
+    btn.textContent = 'جارٍ إنشاء الحساب وتوليد الرمز...';
+
+    try {
+      await createUserWithEmailAndPassword(secondaryAuth, email, autoPass);
+      await signOut(secondaryAuth);
+    } catch (authErr) {
+      if (authErr.code !== 'auth/email-already-in-use') throw authErr;
+    }
+
+    await setDoc(doc(db, "admin_roles", email), {
+      email,
+      name,
+      role: 'staff',
+      active: true,
+      permissions,
+      createdAt: serverTimestamp(),
+      createdAtText: new Date().toLocaleString('ar-YE')
+    });
+
+    const loginUrl = `${location.origin}/admin.html`;
+    const inviteText = `مرحباً ${name}،\nيسعدنا انضمامك إلى فريق إدارة منصة «مِهرة | Mihra».\n\nبيانات الدخول الخاصة بك:\n🔗 رابط لوحة الإدارة: ${loginUrl}\n📧 البريد الإلكتروني: ${email}\n🔑 رمز الدخول التلقائي: ${autoPass}\n\nملاحظة: يمكنك تغيير كلمة المرور بعد دخولك من قسم (حسابي وكلمة المرور).`;
+
+    $('staffInviteMessage').value = inviteText;
+    $('generatedStaffInviteBox').classList.remove('hidden');
+    $('newStaffName').value = '';
+    $('newStaffEmail').value = '';
+    toast('✓ تم تعيين الموظف وتوليد رمز دخوله بنجاح!');
+  } catch (err) {
+    toast('تعذر إنشاء الحساب: ' + err.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'إنشاء حساب الموظف وتوليد رمز الدخول';
+  }
+};
+
+window.copyStaffInvite = function() {
+  navigator.clipboard?.writeText($('staffInviteMessage').value);
+  toast('📋 تم نسخ رسالة الدخول لإرسالها للموظف!');
+};
+
+function renderStaffList() {
+  if (!staffMembers.length) {
+    $('staffList').innerHTML = '<p class="muted">لا يوجد موظفون مضافون بعد.</p>';
+    return;
+  }
+  $('staffList').innerHTML = staffMembers.map(m => {
+    const isSuper = m.role === 'super_admin' || m.email === SUPER_ADMIN_EMAIL;
+    const p = m.permissions || {};
+    const permsLabels = [
+      p.manageJobs ? 'الوظائف والشركات' : '',
+      p.manageUrgent ? 'الطلبات العاجلة' : '',
+      p.editContent ? 'تعديل المحتوى' : '',
+      p.canDelete ? 'صلاحية الحذف' : ''
+    ].filter(Boolean).join(' • ') || 'بدون صلاحيات';
+
+    return `<div class="item">
+      <span class="item-icon">${isSuper ? '👑' : '🛡️'}</span>
+      <div class="item-main">
+        <b>${escapeAttr(m.name || m.email)} <span class="pill ${m.active ? 'pill-done' : 'pill-new'}">${isSuper ? 'سوبر أدمن' : (m.active ? 'مفعّل' : 'موقوف')}</span></b>
+        <small>📧 ${escapeAttr(m.email)}</small>
+        <small>🔑 الصلاحيات: ${escapeAttr(permsLabels)}</small>
+      </div>
+      ${!isSuper ? `<div class="item-actions">
+        <button class="mini" onclick="toggleStaffActive('${escapeAttr(m.email)}', ${!m.active})">${m.active ? 'إيقاف الحساب ⏸️' : 'تفعيل الحساب ▶️'}</button>
+        <button class="mini del" onclick="removeStaffRole('${escapeAttr(m.email)}')">حذف الصلاحية 🗑️</button>
+      </div>` : ''}
+    </div>`;
+  }).join('');
+}
+
+window.toggleStaffActive = async function(email, nextActive) {
+  if (!currentUserRole.isSuper) return;
+  await updateDoc(doc(db, "admin_roles", email), { active: nextActive });
+  toast(nextActive ? '✓ تم تفعيل حساب الموظف.' : '⏸️ تم إيقاف حساب الموظف مؤقتاً.');
+};
+
+window.removeStaffRole = async function(email) {
+  if (!currentUserRole.isSuper) return;
+  if (!confirm(`هل تريد سحب صلاحيات الإدارة من (${email}) نهائياً؟`)) return;
+  await deleteDoc(doc(db, "admin_roles", email));
+  toast('🗑️ تم حذف صلاحيات الموظف بنجاح.');
+};
+
+function canDeleteRecord() {
+  return currentUserRole.isSuper || currentUserRole.permissions?.canDelete === true;
+}
+
+window.switchTab = function(name) {
+  document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + name));
+};
+
+function updateStats() {
+  $('jobsCount').textContent = (content.jobs || []).length;
+  $('catsCount').textContent = (content.categories || []).length;
+  $('statJobs').textContent = (content.jobs || []).length;
+  $('promoVisitorsPreview').textContent = Number(content.promoVisitors?.count || 0).toLocaleString('en-US');
+}
+
+function fillForms() {
+  if (!content) return;
+  $('sbName').textContent = content.brand?.name || 'مِهرة';
+  $('brandName').value = content.brand?.name || '';
+  $('brandTagline').value = content.brand?.tagline || '';
+  $('brandLogo').value = content.brand?.logo || '';
+
+  $('promoVisitorsEnabled').checked = content.promoVisitors?.enabled !== false;
+  $('promoVisitorsLabel').value = content.promoVisitors?.label || 'عدد زوار المنصة';
+  $('promoVisitorsCount').value = content.promoVisitors?.count ?? 1250;
+
+  $('homeEyebrow').value = content.home?.homeEyebrow || '';
+  $('homeTitle').value = content.home?.homeTitle || '';
+  $('homeDescription').value = content.home?.homeDescription || '';
+  $('searchPlaceholder').value = content.home?.searchPlaceholder || '';
+  $('searchButton').value = content.home?.searchButton || '';
+  $('categoriesTitle').value = content.home?.categoriesTitle || '';
+  $('categoriesSubtitle').value = content.home?.categoriesSubtitle || '';
+  $('latestTitle').value = content.home?.latestTitle || '';
+  $('latestSubtitle').value = content.home?.latestSubtitle || '';
+  $('showLatest').checked = content.home?.showLatest !== false;
+  $('howTitle').value = content.home?.howTitle || '';
+  $('howSubtitle').value = content.home?.howSubtitle || '';
+  $('showHow').checked = content.home?.showHow !== false;
+
+  $('urgentEnabled').checked = content.urgent?.enabled !== false;
+  $('urgentTitle').value = content.urgent?.title || '';
+  $('urgentDescription').value = content.urgent?.description || '';
+  $('urgentButton').value = content.urgent?.button || '';
+
+  $('aboutTitle').value = content.about?.title || '';
+  $('aboutP1').value = content.about?.paragraphs?.[0] || '';
+  $('aboutP2').value = content.about?.paragraphs?.[1] || '';
+  $('aboutP3').value = content.about?.paragraphs?.[2] || '';
+
+  $('footerCopyright').value = content.footer?.copyright || '';
+  $('footerDescription').value = content.footer?.description || '';
+  $('footerInstagram').value = content.footer?.instagram || '';
+
+  renderJobs();
+  renderCategories();
+  renderSteps();
+  renderSubmissions();
+  updateStats();
 }
 
 window.renderSubmissions = function() {
@@ -434,66 +654,93 @@ window.renderSubmissions = function() {
     $('submissionsList').innerHTML = '<p class="muted">لا توجد إعلانات واردة من الشركات حالياً.</p>';
     return;
   }
+  const allowDel = canDeleteRecord();
   $('submissionsList').innerHTML = jobSubmissions.map(s => {
     const isApproved = s.status === 'تم النشر';
     const pillClass = isApproved ? 'pill-done' : 'pill-proc';
-    const publishedIdx = (content?.jobs || []).findIndex(j => j.refCode === s.refCode);
+    const publishedIdx = (content?.jobs || []).findIndex(j =>
+      (s.refCode && j.refCode === s.refCode) ||
+      (j.title === s.title && j.company === s.company)
+    );
     return `<div class="item">
       <span class="item-icon">🏢</span>
       <div class="item-main">
         <b>${escapeAttr(s.title)} — ${escapeAttr(s.company)} <span style="color:#b57c12">(${escapeAttr(s.refCode || '')} · الكود: ${escapeAttr(s.pin || '')})</span> <span class="pill ${pillClass}">${escapeAttr(s.status || 'بانتظار المراجعة')}</span></b>
-        <small>📂 القسم: ${escapeAttr(s.category)} · 📍 ${escapeAttr(s.city)} · ⏱️ ${escapeAttr(s.type)}</small>
+        <small>📂 القسم: ${escapeAttr(s.category)} ${s.subCategory ? `(${escapeAttr(s.subCategory)})` : ''} · 📍 ${escapeAttr(s.city)} · ⏱️ ${escapeAttr(s.type)}</small>
         <small>📝 الوصف: ${escapeAttr(s.description)}</small>
         <small style="color:var(--navy);font-weight:700">📞 هاتف الشركة: ${escapeAttr(s.contact)} · 🕒 ${escapeAttr(s.createdAtText || '')}</small>
       </div>
       <div class="item-actions">
         ${!isApproved ? `<button class="mini wa" onclick="approveJobSubmission('${s.docId}')">✓ اعتماد ونشر في الموقع</button>` : ''}
-        ${publishedIdx >= 0 ? `<button class="mini" onclick="switchTab('jobs');editJob(${publishedIdx})">تعديل الوظيفة ✎</button>` : ''}
-        <button class="mini del" onclick="deleteJobSubmission('${s.docId}','${escapeAttr(s.refCode || '')}')">حذف من الموقع 🗑️</button>
+        ${publishedIdx >= 0
+          ? `<button class="mini" onclick="switchTab('jobs');editJob(${publishedIdx})">تعديل الوظيفة ✎</button>`
+          : `<button class="mini" onclick="editSubmission('${s.docId}')">تعديل الإعلان ✎</button>`}
+        ${allowDel ? `<button class="mini del" onclick="deleteJobSubmission('${s.docId}','${escapeAttr(s.refCode || '')}')">حذف من الموقع 🗑️</button>` : ''}
       </div>
     </div>`;
   }).join('');
+};
+
+window.editSubmission = async function(docId) {
+  const s = jobSubmissions.find(x => x.docId === docId);
+  if (!s) return;
+  const newTitle = prompt('تعديل المسمى الوظيفي:', s.title);
+  if (newTitle === null || !newTitle.trim()) return;
+  const newCompany = prompt('تعديل اسم الشركة:', s.company) ?? s.company;
+  const newCity = prompt('تعديل المدينة:', s.city) ?? s.city;
+  const newDesc = prompt('تعديل الوصف:', s.description) ?? s.description;
+  try {
+    await updateDoc(doc(db, "job_submissions", docId), {
+      title: newTitle.trim(), company: newCompany.trim(), city: newCity.trim(), description: newDesc.trim()
+    });
+    toast('✓ تم تعديل بيانات الإعلان بنجاح.');
+  } catch (e) {
+    toast('تعذر التعديل: ' + e.message);
+  }
 };
 
 window.approveJobSubmission = async function(docId) {
   const sub = jobSubmissions.find(x => x.docId === docId);
   if (!sub || !content) return;
   try {
-    const newJob = {
-      id: 'job-' + Date.now(),
-      refCode: sub.refCode || ('JOB-' + Math.floor(1000 + Math.random() * 9000)),
-      pin: sub.pin || String(Math.floor(1000 + Math.random() * 9000)),
+    await updateDoc(doc(db, "job_submissions", docId), { status: 'تم النشر' });
+    content.jobs = content.jobs || [];
+    content.jobs.unshift({
+      id: sub.refCode || ('job-' + Date.now()),
+      refCode: sub.refCode || '',
+      pin: sub.pin || '',
+      contact: sub.contact || '',
       title: sub.title,
       company: sub.company,
-      city: sub.city,
-      type: sub.type || 'دوام كامل',
       category: sub.category,
+      subCategory: sub.subCategory || '',
+      city: sub.city,
+      type: sub.type,
       description: sub.description,
-      contact: sub.contact,
-      enabled: true,
       featured: true,
+      enabled: true,
       filled: false
-    };
-    content.jobs = content.jobs || [];
-    content.jobs.unshift(newJob);
+    });
     await setDoc(contentDocRef, content);
-    await updateDoc(doc(db, "job_submissions", docId), { status: 'تم النشر' });
-    renderJobs();
-    renderSubmissions();
-    updateStats();
-    toast('⚡ تم اعتماد الوظيفة ونشرها في الموقع العام فوراً!');
+    toast('✓ تم نشر الوظيفة في الموقع وربطها بلوحة الشركة فوراً!');
   } catch (e) {
-    toast('خطأ أثناء الاعتماد: ' + e.message);
+    toast('خطأ أثناء النشر: ' + e.message);
   }
 };
 
 window.deleteJobSubmission = async function(docId, refCode) {
+  if (!canDeleteRecord()) return toast('لا تملك صلاحية الحذف.');
   if (!confirm('هل تريد حذف هذا الإعلان والوظيفة المرتبطة به من الموقع نهائياً؟')) return;
   try {
+    const sub = jobSubmissions.find(x => x.docId === docId);
     await deleteDoc(doc(db, "job_submissions", docId));
-    if (refCode && content && Array.isArray(content.jobs)) {
+    if (content && Array.isArray(content.jobs)) {
       const before = content.jobs.length;
-      content.jobs = content.jobs.filter(j => j.refCode !== refCode);
+      content.jobs = content.jobs.filter(j => {
+        if (refCode && j.refCode === refCode) return false;
+        if (sub && j.title === sub.title && j.company === sub.company) return false;
+        return true;
+      });
       if (content.jobs.length !== before) {
         await setDoc(contentDocRef, content);
         renderJobs();
@@ -506,260 +753,304 @@ window.deleteJobSubmission = async function(docId, refCode) {
   }
 };
 
-function listenUrgentRequests() {
-  if (unsubRequests) unsubRequests();
-  const q = query(collection(db, "urgent_requests"), orderBy("createdAt", "desc"));
-  unsubRequests = onSnapshot(q, (snapshot) => {
-    urgentRequests = snapshot.docs.map(d => ({ docId: d.id, ...d.data() }));
-    const openCount = urgentRequests.filter(r => !r.isClosed).length;
-    $('statNewReqs').textContent = openCount;
-    const badge = $('reqBadge');
-    badge.textContent = openCount;
-    badge.classList.toggle('hidden', openCount === 0);
-    renderRequests();
-  });
-}
-
-window.renderRequests = function() {
-  const filter = $('reqFilter').value;
-  const list = urgentRequests.filter(r => !filter || (filter === 'open' ? !r.isClosed : r.isClosed === true));
-  if (!list.length) {
-    $('requestsList').innerHTML = '<p class="muted">لا توجد طلبات عاجلة مطابقة حالياً.</p>';
+function renderUrgentOrders() {
+  if (!urgentOrders.length) {
+    $('urgentOrdersList').innerHTML = '<p class="muted">لا توجد طلبات عاجلة من العملاء حالياً.</p>';
     return;
   }
-  $('requestsList').innerHTML = list.map(r => {
-    const isClosed = r.isClosed === true;
-    const pillClass = isClosed ? 'pill-done' : 'pill-new';
-    const statusLabel = isClosed ? `تم الاتفاق مع: ${r.acceptedWorkerName || 'مهني'}` : `متاح (${r.offersCount || 0} عروض)`;
+  const allowDel = canDeleteRecord();
+  $('urgentOrdersList').innerHTML = urgentOrders.map(u => {
+    const statusPill = u.isClosed
+      ? `<span class="pill pill-done">تم الاتفاق مع: ${escapeAttr(u.acceptedWorkerName)}</span>`
+      : `<span class="pill pill-new">مفتوح (${Number(u.offersCount || 0)} عروض)</span>`;
     return `<div class="item">
       <span class="item-icon">⚡</span>
       <div class="item-main">
-        <b>${escapeAttr(r.service)} — <span style="color:#b57c12">${escapeAttr(r.ticket || '')}</span> <span class="pill ${pillClass}">${escapeAttr(statusLabel)}</span></b>
-        <small>📍 الموقع: ${escapeAttr(r.location)} · 🕒 ${escapeAttr(r.createdAtText || '')}</small>
-        <small>📝 التفاصيل: ${escapeAttr(r.details)}</small>
+        <b>${escapeAttr(u.ticket)} — ${escapeAttr(u.service)} ${u.subCategory ? `(${escapeAttr(u.subCategory)})` : ''} ${statusPill}</b>
+        <small>📍 ${escapeAttr(u.location)} · 🕒 ${escapeAttr(u.createdAtText || '')}</small>
+        <small>📝 ${escapeAttr(u.details)}</small>
+        ${u.faultImage ? `<div style="margin-top:6px"><img src="${u.faultImage}" alt="صورة العطل" style="width:90px;height:65px;object-fit:cover;border-radius:8px;border:1px solid var(--gold)"></div>` : ''}
       </div>
-      <div class="item-actions">
-        <button class="mini del" onclick="deleteReq('${r.docId}')">حذف</button>
-      </div>
+      ${allowDel ? `<div class="item-actions">
+        <button class="mini del" onclick="deleteUrgentOrder('${u.docId}','${escapeAttr(u.pinKey || '')}')">حذف 🗑️</button>
+      </div>` : ''}
     </div>`;
   }).join('');
-};
+}
 
-window.deleteReq = async function(docId) {
-  if (!confirm('هل تريد حذف هذا الطلب نهائياً؟')) return;
+window.deleteUrgentOrder = async function(docId, pinKey) {
+  if (!canDeleteRecord()) return toast('لا تملك صلاحية الحذف.');
+  if (!confirm('حذف هذا الطلب نهائياً؟')) return;
   try {
     await deleteDoc(doc(db, "urgent_requests", docId));
-    toast('تم حذف الطلب.');
+    if (pinKey) await deleteDoc(doc(db, "urgent_secrets", pinKey)).catch(() => {});
+    toast('تم حذف الطلب بنجاح.');
   } catch (e) {
     toast('تعذر الحذف: ' + e.message);
   }
 };
 
-async function loadContent() {
-  try {
-    const snap = await getDoc(contentDocRef);
-    if (snap.exists()) {
-      content = snap.data();
-    } else {
-      try {
-        const res = await fetch('/api/content');
-        content = res.ok ? await res.json() : structuredClone(defaultContent);
-      } catch {
-        content = structuredClone(defaultContent);
-      }
-      await setDoc(contentDocRef, content);
-    }
-    fillForms();
-    renderCategories();
-    renderJobs();
-    renderSubmissions();
-    updateStats();
-  } catch (err) {
-    toast('تعذر تحميل البيانات: ' + err.message);
-  }
-}
-
-function updateStats() {
-  $('statJobs').textContent = (content.jobs || []).filter(x => x.enabled !== false).length;
-}
-
-function fillForms() {
-  const h = content.home || {}, u = content.urgent || {}, a = content.about || {}, f = content.footer || {};
-  const pv = content.promoVisitors || defaultContent.promoVisitors;
-  const ui = { ...defaultContent.ui, ...(content.ui || {}) };
-
-  $('promoVisitorsEnabled').checked = pv.enabled !== false;
-  txt('promoVisitorsLabel', pv.label || 'عدد زوار المنصة');
-  txt('promoVisitorsCount', pv.count ?? 1250);
-
-  txt('navHomeLabel', ui.navHome);
-  txt('navJobsLabel', ui.navJobs);
-  txt('navUrgentLabel', ui.navUrgent);
-  txt('navTrackLabel', ui.navTrack);
-  txt('navAboutLabel', ui.navAbout);
-  txt('navPostJobBtn', ui.navPostJobBtn);
-  txt('urgentBrowseBtn', ui.urgentBrowseBtn);
-  txt('viewAllJobsBtn', ui.viewAllJobsBtn);
-  txt('urgentPreviewTitle', ui.urgentPreviewTitle);
-  txt('urgentPreviewSubtitle', ui.urgentPreviewSubtitle);
-  txt('trackMyOrdersBtn', ui.trackMyOrdersBtn);
-  txt('viewAllUrgentBtn', ui.viewAllUrgentBtn);
-  $('showUrgentPreview').checked = ui.showUrgentPreview !== false;
-
-  txt('brandName', content.brand?.name); txt('brandTagline', content.brand?.tagline); txt('brandLogo', content.brand?.logo);
-  txt('colorNavy', content.settings?.navy || '#101F3B'); txt('colorGold', content.settings?.gold || '#F4B942');
-  ['homeEyebrow','homeTitle','homeDescription','searchButton','searchPlaceholder','categoriesTitle','categoriesSubtitle','latestTitle','latestSubtitle'].forEach(k => txt(k, h[k]));
-  $('showLatest').checked = h.showLatest !== false; $('showHow').checked = h.showHow !== false;
-  ['urgentTitle','urgentDescription','urgentButton'].forEach(k => txt(k, u[k])); $('urgentEnabled').checked = u.enabled !== false;
-  txt('aboutTitle', a.title); for (let i = 0; i < 3; i++) txt('aboutP' + i, (a.paragraphs || [])[i] || '');
-  ['footerCopyright','footerDescription','contactLabel'].forEach(k => txt(k, f[k])); txt('instagram', f.instagram); txt('instagramHandle', f.instagramHandle);
-  txt('howTitle', h.howTitle); txt('howSubtitle', h.howSubtitle);
-  $('howFields').innerHTML = (content.how || []).map((x, i) => `<div class="grid2"><div class="field"><label>عنوان الخطوة ${i+1}</label><input id="howT${i}" value="${escapeAttr(x.title)}"></div><div class="field"><label>شرح الخطوة ${i+1}</label><input id="howD${i}" value="${escapeAttr(x.description)}"></div></div>`).join('');
-}
-
-function escapeAttr(s) { return String(s ?? '').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
-
-function collectForms() {
-  content.promoVisitors = {
-    enabled: $('promoVisitorsEnabled').checked,
-    label: val('promoVisitorsLabel').trim() || 'عدد زوار المنصة',
-    count: Math.max(0, Number(val('promoVisitorsCount') || 0))
-  };
-
-  content.ui = {
-    navHome: val('navHomeLabel'),
-    navJobs: val('navJobsLabel'),
-    navUrgent: val('navUrgentLabel'),
-    navTrack: val('navTrackLabel'),
-    navAbout: val('navAboutLabel'),
-    navPostJobBtn: val('navPostJobBtn'),
-    urgentBrowseBtn: val('urgentBrowseBtn'),
-    viewAllJobsBtn: val('viewAllJobsBtn'),
-    urgentPreviewTitle: val('urgentPreviewTitle'),
-    urgentPreviewSubtitle: val('urgentPreviewSubtitle'),
-    trackMyOrdersBtn: val('trackMyOrdersBtn'),
-    viewAllUrgentBtn: val('viewAllUrgentBtn'),
-    showUrgentPreview: $('showUrgentPreview').checked
-  };
-
-  content.brand = content.brand || {};
-  content.brand.name = val('brandName'); content.brand.tagline = val('brandTagline'); content.brand.logo = val('brandLogo');
-  content.settings = content.settings || {}; content.settings.navy = val('colorNavy'); content.settings.gold = val('colorGold');
-  content.home = content.home || {};
-  ['homeEyebrow','homeTitle','homeDescription','searchButton','searchPlaceholder','categoriesTitle','categoriesSubtitle','latestTitle','latestSubtitle'].forEach(k => content.home[k] = val(k));
-  content.home.showLatest = $('showLatest').checked; content.home.showHow = $('showHow').checked;
-  content.urgent = content.urgent || {};
-  content.urgent.enabled = $('urgentEnabled').checked; ['urgentTitle','urgentDescription','urgentButton'].forEach(k => content.urgent[k] = val(k));
-  content.about = content.about || {};
-  content.about.title = val('aboutTitle'); content.about.paragraphs = [val('aboutP0'), val('aboutP1'), val('aboutP2')];
-  content.footer = content.footer || {};
-  ['footerCopyright','footerDescription','contactLabel'].forEach(k => content.footer[k] = val(k)); content.footer.instagram = val('instagram'); content.footer.instagramHandle = val('instagramHandle');
-  content.home.howTitle = val('howTitle'); content.home.howSubtitle = val('howSubtitle');
-  content.how = (content.how || []).map((x, i) => ({ title: $('howT' + i)?.value ?? x.title, description: $('howD' + i)?.value ?? x.description }));
+function renderJobs() {
+  const allowDel = canDeleteRecord();
+  $('jobsList').innerHTML = (content.jobs || []).map((j, i) => `
+    <div class="item">
+      <span class="item-icon">💼</span>
+      <div class="item-main">
+        <b>${escapeAttr(j.title)} — ${escapeAttr(j.company)} ${j.refCode ? `<small style="display:inline;color:#b57c12">(${escapeAttr(j.refCode)})</small>` : ''} ${j.enabled === false ? '<span class="pill pill-new">مخفية</span>' : ''}</b>
+        <small>📂 ${escapeAttr(j.category)} ${j.subCategory ? `(${escapeAttr(j.subCategory)})` : ''} · 📍 ${escapeAttr(j.city)} · ⏱️ ${escapeAttr(j.type)}</small>
+      </div>
+      <div class="item-actions">
+        <button class="mini" onclick="editJob(${i})">تعديل ✎</button>
+        ${allowDel ? `<button class="mini del" onclick="deleteJob(${i})">حذف 🗑️</button>` : ''}
+      </div>
+    </div>`).join('') || '<p class="muted">لا توجد وظائف منشورة بعد.</p>';
 }
 
 function renderCategories() {
-  $('categoryList').innerHTML = (content.categories || []).map((c, i) => `<div class="item"><span class="item-icon">${escapeAttr(c.icon)}</span><div class="item-main"><b>${escapeAttr(c.name)}</b><small>${escapeAttr(c.description || '')} · ${c.enabled === false ? 'مخفي' : 'ظاهر'}</small></div><div class="item-actions"><button class="mini" onclick="editCategory(${i})">تعديل</button><button class="mini del" onclick="deleteCategory(${i})">حذف</button></div></div>`).join('') || '<p class="muted">لا توجد أقسام بعد.</p>';
+  const allowDel = canDeleteRecord();
+  $('categoriesList').innerHTML = (content.categories || []).map((c, i) => {
+    const subs = Array.isArray(c.subcategories) ? c.subcategories.join(' • ') : '';
+    return `<div class="item">
+      <span class="item-icon">${escapeAttr(c.icon || '▦')}</span>
+      <div class="item-main">
+        <b>${escapeAttr(c.name)} ${c.enabled === false ? '<span class="pill pill-new">معطل</span>' : ''}</b>
+        <small>${escapeAttr(c.description || '')}</small>
+        ${subs ? `<small style="color:#b57c12;font-weight:600">التخصصات الفرعية: ${escapeAttr(subs)}</small>` : '<small style="color:var(--muted)">تستخدم التخصصات الفرعية الافتراضية الذكية</small>'}
+      </div>
+      <div class="item-actions">
+        <button class="mini" onclick="editCategory(${i})">تعديل ✎</button>
+        ${allowDel ? `<button class="mini del" onclick="deleteCategory(${i})">حذف 🗑️</button>` : ''}
+      </div>
+    </div>`;
+  }).join('') || '<p class="muted">لا توجد أقسام بعد.</p>';
 }
 
-window.editCategory = function(i) {
-  const c = i === -1 ? { id: 'cat-' + Date.now(), name: '', description: '', icon: '💻', enabled: true } : content.categories[i];
-  const name = prompt('اسم القسم:', c.name); if (name === null) return; if (!name.trim()) return toast('اسم القسم مطلوب');
-  const desc = prompt('وصف قصير:', c.description || '') ?? c.description;
-  const icon = prompt('الرمز أو الأيقونة النصية:', c.icon || '•') ?? c.icon;
-  if (i === -1) content.categories.push({ ...c, name: name.trim(), description: desc, icon });
-  else content.categories[i] = { ...c, name: name.trim(), description: desc, icon };
-  renderCategories();
+function renderSteps() {
+  $('stepsEditor').innerHTML = (content.how || []).map((s, i) => `
+    <div class="card-box">
+      <div class="field"><label>عنوان الخطوة ${i + 1}</label><input id="stepTitle${i}" value="${escapeAttr(s.title)}"></div>
+      <div class="field" style="margin:0"><label>وصف الخطوة ${i + 1}</label><textarea id="stepDesc${i}">${escapeAttr(s.description)}</textarea></div>
+    </div>`).join('');
+}
+
+window.populateModalJobSubcats = function(selectedSub = '') {
+  const catName = $('jobCategoryInput').value;
+  const catObj = (content.categories || []).find(c => c.name === catName);
+  const subs = (catObj && Array.isArray(catObj.subcategories)) ? catObj.subcategories : [];
+  $('jobSubCategoryInput').innerHTML = '<option value="">بدون تخصص فرعي</option>' +
+    subs.map(s => `<option value="${escapeAttr(s)}" ${s === selectedSub ? 'selected' : ''}>${escapeAttr(s)}</option>`).join('');
 };
 
-window.deleteCategory = function(i) { if (!confirm('هل تريد حذف هذا القسم؟')) return; content.categories.splice(i, 1); renderCategories(); };
-$('addCategory').onclick = () => window.editCategory(-1);
-
-function renderJobs() {
-  $('jobList').innerHTML = (content.jobs || []).map((j, i) => `<div class="item"><span class="item-icon">▤</span><div class="item-main"><b>${escapeAttr(j.title)} ${j.refCode ? `<span style="color:#b57c12">(${escapeAttr(j.refCode)} · الكود: ${escapeAttr(j.pin || '—')})</span>` : ''}</b><small>${escapeAttr(j.company)} · ${escapeAttr(j.category)} · ${escapeAttr(j.type)} · ${j.filled ? 'تم شغلها 🔒' : (j.enabled === false ? 'متوقفة' : 'منشورة')}</small></div><div class="item-actions">${j.refCode ? `<button class="mini wa" onclick="copyJobCreds('${escapeAttr(j.refCode)}','${escapeAttr(j.pin || '')}')">نسخ الكود 📋</button>` : ''}<button class="mini" onclick="editJob(${i})">تعديل ✎</button><button class="mini del" onclick="deleteJob(${i})">حذف 🗑️</button></div></div>`).join('') || '<p class="muted">لا توجد وظائف مضافة.</p>';
-}
-
-window.copyJobCreds = function(code, pin) {
-  navigator.clipboard?.writeText(`رمز الوظيفة: ${code} | الكود السري: ${pin}`);
-  toast(`تم نسخ بيانات المتابعة (${code} | الكود: ${pin})`);
+window.openJobModal = function() {
+  $('jobModalHeading').textContent = 'إضافة وظيفة جديدة';
+  $('editJobIndex').value = '';
+  $('editJobRefCode').value = 'JOB-' + Math.floor(1000 + Math.random() * 9000);
+  $('editJobPin').value = String(Math.floor(1000 + Math.random() * 9000));
+  $('jobTitleInput').value = '';
+  $('jobCompanyInput').value = '';
+  $('jobCityInput').value = 'صنعاء';
+  $('jobTypeInput').value = 'دوام كامل';
+  $('jobContactInput').value = '';
+  $('jobDescInput').value = '';
+  $('jobFeaturedInput').checked = true;
+  $('jobEnabledInput').checked = true;
+  fillCategorySelect();
+  populateModalJobSubcats('');
+  openModal('jobEditModal');
 };
 
 window.editJob = function(i) {
-  const j = i === -1 ? { id: 'job-' + Date.now(), title: '', company: '', city: '', type: 'دوام كامل', category: content.categories[0]?.name || '', description: '', contact: '', enabled: true, featured: false } : content.jobs[i];
-  $('jobEditor').classList.remove('hidden'); $('jobEditorTitle').textContent = i === -1 ? 'إضافة وظيفة' : 'تعديل وظيفة';
-  txt('jobId', j.id); txt('jobTitle', j.title); txt('jobCompany', j.company); txt('jobCity', j.city); txt('jobType', j.type); txt('jobContact', j.contact); txt('jobDescription', j.description);
-  $('jobEnabled').checked = j.enabled !== false; $('jobFeatured').checked = !!j.featured;
-  $('jobCategory').innerHTML = (content.categories || []).map(c => `<option>${escapeAttr(c.name)}</option>`).join('');
-  txt('jobCategory', j.category); $('jobEditor').scrollIntoView({ behavior: 'smooth', block: 'start' }); $('saveJob').dataset.index = i;
+  const j = content.jobs[i];
+  $('jobModalHeading').textContent = 'تعديل الوظيفة';
+  $('editJobIndex').value = i;
+  $('editJobRefCode').value = j.refCode || '';
+  $('editJobPin').value = j.pin || '';
+  $('jobTitleInput').value = j.title;
+  $('jobCompanyInput').value = j.company;
+  fillCategorySelect(j.category);
+  populateModalJobSubcats(j.subCategory || '');
+  $('jobCityInput').value = j.city;
+  $('jobTypeInput').value = j.type;
+  $('jobContactInput').value = j.contact || '';
+  $('jobDescInput').value = j.description || '';
+  $('jobFeaturedInput').checked = !!j.featured;
+  $('jobEnabledInput').checked = j.enabled !== false;
+  openModal('jobEditModal');
 };
 
-$('addJob').onclick = () => window.editJob(-1);
-$('cancelJob').onclick = () => $('jobEditor').classList.add('hidden');
-$('saveJob').onclick = async () => {
-  const existing = Number($('saveJob').dataset.index) >= 0 ? content.jobs[Number($('saveJob').dataset.index)] : null;
-  const refCode = existing?.refCode || ('JOB-' + Math.floor(1000 + Math.random() * 9000));
-  const pin = existing?.pin || String(Math.floor(1000 + Math.random() * 9000));
-  const j = {
-    id: val('jobId') || 'job-' + Date.now(),
-    refCode,
-    pin,
-    title: val('jobTitle').trim(),
-    company: val('jobCompany').trim(),
-    city: val('jobCity').trim(),
-    type: val('jobType'),
-    category: val('jobCategory'),
-    description: val('jobDescription'),
-    contact: val('jobContact'),
-    enabled: $('jobEnabled').checked,
-    featured: $('jobFeatured').checked,
-    filled: existing?.filled || false
+function fillCategorySelect(selected) {
+  $('jobCategoryInput').innerHTML = (content.categories || []).map(c =>
+    `<option value="${escapeAttr(c.name)}" ${c.name === selected ? 'selected' : ''}>${escapeAttr(c.name)}</option>`
+  ).join('');
+}
+
+window.saveJob = async function(e) {
+  e.preventDefault();
+  const idx = $('editJobIndex').value;
+  const old = idx === '' ? {} : content.jobs[Number(idx)];
+  const item = {
+    id: old.id || $('editJobRefCode').value || ('job-' + Date.now()),
+    refCode: $('editJobRefCode').value,
+    pin: $('editJobPin').value,
+    contact: $('jobContactInput').value.trim(),
+    title: $('jobTitleInput').value.trim(),
+    company: $('jobCompanyInput').value.trim(),
+    category: $('jobCategoryInput').value,
+    subCategory: $('jobSubCategoryInput').value,
+    city: $('jobCityInput').value.trim(),
+    type: $('jobTypeInput').value,
+    description: $('jobDescInput').value.trim(),
+    featured: $('jobFeaturedInput').checked,
+    enabled: $('jobEnabledInput').checked,
+    filled: old.filled === true
   };
-  if (!j.title || !j.company || !j.city) return toast('أدخل المسمى الوظيفي واسم الشركة والمدينة');
-  const i = Number($('saveJob').dataset.index);
-  if (i === -1) content.jobs.unshift(j); else content.jobs[i] = j;
-  try {
-    await setDoc(contentDocRef, content);
-    renderJobs(); renderSubmissions(); updateStats(); $('jobEditor').classList.add('hidden');
-    toast(`⚡ تم حفظ ونشر الوظيفة (${refCode} | الكود: ${pin}) في الموقع فوراً!`);
-  } catch (e) {
-    toast('تعذر حفظ الوظيفة: ' + e.message);
-  }
+  if (idx === '') content.jobs.unshift(item);
+  else content.jobs[Number(idx)] = item;
+  closeModal('jobEditModal');
+  renderJobs();
+  updateStats();
+  await saveAll(false);
+  toast('✓ تم حفظ ونشر الوظيفة في الموقع فوراً!');
 };
 
 window.deleteJob = async function(i) {
+  if (!canDeleteRecord()) return toast('لا تملك صلاحية الحذف.');
   if (!confirm('هل تريد حذف هذه الوظيفة من الموقع نهائياً؟')) return;
-  try {
-    const removed = content.jobs.splice(i, 1)[0];
-    await setDoc(contentDocRef, content);
-    if (removed?.refCode) {
-      const matchedSub = jobSubmissions.find(s => s.refCode === removed.refCode);
-      if (matchedSub) await deleteDoc(doc(db, "job_submissions", matchedSub.docId));
+  const target = content.jobs[i];
+  content.jobs.splice(i, 1);
+  if (target && target.refCode) {
+    const matchedSub = jobSubmissions.find(s => s.refCode === target.refCode);
+    if (matchedSub) {
+      await deleteDoc(doc(db, "job_submissions", matchedSub.docId)).catch(() => {});
     }
-    renderJobs();
-    renderSubmissions();
+  }
+  renderJobs();
+  updateStats();
+  await saveAll(false);
+  toast('🗑️ تم حذف الوظيفة من الموقع فوراً!');
+};
+
+window.openCategoryModal = function() {
+  $('catModalHeading').textContent = 'إضافة قسم جديد';
+  $('editCatIndex').value = '';
+  $('catNameInput').value = '';
+  $('catIconInput').value = '▦';
+  $('catDescInput').value = '';
+  $('catSubcatsInput').value = '';
+  $('catEnabledInput').checked = true;
+  openModal('catEditModal');
+};
+
+window.editCategory = function(i) {
+  const c = content.categories[i];
+  $('catModalHeading').textContent = 'تعديل القسم والتخصصات الفرعية';
+  $('editCatIndex').value = i;
+  $('catNameInput').value = c.name;
+  $('catIconInput').value = c.icon || '▦';
+  $('catDescInput').value = c.description || '';
+  $('catSubcatsInput').value = Array.isArray(c.subcategories) ? c.subcategories.join('، ') : '';
+  $('catEnabledInput').checked = c.enabled !== false;
+  openModal('catEditModal');
+};
+
+window.saveCategory = async function(e) {
+  e.preventDefault();
+  const idx = $('editCatIndex').value;
+  const rawSubs = $('catSubcatsInput').value
+    .split(/[،,\n]+/)
+    .map(s => s.trim())
+    .filter(Boolean);
+
+  const item = {
+    id: idx === '' ? ('cat-' + Date.now()) : content.categories[Number(idx)].id,
+    name: $('catNameInput').value.trim(),
+    icon: $('catIconInput').value.trim() || '▦',
+    description: $('catDescInput').value.trim(),
+    subcategories: rawSubs,
+    enabled: $('catEnabledInput').checked
+  };
+  if (idx === '') content.categories.push(item);
+  else content.categories[Number(idx)] = item;
+  closeModal('catEditModal');
+  renderCategories();
+  updateStats();
+  await saveAll(false);
+  toast('✓ تم حفظ القسم والتخصصات الفرعية بنجاح!');
+};
+
+window.deleteCategory = async function(i) {
+  if (!canDeleteRecord()) return toast('لا تملك صلاحية الحذف.');
+  if (!confirm('حذف هذا القسم؟')) return;
+  content.categories.splice(i, 1);
+  renderCategories();
+  updateStats();
+  await saveAll(false);
+  toast('تم حذف القسم من الموقع فوراً.');
+};
+
+window.saveAll = async function(showToast = true) {
+  if (!content) return;
+  content.brand = { name: $('brandName').value.trim(), tagline: $('brandTagline').value.trim(), logo: $('brandLogo').value.trim() };
+  content.promoVisitors = {
+    enabled: $('promoVisitorsEnabled').checked,
+    label: $('promoVisitorsLabel').value.trim() || 'عدد زوار المنصة',
+    count: Math.max(0, Number($('promoVisitorsCount').value || 0))
+  };
+  content.home = {
+    ...content.home,
+    homeEyebrow: $('homeEyebrow').value.trim(),
+    homeTitle: $('homeTitle').value.trim(),
+    homeDescription: $('homeDescription').value.trim(),
+    searchPlaceholder: $('searchPlaceholder').value.trim(),
+    searchButton: $('searchButton').value.trim(),
+    categoriesTitle: $('categoriesTitle').value.trim(),
+    categoriesSubtitle: $('categoriesSubtitle').value.trim(),
+    latestTitle: $('latestTitle').value.trim(),
+    latestSubtitle: $('latestSubtitle').value.trim(),
+    showLatest: $('showLatest').checked,
+    howTitle: $('howTitle').value.trim(),
+    howSubtitle: $('howSubtitle').value.trim(),
+    showHow: $('showHow').checked
+  };
+  content.urgent = { enabled: $('urgentEnabled').checked, title: $('urgentTitle').value.trim(), description: $('urgentDescription').value.trim(), button: $('urgentButton').value.trim() };
+  content.about = { title: $('aboutTitle').value.trim(), paragraphs: [$('aboutP1').value.trim(), $('aboutP2').value.trim(), $('aboutP3').value.trim()].filter(Boolean) };
+  content.footer = { ...content.footer, copyright: $('footerCopyright').value.trim(), description: $('footerDescription').value.trim(), contactLabel: 'تواصل معنا', instagram: $('footerInstagram').value.trim(), instagramHandle: 'mihra__1' };
+  content.how = (content.how || []).map((s, i) => ({ title: $('stepTitle' + i)?.value.trim() || s.title, description: $('stepDesc' + i)?.value.trim() || s.description }));
+
+  try {
+    await setDoc(contentDocRef, content);
     updateStats();
-    toast('🗑️ تم حذف الوظيفة من الموقع نهائياً.');
-  } catch (e) {
-    toast('تعذر الحذف: ' + e.message);
+    if (showToast) toast('✓ تم حفظ ونشر التعديلات على الموقع بنجاح!');
+  } catch (err) {
+    toast('تعذر الحفظ: ' + err.message);
   }
 };
 
-$('publishBtn').onclick = async () => {
+window.changePassword = async function() {
+  const newPassword = $('newPass').value;
+  if (newPassword.length < 6) return toast('كلمة المرور يجب أن تكون 6 أحرف على الأقل.');
+  if (newPassword !== $('confirmPass').value) return toast('كلمتا المرور غير متطابقتين.');
   try {
-    collectForms();
-    $('publishBtn').disabled = true;
-    $('publishBtn').textContent = 'جارٍ البث الفوري...';
-    await setDoc(contentDocRef, content);
-    updateStats();
-    const now = new Date().toLocaleTimeString('ar', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-    $('publishStatus').textContent = `تم نشر التعديلات بنجاح في تمام ${now} وتظهر الآن للزوار فوراً.`;
-    toast('⚡ تم النشر الفوري! التعديلات ظاهرة الآن في الموقع.');
-  } catch (e) {
-    toast('خطأ أثناء النشر: ' + e.message);
-  } finally {
-    $('publishBtn').disabled = false;
-    $('publishBtn').textContent = '⚡ حفظ ونشر التعديلات فوراً';
+    await updatePassword(auth.currentUser, newPassword);
+    $('newPass').value = '';
+    $('confirmPass').value = '';
+    toast('✓ تم تحديث كلمة المرور بنجاح.');
+  } catch (err) {
+    toast('يرجى تسجيل الخروج ثم الدخول مجدداً لتأكيد هويتك قبل تغيير كلمة المرور.');
   }
 };
+
+window.exportBackup = function() {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(content, null, 2)], { type: 'application/json' }));
+  a.download = 'mihra-backup.json';
+  a.click();
+};
+
+function openModal(id) { $(id).classList.add('open'); }
+window.closeModal = function(id) { $(id).classList.remove('open'); };
+window.closeBackdrop = function(e, id) { if (e.target.id === id) closeModal(id); };
+function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 3600); }
 </script>
-</body></html>
+</body>
+</html>
