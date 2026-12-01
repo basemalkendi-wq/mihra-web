@@ -5,23 +5,28 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#101F3B">
 <title>مِهرة | فرصتك تبدأ من هنا</title>
-<meta name="description" content="مِهرة — ابحث عن وظيفة حسب تخصصك، أو اطلب خدمة مهنية عاجلة.">
+<meta name="description" content="مِهرة — ابحث عن وظيفة حسب تخصصك، تصفح المهنيين الموثقين، أو اطلب خدمة مهنية عاجلة.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#101f3b;--navy2:#1b3154;--gold:#f4b942;--gold2:#e9aa2b;--bg:#fff;--soft:#f6f8fb;--card:#fff;--text:#17243a;--muted:#718096;--line:#e7ebf1;--green:#16865b;--red:#dc2626;--shadow:0 8px 28px rgba(16,31,59,.07)}
+:root{--navy:#101f3b;--navy2:#1b3154;--gold:#f4b942;--gold2:#e9aa2b;--bg:#fff;--soft:#f6f8fb;--card:#fff;--text:#17243a;--muted:#718096;--line:#e7ebf1;--green:#16865b;--red:#dc2626;--blue:#0284c7;--shadow:0 8px 28px rgba(16,31,59,.07)}
 .dark{--bg:#0d1729;--soft:#121f34;--card:#17253c;--text:#f4f7fb;--muted:#aab6c8;--line:#2a3a53;--shadow:0 8px 28px rgba(0,0,0,.18)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:'IBM Plex Sans Arabic',sans-serif;-webkit-font-smoothing:antialiased}button,input,select,textarea{font:inherit}button,a{-webkit-tap-highlight-color:transparent}button{cursor:pointer}a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 36px));margin:auto}
-.topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--navy);font-size:20px}.dark .brand{color:#fff}.brand img{width:42px;height:42px;object-fit:contain;background:var(--navy);border-radius:12px;padding:5px}.brand small{font:600 10px Arial;color:var(--muted);display:block;letter-spacing:1px}.navlinks{display:flex;align-items:center;gap:20px;font-size:14px;color:var(--muted)}.navlinks a:hover,.navlinks a.active{color:var(--navy);font-weight:700}.dark .navlinks a:hover,.dark .navlinks a.active{color:var(--gold)}.actions{display:flex;align-items:center;gap:8px}
+.topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--navy);font-size:20px}.dark .brand{color:#fff}.brand img{width:42px;height:42px;object-fit:contain;background:var(--navy);border-radius:12px;padding:5px}.brand small{font:600 10px Arial;color:var(--muted);display:block;letter-spacing:1px}.navlinks{display:flex;align-items:center;gap:16px;font-size:13px;color:var(--muted)}.navlinks a:hover,.navlinks a.active{color:var(--navy);font-weight:700}.dark .navlinks a:hover,.dark .navlinks a.active{color:var(--gold)}.actions{display:flex;align-items:center;gap:8px}
 .iconbtn{position:relative;width:40px;height:40px;border:1.5px solid var(--gold);border-radius:12px;background:var(--card);color:var(--text);display:grid;place-items:center;transition:.18s}.iconbtn:hover{background:rgba(244,185,66,.12)}
 .notif-badge{position:absolute;top:-5px;right:-5px;background:var(--red);color:#fff;font-size:10px;font-weight:700;min-width:18px;height:18px;border-radius:20px;display:grid;place-items:center;padding:0 4px}
 .btn{border:1.5px solid var(--gold);border-radius:12px;padding:10px 16px;font-weight:700;font-size:13px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.18s}.btn-primary{background:var(--gold);color:var(--navy);border-color:var(--gold)}.btn-primary:hover{background:var(--gold2);transform:translateY(-1px)}.btn-primary:disabled{opacity:.45;cursor:not-allowed;transform:none}.btn-dark{background:var(--navy);color:white;border-color:var(--gold)}.btn-outline{background:var(--card);border:1.5px solid var(--gold);color:var(--text)}.btn-outline:hover{background:rgba(244,185,66,.12)}.btn-green{background:var(--green);color:#fff;border-color:var(--green)}.menu{display:none}
 .drawer-backdrop{position:fixed;inset:0;background:rgba(5,13,27,.55);z-index:60;display:none;backdrop-filter:blur(2px)}.drawer-backdrop.open{display:block}
-.mobile-drawer{position:fixed;top:0;right:0;bottom:0;width:min(300px,82vw);background:var(--bg);border-left:1.5px solid var(--gold);z-index:65;padding:20px 16px;display:flex;flex-direction:column;gap:12px;transform:translateX(100%);transition:transform .26s cubic-bezier(.4,0,.2,1);box-shadow:-12px 0 36px rgba(0,0,0,.22)}.mobile-drawer.open{transform:translateX(0)}
-.drawer-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:4px}.dark .drawer-title{color:#fff!important}
-.drawer-item{display:flex;align-items:center;justify-content:space-between;width:100%;padding:12px 14px;border:1.5px solid var(--gold);border-radius:12px;background:var(--card);color:var(--text);font-size:14px;font-weight:700;transition:.18s}.drawer-item:hover,.drawer-item:active{background:rgba(244,185,66,.16);transform:translateX(-2px)}
-.hero{padding:62px 0 38px;background:linear-gradient(180deg,var(--soft),var(--bg) 88%)}.hero-inner{max-width:800px;margin:auto;text-align:center}.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:30px;padding:7px 13px;color:var(--muted);font-size:12px;font-weight:600}.dot{width:8px;height:8px;border-radius:50%;background:var(--gold)}h1{font-size:clamp(30px,5vw,48px);line-height:1.35;color:var(--navy);margin:18px 0 10px}.dark h1{color:white}h1 span{color:#d99a1c}.lead{color:var(--muted);font-size:16px;line-height:1.9;margin:0 auto 24px;max-width:650px}.searchbox{display:flex;gap:8px;max-width:720px;margin:26px auto 0;background:var(--card);padding:9px;border:1.5px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}.searchbox input{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:8px 12px;color:var(--text)}.section{padding:38px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:20px;flex-wrap:wrap}.section-head h2{font-size:23px;margin:0;color:var(--navy)}.dark .section-head h2{color:#fff}.section-head p{margin:5px 0 0;color:var(--muted);font-size:13px}.category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.category{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:18px 14px;text-align:center;transition:.18s;min-height:118px}.category:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:var(--shadow)}.cat-icon{width:42px;height:42px;margin:0 auto 9px;border-radius:13px;background:rgba(244,185,66,.16);color:#b47a08;display:grid;place-items:center;font-size:21px}.category strong{display:block;font-size:14px;color:var(--text)}.category small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.urgent{background:var(--navy);color:white;border-radius:20px;padding:24px 26px;display:flex;align-items:center;justify-content:space-between;gap:18px;border:1.5px solid rgba(244,185,66,.35)}.urgent h2{margin:0 0 6px;font-size:22px}.urgent p{margin:0;color:#d2dbea;font-size:13px;line-height:1.7}.urgent-actions{display:flex;gap:9px;flex-wrap:wrap}.urgent .btn{white-space:nowrap}.jobs-list{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.job{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:17px;display:flex;gap:13px;align-items:flex-start;transition:.18s}.job.filled-job{opacity:.76;background:var(--soft)}.company-mark{width:44px;height:44px;flex:none;border-radius:13px;background:var(--soft);display:grid;place-items:center;color:var(--navy);font-weight:700}.dark .company-mark{color:var(--gold)}.dark .category strong{color:var(--gold)}.dark .category small{color:#fff}.dark .category{color:var(--gold)}.job-main{flex:1;min-width:0}.job h3{font-size:15px;margin:0 0 5px}.job p{font-size:12px;color:var(--muted);margin:0 0 9px;line-height:1.7}.meta{display:flex;flex-wrap:wrap;gap:7px}.tag{font-size:11px;padding:4px 8px;border-radius:7px;background:var(--soft);color:var(--muted)}.tag-open{background:rgba(22,134,91,.13);color:var(--green);font-weight:700}.tag-closed{background:rgba(220,38,38,.12);color:var(--red);font-weight:700}.tag-sub{background:rgba(244,185,66,.16);color:#b47a08;font-weight:700}.dark .tag-sub{color:var(--gold)}.job-actions{display:flex;flex-direction:column;gap:7px}
+.mobile-drawer{position:fixed;top:0;right:0;bottom:0;width:min(300px,82vw);background:var(--bg);border-left:1.5px solid var(--gold);z-index:65;padding:20px 16px;display:flex;flex-direction:column;gap:10px;transform:translateX(100%);transition:transform .26s cubic-bezier(.4,0,.2,1);box-shadow:-12px 0 36px rgba(0,0,0,.22);overflow-y:auto}.mobile-drawer.open{transform:translateX(0)}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:2px}.dark .drawer-title{color:#fff!important}
+.drawer-item{display:flex;align-items:center;justify-content:space-between;width:100%;padding:11px 13px;border:1.5px solid var(--gold);border-radius:12px;background:var(--card);color:var(--text);font-size:13px;font-weight:700;transition:.18s}.drawer-item:hover,.drawer-item:active{background:rgba(244,185,66,.16);transform:translateX(-2px)}
+.hero{padding:62px 0 38px;background:linear-gradient(180deg,var(--soft),var(--bg) 88%)}.hero-inner{max-width:800px;margin:auto;text-align:center}.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:30px;padding:7px 13px;color:var(--muted);font-size:12px;font-weight:600}.dot{width:8px;height:8px;border-radius:50%;background:var(--gold)}h1{font-size:clamp(30px,5vw,48px);line-height:1.35;color:var(--navy);margin:18px 0 10px}.dark h1{color:white}h1 span{color:#d99a1c}.lead{color:var(--muted);font-size:16px;line-height:1.9;margin:0 auto 24px;max-width:650px}.searchbox{display:flex;gap:8px;max-width:720px;margin:26px auto 0;background:var(--card);padding:9px;border:1.5px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}.searchbox input{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:8px 12px;color:var(--text)}.section{padding:38px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:20px;flex-wrap:wrap}.section-head h2{font-size:23px;margin:0;color:var(--navy)}.dark .section-head h2{color:#fff}.section-head p{margin:5px 0 0;color:var(--muted);font-size:13px}.category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.category{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:18px 14px;text-align:center;transition:.18s;min-height:118px}.category:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:var(--shadow)}.cat-icon{width:42px;height:42px;margin:0 auto 9px;border-radius:13px;background:rgba(244,185,66,.16);color:#b47a08;display:grid;place-items:center;font-size:21px}.category strong{display:block;font-size:14px;color:var(--text)}.category small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.urgent{background:var(--navy);color:white;border-radius:20px;padding:24px 26px;display:flex;align-items:center;justify-content:space-between;gap:18px;border:1.5px solid rgba(244,185,66,.35)}.urgent h2{margin:0 0 6px;font-size:22px}.urgent p{margin:0;color:#d2dbea;font-size:13px;line-height:1.7}.urgent-actions{display:flex;gap:9px;flex-wrap:wrap}.urgent .btn{white-space:nowrap}.jobs-list{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.job{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:17px;display:flex;gap:13px;align-items:flex-start;transition:.18s}.job.filled-job{opacity:.76;background:var(--soft)}.company-mark{width:44px;height:44px;flex:none;border-radius:13px;background:var(--soft);display:grid;place-items:center;color:var(--navy);font-weight:700;overflow:hidden}.company-mark img{width:100%;height:100%;object-fit:cover}.dark .company-mark{color:var(--gold)}.dark .category strong{color:var(--gold)}.dark .category small{color:#fff}.dark .category{color:var(--gold)}.job-main{flex:1;min-width:0}.job h3{font-size:15px;margin:0 0 5px}.job p{font-size:12px;color:var(--muted);margin:0 0 9px;line-height:1.7}.meta{display:flex;flex-wrap:wrap;gap:7px}.tag{font-size:11px;padding:4px 8px;border-radius:7px;background:var(--soft);color:var(--muted)}.tag-open{background:rgba(22,134,91,.13);color:var(--green);font-weight:700}.tag-closed{background:rgba(220,38,38,.12);color:var(--red);font-weight:700}.tag-sub{background:rgba(244,185,66,.16);color:#b47a08;font-weight:700}.dark .tag-sub{color:var(--gold)}.job-actions{display:flex;flex-direction:column;gap:7px}
+.verified-badge{display:inline-flex;align-items:center;gap:4px;background:linear-gradient(135deg,#0284c7,#0369a1);color:#fff;font-size:10px;font-weight:700;padding:3px 8px;border-radius:20px;box-shadow:0 2px 8px rgba(2,132,199,.3);vertical-align:middle}
+.pro-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.pro-card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:11px;transition:.18s;box-shadow:var(--shadow)}.pro-card:hover{border-color:var(--gold);transform:translateY(-2px)}
+.pro-top{display:flex;align-items:center;gap:12px}.pro-avatar{width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,var(--navy),var(--navy2));color:var(--gold);display:grid;place-items:center;font-weight:700;font-size:21px;flex:none;overflow:hidden;border:2px solid var(--gold)}.pro-avatar img{width:100%;height:100%;object-fit:cover}
+.pro-gallery-strip{display:flex;gap:7px;overflow-x:auto;padding-bottom:2px}.pro-gallery-strip img{width:68px;height:54px;object-fit:cover;border-radius:9px;border:1px solid var(--line);flex:none}
 .textbtn{border:1.5px solid var(--gold);background:var(--card);color:#b47a08;font-weight:700;font-size:12px;padding:6px 12px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;gap:4px;transition:.18s;white-space:nowrap}.dark .textbtn{color:var(--gold)}.textbtn:hover{background:rgba(244,185,66,.14);transform:translateY(-1px)}
 .back{border:1.5px solid var(--gold);background:var(--card);color:var(--text);padding:7px 14px;border-radius:10px;font-size:12px;font-weight:700;margin-bottom:16px;display:inline-flex;align-items:center;gap:6px;transition:.18s}.back:hover{background:rgba(244,185,66,.14)}
 
@@ -34,7 +39,7 @@
 .subcat-pill.active{background:linear-gradient(180deg,var(--gold),var(--gold2));color:var(--navy);border-color:var(--gold2);box-shadow:0 4px 0 #c98a14,0 8px 18px rgba(244,185,66,.35);transform:translateY(-1px)}
 .subcat-pill:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
 
-/* أزرار إرفاق الصور والملفات العصرية (كاميرا / معرض / CV) */
+/* أزرار إرفاق الصور والملفات العصرية */
 .upload-card{border:1.5px dashed var(--gold);background:linear-gradient(180deg,rgba(244,185,66,.07),var(--soft));border-radius:14px;padding:13px;margin-top:4px}
 .upload-actions-row{display:flex;gap:9px;flex-wrap:wrap}
 .upload-pill-btn{flex:1;min-width:130px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--gold);background:var(--card);color:var(--text);font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:7px;box-shadow:0 3px 0 rgba(244,185,66,.35);transition:.16s}
@@ -52,8 +57,9 @@ input.input-invalid{border-color:var(--red)!important;background:rgba(220,38,38,
 .forgot-link{border:0;background:none;color:#b47a08;font-size:12px;font-weight:700;text-decoration:underline;padding:4px 0;display:inline-flex;align-items:center;gap:5px}.dark .forgot-link{color:var(--gold)}
 .forgot-hint-box{background:rgba(244,185,66,.15);border:1.5px solid var(--gold);border-radius:12px;padding:12px;font-size:12px;line-height:1.8;color:var(--text);margin-top:8px}
 .offer-card{border:1px solid var(--line);border-radius:13px;padding:14px;margin-bottom:10px;background:var(--soft)}.offer-card.accepted{border-color:var(--green);background:rgba(22,134,91,.08)}.track-stack{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}.track-stack input{width:100%;border:1.5px solid var(--line);border-radius:11px;padding:11px 12px;background:var(--card);color:var(--text);outline:0}.track-stack input:focus{border-color:var(--gold)}.saved-ticket-pill{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;border:1.5px solid var(--gold);border-radius:10px;background:var(--soft);margin-bottom:7px;font-size:12px}.toast{position:fixed;bottom:20px;left:20px;z-index:75;background:var(--navy);color:#fff;border:1px solid var(--gold);border-radius:12px;padding:12px 16px;font-size:13px;display:none;box-shadow:var(--shadow)}.toast.show{display:block}.hidden{display:none!important}
+@media(max-width:900px){.pro-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:800px){.navlinks{display:none}.menu{display:grid}.nav{height:64px}.hero{padding:42px 0 25px}.category-grid{grid-template-columns:repeat(2,1fr)}.urgent{align-items:flex-start;flex-direction:column}.jobs-list{grid-template-columns:1fr}.how-grid{grid-template-columns:1fr}.section{padding:29px 0}.filters{flex-direction:column}.filters input,.filters select{max-width:none}.job{padding:14px;flex-direction:column}.job-actions{width:100%;flex-direction:row;justify-content:flex-end}}
-@media(max-width:600px){.footer-inner{flex-direction:column;align-items:flex-start}.footer-social{margin-top:4px}}
+@media(max-width:600px){.pro-grid{grid-template-columns:1fr}.footer-inner{flex-direction:column;align-items:flex-start}.footer-social{margin-top:4px}}
 @media(max-width:420px){.wrap{width:calc(100% - 26px)}.actions .btn{padding:8px 10px;font-size:11px}.brand{font-size:17px}.brand img{width:36px;height:36px}.searchbox{flex-direction:column}.searchbox .btn{width:100%}}
 </style>
 </head>
@@ -67,6 +73,7 @@ input.input-invalid{border-color:var(--red)!important;background:rgba(220,38,38,
   <nav class="navlinks" aria-label="التنقل الرئيسي">
    <a href="#" class="active" onclick="showHome();return false">الرئيسية</a>
    <a href="#" onclick="showJobs();return false">الوظائف</a>
+   <a href="#" onclick="showPros();return false">المهنيون والكفاءات</a>
    <a href="#" onclick="showUrgentMarket();return false">طلبات عاجلة</a>
    <a href="#" onclick="openTrackModal();return false">متابعة الطلبات</a>
    <a href="#how">عن مِهرة</a>
@@ -91,9 +98,11 @@ input.input-invalid{border-color:var(--red)!important;background:rgba(220,38,38,
  </div>
  <button class="drawer-item" onclick="showHome();closeDrawer()"><span>الرئيسية</span><span>←</span></button>
  <button class="drawer-item" onclick="showJobs();closeDrawer()"><span>الوظائف حسب التخصص</span><span>←</span></button>
+ <button class="drawer-item" onclick="showPros();closeDrawer()"><span>دليل المهنيين والكفاءات</span><span>✓</span></button>
+ <button class="drawer-item" onclick="openProRegisterModal();closeDrawer()"><span>سجّل كمهني / باحث عن عمل</span><span>＋</span></button>
  <button class="drawer-item" onclick="showUrgentMarket();closeDrawer()"><span>طلبات عاجلة للمهنيين</span><span>←</span></button>
  <button class="drawer-item" onclick="openUrgentModal();closeDrawer()"><span>اطلب فني الآن</span><span>←</span></button>
- <button class="drawer-item" onclick="openTrackModal();closeDrawer()"><span>متابعة طلباتي / إعلاناتي</span><span>←</span></button>
+ <button class="drawer-item" onclick="openTrackModal();closeDrawer()"><span>متابعة طلباتي / بطاقتي</span><span>←</span></button>
  <button class="drawer-item" onclick="openNotificationsModal();closeDrawer()"><span>التنبيهات والإشعارات</span><span>🔔</span></button>
  <a class="drawer-item" href="#how" onclick="closeDrawer()"><span>عن مِهرة</span><span>←</span></a>
 </aside>
@@ -110,7 +119,7 @@ input.input-invalid{border-color:var(--red)!important;background:rgba(220,38,38,
   <div class="wrap hero-inner">
    <div class="eyebrow"><span class="dot"></span> <span id="uiHomeEyebrow">منصة الفرص والعمل والخدمات في اليمن</span></div>
    <h1 id="uiHomeTitle">فرصتك القادمة<br><span>تبدأ من هنا.</span></h1>
-   <p class="lead" id="uiHomeDescription">ابحث عن وظيفة تناسب مهاراتك، أو اعثر على صاحب مهنة تحتاجه. كل شيء واضح وفي مكان واحد.</p>
+   <p class="lead" id="uiHomeDescription">ابحث عن وظيفة تناسب مهاراتك، أو اعثر على صاحب مهنة موثّق تحتاجه. كل شيء واضح وفي مكان واحد.</p>
    <form class="searchbox" onsubmit="searchJobs(event)">
     <input id="mainSearch" placeholder="ما الوظيفة أو التخصص الذي تبحث عنه؟" aria-label="ابحث عن وظيفة">
     <button class="btn btn-primary" type="submit" id="uiSearchButton">ابحث عن وظيفة ←</button>
@@ -134,6 +143,23 @@ input.input-invalid{border-color:var(--red)!important;background:rgba(220,38,38,
      <button class="btn btn-outline" style="background:rgba(255,255,255,.1);color:#fff" onclick="showUrgentMarket()">تصفح طلبات العملاء (للمهنيين)</button>
     </div>
    </div>
+  </div>
+ </section>
+
+ <!-- قسم المهنيين والكفاءات الموثقين في الصفحة الرئيسية -->
+ <section class="section" id="homeProsSection" style="padding-top:0">
+  <div class="wrap">
+   <div class="section-head">
+    <div>
+     <h2>نخبة المهنيين والباحثين عن عمل</h2>
+     <p>تصفح ملفات وأعمال المهنيين؛ أرقام هواتفهم محمية ولا تُكشف إلا بعد موافقتهم على طلب التواصل.</p>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+     <button class="btn btn-primary" onclick="openProRegisterModal()">＋ سجّل كمهني / باحث عن عمل</button>
+     <button class="btn btn-outline" onclick="showPros()">عرض كل المهنيين ←</button>
+    </div>
+   </div>
+   <div class="pro-grid" id="homeProsGrid"></div>
   </div>
  </section>
 
@@ -185,7 +211,34 @@ input.input-invalid{border-color:var(--red)!important;background:rgba(220,38,38,
  </div>
 </section>
 
-<!-- صفحة سوق الطلبات العاجلة مع شريط التخصصات الفرعية القابل للسحب -->
+<!-- صفحة دليل المهنيين والباحثين عن عمل مع شريط التخصصات 3D القابل للسحب -->
+<section id="prosView" class="page">
+ <div class="wrap">
+  <button class="back" onclick="showHome()">← العودة إلى الرئيسية</button>
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:8px">
+   <div>
+    <h1 class="page-title">دليل المهنيين والباحثين عن عمل</h1>
+    <p class="page-sub" style="margin:0">تصفح ملفات وأعمال المهنيين واطلب التواصل معهم بسرية تامة.</p>
+   </div>
+   <button class="btn btn-primary" onclick="openProRegisterModal()">＋ أضف ملفك كمهني / باحث عن عمل</button>
+  </div>
+
+  <div class="subcat-bar-wrap">
+   <div class="subcat-track" id="prosCatTrack"></div>
+  </div>
+
+  <div class="filters">
+   <input id="prosSearch" placeholder="ابحث بالاسم، المهنة، أو المدينة..." oninput="renderPros()">
+   <select id="prosVerifiedFilter" onchange="renderPros()">
+    <option value="">كل المهنيين والكفاءات</option>
+    <option value="verified">الموثّقون من مِهرة فقط ✓</option>
+   </select>
+  </div>
+  <div class="pro-grid" id="prosResults"></div>
+ </div>
+</section>
+
+<!-- صفحة سوق الطلبات العاجلة -->
 <section id="urgentMarketView" class="page">
  <div class="wrap">
   <button class="back" onclick="showHome()">← العودة إلى الرئيسية</button>
@@ -235,9 +288,87 @@ input.input-invalid{border-color:var(--red)!important;background:rgba(220,38,38,
  <div style="line-height:2;font-size:14px;color:var(--text)" id="uiAboutBody"></div>
 </div></div>
 
+<!-- نافذة تسجيل مهني / باحث عن عمل مع معرض أعمال مضغوط + كود سري -->
+<div class="modal-backdrop" id="proRegisterModal" onclick="backdropCloseGuard(event,'proRegisterModal','proRegSuccessWrap')"><div class="modal">
+ <div class="modal-head"><h2>إنشاء ملف مهني / باحث عن عمل</h2><button class="close" id="proRegCloseBtn" onclick="closeModal('proRegisterModal')">×</button></div>
+ <div id="proRegFormWrap">
+  <div class="notice">🔒 رقم هاتفك مخفي تماماً في ملفك العام ولا يظهر لأي زائر إلا إذا وافقت بنفسك على طلب التواصل الوارد إليك.</div>
+  <form id="proRegForm" onsubmit="submitProRegistration(event)">
+   <div class="field"><label>الاسم الكامل أو اسم الورشة / المكتب</label><input id="proName" required maxlength="90" placeholder="مثال: م. طارق الحميري"></div>
+   <div class="field"><label>المجال الرئيسي</label><select id="proCategory" required onchange="populateSubcategories('proCategory','proSubCategory','proSubWrap')"></select></div>
+   <div class="field hidden" id="proSubWrap"><label>التخصص الفرعي الدقيق</label><select id="proSubCategory"></select></div>
+   <div class="field"><label>المسمى المهني / الوظيفي</label><input id="proTitle" required maxlength="90" placeholder="مثال: فني كهرباء وطاقة شمسية / مصمم جرافيك"></div>
+   <div class="field"><label>المدينة والمنطقة</label><input id="proCity" required maxlength="70" placeholder="مثال: صنعاء - الأصبحي"></div>
+   <div class="field"><label>نبذة عن خبراتك ومهاراتك (البايو)</label><textarea id="proBio" required maxlength="1200" placeholder="اكتب خبراتك السابقة، سنوات الخبرة، ونوع الأعمال التي تتقنها..."></textarea></div>
+   <div class="field">
+    <label>صورة شخصية أو شعار (اختياري)</label>
+    <div class="upload-card">
+     <input id="proAvatarInput" type="file" accept="image/*" class="hidden" onchange="handleProAvatarSelect(this)">
+     <div class="upload-actions-row">
+      <button type="button" class="upload-pill-btn primary-up" onclick="document.getElementById('proAvatarInput').click()">📷 رفع صورة شخصية</button>
+     </div>
+     <div id="proAvatarPreview" class="upload-preview-wrap hidden">
+      <img id="proAvatarPreviewImg" src="" alt="صورة المهني">
+      <button type="button" class="textbtn" style="color:var(--red);border-color:var(--red)" onclick="clearProAvatar()">حذف ×</button>
+     </div>
+    </div>
+   </div>
+   <div class="field">
+    <label>صور من أعمالك السابقة (حتى 3 صور — تُضغط تلقائياً)</label>
+    <div class="upload-card">
+     <input id="proPortfolioInput" type="file" accept="image/*" multiple class="hidden" onchange="handleProPortfolioSelect(this)">
+     <div class="upload-actions-row">
+      <button type="button" class="upload-pill-btn" onclick="document.getElementById('proPortfolioInput').click()">🖼️ اختيار صور الأعمال (بحد أقصى 3 صور)</button>
+     </div>
+     <div id="proPortfolioPreview" class="upload-preview-wrap hidden" style="flex-wrap:wrap"></div>
+    </div>
+   </div>
+   <div class="field"><label>رقم هاتفك / واتساب (سري لاستلام طلبات التواصل)</label><input id="proPhone" class="ye-phone" required type="tel" maxlength="9" inputmode="numeric" placeholder="أدخل رقم الهاتف"></div>
+   <button class="btn btn-primary" id="proRegSubmitBtn" style="width:100%">نشر ملفي وتوليد بطاقة المتابعة</button>
+  </form>
+ </div>
+ <div id="proRegSuccessWrap" class="hidden">
+  <div class="ticket-box">
+   <div style="font-weight:700;color:var(--green)">✓ تم نشر ملفك المهني بنجاح ورقمك محمي بالكامل</div>
+   <div style="font-size:12px;color:var(--muted);margin-top:4px" id="proSavedItemTitle"></div>
+   <div style="font-size:12px;color:var(--muted);margin-top:6px">رمز ملفك المهني:</div>
+   <div class="ticket-code" id="proTicketDisplay">PRO-0000</div>
+   <div style="font-size:14px;font-weight:700;margin-top:4px">الكود السري للإدارة والتواصل: <span id="proPinDisplay" style="color:#d99a1c;font-size:18px;letter-spacing:2px">0000</span></div>
+   <label class="consent-box" id="proConsentLabel">
+    <input type="checkbox" id="proConsentCheck" onchange="handleTicketConsent('pro')">
+    <span>أوافق على حفظ بطاقة الرمز والكود كصورة في معرض هاتفي (باسم مِهرة | Mihra) للرجوع إليها عند وصول طلبات تواصل من العملاء.</span>
+   </label>
+  </div>
+  <div style="display:flex;gap:8px;margin-top:12px">
+   <button class="btn btn-outline" style="flex:1" onclick="copyProAndPin()">نسخ الرمز والكود</button>
+   <button class="btn btn-primary" id="proDoneBtn" style="flex:1" disabled onclick="closeModal('proRegisterModal')">تم</button>
+  </div>
+ </div>
+</div></div>
+
+<!-- نافذة عرض ملف المهني ومعرض أعماله + زر طلب تواصل سري -->
+<div class="modal-backdrop" id="proProfileModal" onclick="backdropClose(event,'proProfileModal')"><div class="modal">
+ <div class="modal-head"><h2 id="proModalTitle">ملف المهني</h2><button class="close" onclick="closeModal('proProfileModal')">×</button></div>
+ <div id="proModalBody"></div>
+</div></div>
+
+<!-- نافذة إرسال طلب تواصل سري إلى المهني -->
+<div class="modal-backdrop" id="proContactModal" onclick="backdropClose(event,'proContactModal')"><div class="modal">
+ <div class="modal-head"><h2>طلب تواصل سري مع المهني</h2><button class="close" onclick="closeModal('proContactModal')">×</button></div>
+ <div id="proContactSummary" class="notice"></div>
+ <form onsubmit="submitProContactRequest(event)">
+  <input type="hidden" id="contactProCode">
+  <input type="hidden" id="contactProPinKey">
+  <input type="hidden" id="contactProName">
+  <div class="field"><label>اسمك أو اسم شركتك</label><input id="clientReqName" required maxlength="80" placeholder="مثال: م. خالد المقطري"></div>
+  <div class="field"><label>رقم هاتفك / واتساب (يصل للمهني فقط)</label><input id="clientReqPhone" class="ye-phone" required type="tel" maxlength="9" inputmode="numeric" placeholder="أدخل رقم الهاتف"></div>
+  <div class="field"><label>تفاصيل العمل أو الوظيفة التي تريد التواصل بشأنها</label><textarea id="clientReqMsg" required maxlength="900" placeholder="اكتب تفاصيل الخدمة أو عرض العمل الذي تود مناقشته معه..."></textarea></div>
+  <button class="btn btn-primary" id="proContactSubmitBtn" style="width:100%">إرسال طلب التواصل السري الآن</button>
+ </form>
+</div></div>
+
 <div class="modal-backdrop" id="jobModal" onclick="backdropClose(event,'jobModal')"><div class="modal"><div class="modal-head"><h2 id="jobModalTitle">تفاصيل الوظيفة</h2><button class="close" onclick="closeModal('jobModal')">×</button></div><div id="jobModalBody"></div></div></div>
 
-<!-- نافذة التقديم على الوظيفة بتصميم زر إرفاق CV حديث وعصري -->
 <div class="modal-backdrop" id="jobApplyModal" onclick="backdropCloseGuard(event,'jobApplyModal','jobApplySuccessWrap')"><div class="modal">
  <div class="modal-head"><h2>التقديم على الوظيفة</h2><button class="close" id="jobApplyCloseBtn" onclick="closeModal('jobApplyModal')">×</button></div>
  <div id="jobApplyFormWrap">
@@ -284,7 +415,6 @@ input.input-invalid{border-color:var(--red)!important;background:rgba(220,38,38,
  </div>
 </div></div>
 
-<!-- نافذة نشر طلب خدمة عاجلة مع القسم الفرعي + إرفاق صورة العطل (كاميرا أو معرض) مضغوطة تلقائياً -->
 <div class="modal-backdrop" id="urgentModal" onclick="backdropCloseGuard(event,'urgentModal','urgentSuccessWrap')"><div class="modal">
  <div class="modal-head"><h2>نشر طلب خدمة عاجلة</h2><button class="close" id="urgentCloseBtn" onclick="closeModal('urgentModal')">×</button></div>
  <div id="urgentFormWrap">
@@ -367,12 +497,12 @@ input.input-invalid{border-color:var(--red)!important;background:rgba(220,38,38,
  <div id="claimResultBox" class="hidden" style="margin-top:14px"></div>
 </div></div>
 
-<!-- بوابة المتابعة الموحدة -->
+<!-- بوابة المتابعة الموحدة (للعملاء REQ-، الشركات JOB-، والمهنيين PRO-) -->
 <div class="modal-backdrop" id="trackModal" onclick="backdropClose(event,'trackModal')"><div class="modal">
- <div class="modal-head"><h2>متابعة طلباتي وإعلاناتي</h2><button class="close" onclick="closeModal('trackModal')">×</button></div>
+ <div class="modal-head"><h2>متابعة طلباتي وإعلاناتي وملفي</h2><button class="close" onclick="closeModal('trackModal')">×</button></div>
  <div id="savedTicketsQuickList" style="margin-bottom:12px"></div>
  <form onsubmit="loadUnifiedTicket(event)" class="track-stack">
-  <input id="trackTicketInput" required maxlength="20" placeholder="الرمز المرجعي (مثال: REQ-4157 أو JOB-8821)">
+  <input id="trackTicketInput" required maxlength="20" placeholder="الرمز المرجعي (REQ-4157 أو JOB-8821 أو PRO-5210)">
   <input id="trackPinInput" required maxlength="4" inputmode="numeric" placeholder="الكود السري (4 أرقام)">
   <button class="btn btn-primary" style="width:100%" type="submit">فتح المتابعة</button>
  </form>
@@ -380,10 +510,10 @@ input.input-invalid{border-color:var(--red)!important;background:rgba(220,38,38,
   <button type="button" class="forgot-link" onclick="toggleForgotHint()">❓ نسيت الرمز المرجعي أو الكود السري؟</button>
   <div id="forgotHintBox" class="forgot-hint-box hidden">
    🖼️ <b>ستجد الرمز والكود محفوظين في معرض الصور بهاتفك!</b><br>
-   افتح تطبيق الصور أو مجلد التنزيلات في هاتفك وابحث عن صورة البطاقة المحفوظة باسم <b>«مِهرة | Mihra»</b>، وستجد بداخلها اسم الوظيفة أو الطلب مع الرمز المرجعي والكود السري بوضوح.
+   افتح تطبيق الصور أو مجلد التنزيلات في هاتفك وابحث عن صورة البطاقة المحفوظة باسم <b>«مِهرة | Mihra»</b>، وستجد بداخلها الاسم مع الرمز المرجعي والكود السري بوضوح.
   </div>
  </div>
- <div id="trackContent"><p style="font-size:12px;color:var(--muted);text-align:center">أدخل الرمز المرجعي والكود السري لإدارة طلبك العاجل أو مراجعة المتقدمين على وظيفتك.</p></div>
+ <div id="trackContent"><p style="font-size:12px;color:var(--muted);text-align:center">أدخل الرمز المرجعي والكود السري لإدارة طلبك العاجل أو وظيفتك أو طلبات التواصل على ملفك المهني.</p></div>
 </div></div>
 
 <div class="modal-backdrop" id="notifModal" onclick="backdropClose(event,'notifModal')"><div class="modal">
@@ -391,7 +521,6 @@ input.input-invalid{border-color:var(--red)!important;background:rgba(220,38,38,
  <div id="notifListBody"><p style="text-align:center;color:var(--muted);font-size:13px">لا توجد إشعارات جديدة حالياً.</p></div>
 </div></div>
 
-<!-- نافذة أعلن عن وظيفة مع التخصص الفرعي -->
 <div class="modal-backdrop" id="companyModal" onclick="backdropCloseGuard(event,'companyModal','companySuccessWrap')"><div class="modal">
  <div class="modal-head"><h2>أعلن عن وظيفة</h2><button class="close" id="companyCloseBtn" onclick="closeModal('companyModal')">×</button></div>
  <div id="companyFormWrap">
@@ -444,7 +573,6 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
-// حماية من هجمات حجب الخدمة (Client Rate Limiting)
 const RATE_KEY = 'mihra_rate_limit_ts';
 function checkRateLimit(cooldownSeconds = 20) {
   const last = Number(localStorage.getItem(RATE_KEY) || 0);
@@ -463,7 +591,6 @@ if (!sessionStorage.getItem('mihra_visit_counted')) {
   setDoc(doc(db, "stats", "visitors"), { total: increment(1) }, { merge: true }).catch(() => {});
 }
 
-// تصنيفات فرعية افتراضية ذكية تعمل تلقائياً حتى لو لم تُعدّل في الإدارة بعد
 const DEFAULT_SUBCATEGORIES = {
   'البرمجة وتقنية المعلومات': ['تطوير مواقع الويب', 'تطوير تطبيقات الجوال', 'تصميم واجهات UI/UX', 'الدعم الفني والشبكات', 'أمن المعلومات', 'تسويق رقمي وسوشيال ميديا'],
   'الإدارة والمحاسبة': ['محاسبة مالية', 'مراجعة وتدقيق', 'موارد بشرية HR', 'سكرتارية وإدارة مكاتب', 'مبيعات وخدمة عملاء', 'إدارة مشاريع'],
@@ -479,11 +606,15 @@ let siteData = null;
 let jobs = [];
 let categories = [];
 let urgentList = [];
+let prosList = [];
 let jobStatusesMap = {};
 let activeCategory = '';
 let activeSubCategory = '';
 let activeUrgentSubFilter = '';
+let activeProsCatFilter = '';
 let compressedFaultDataUrl = '';
+let proAvatarDataUrl = '';
+let proPortfolioDataUrls = [];
 let localNotifications = JSON.parse(localStorage.getItem('mihra_notifs') || '[]');
 let pendingTicketCards = {};
 
@@ -512,12 +643,9 @@ function getCategorySubList(catName) {
   return defKey ? DEFAULT_SUBCATEGORIES[defKey] : [];
 }
 
-// ضغط صورة العطل في المتصفح (Client-Side Canvas Compression) لحفظها في Firestore المجاني بسرعة فائقة
-function compressImageFile(file, maxWidth = 900, quality = 0.72) {
+function compressImageFile(file, maxWidth = 850, quality = 0.7) {
   return new Promise((resolve, reject) => {
-    if (!file || !file.type.startsWith('image/')) {
-      return reject(new Error('يرجى اختيار ملف صورة صالح.'));
-    }
+    if (!file || !file.type.startsWith('image/')) return reject(new Error('يرجى اختيار ملف صورة صالح.'));
     const reader = new FileReader();
     reader.onload = (ev) => {
       const img = new Image();
@@ -554,9 +682,7 @@ window.handleFaultImageSelect = async function(input) {
     document.getElementById('urgFaultPreviewImg').src = dataUrl;
     document.getElementById('urgFaultSizeText').textContent = `الحجم بعد الضغط الذكي: ${sizeKb} كيلوبايت`;
     document.getElementById('urgFaultPreview').classList.remove('hidden');
-  } catch (err) {
-    toast(err.message);
-  }
+  } catch (err) { toast(err.message); }
 };
 
 window.clearFaultImage = function() {
@@ -564,6 +690,44 @@ window.clearFaultImage = function() {
   document.getElementById('urgFaultCameraInput').value = '';
   document.getElementById('urgFaultGalleryInput').value = '';
   document.getElementById('urgFaultPreview').classList.add('hidden');
+};
+
+window.handleProAvatarSelect = async function(input) {
+  const file = input.files?.[0];
+  if (!file) return;
+  try {
+    const { dataUrl } = await compressImageFile(file, 450, 0.72);
+    proAvatarDataUrl = dataUrl;
+    document.getElementById('proAvatarPreviewImg').src = dataUrl;
+    document.getElementById('proAvatarPreview').classList.remove('hidden');
+  } catch (err) { toast(err.message); }
+};
+
+window.clearProAvatar = function() {
+  proAvatarDataUrl = '';
+  document.getElementById('proAvatarInput').value = '';
+  document.getElementById('proAvatarPreview').classList.add('hidden');
+};
+
+window.handleProPortfolioSelect = async function(input) {
+  const files = Array.from(input.files || []).slice(0, 3);
+  if (!files.length) return;
+  try {
+    proPortfolioDataUrls = [];
+    for (const f of files) {
+      const { dataUrl } = await compressImageFile(f, 760, 0.68);
+      proPortfolioDataUrls.push(dataUrl);
+    }
+    const prev = document.getElementById('proPortfolioPreview');
+    prev.innerHTML = `<div style="display:flex;gap:6px;align-items:center">${proPortfolioDataUrls.map(u => `<img src="${u}" alt="عمل">`).join('')}<span style="font-size:11px;color:var(--green);font-weight:700">✓ تم تجهيز (${proPortfolioDataUrls.length}) صور</span></div><button type="button" class="textbtn" style="color:var(--red);border-color:var(--red)" onclick="clearProPortfolio()">حذف ×</button>`;
+    prev.classList.remove('hidden');
+  } catch (err) { toast(err.message); }
+};
+
+window.clearProPortfolio = function() {
+  proPortfolioDataUrls = [];
+  document.getElementById('proPortfolioInput').value = '';
+  document.getElementById('proPortfolioPreview').classList.add('hidden');
 };
 
 window.handleCvFileSelect = function(input) {
@@ -597,7 +761,6 @@ window.populateSubcategories = function(catSelectId, subSelectId, wrapId) {
   wrap.classList.remove('hidden');
 };
 
-// توليد بطاقة التذكرة PNG وحفظها في المعرض
 async function downloadTicketCardImage({ typeLabel, itemTitle, code, pin }) {
   const canvas = document.createElement('canvas');
   canvas.width = 900;
@@ -781,6 +944,15 @@ function setupTicketWatchers() {
         }
       });
       activeWatchers.push(unsub);
+    } else if (t.type === 'pro_owner' && t.code && t.pin) {
+      const unsub = onSnapshot(doc(db, "professionals", t.code), (snap) => {
+        if (!snap.exists()) return;
+        const d = snap.data();
+        if (Number(d.contactRequestsCount || 0) > 0) {
+          pushNotification(`لديك (${d.contactRequestsCount}) طلبات تواصل سرية على ملفك المهني ${t.code}`, t.code, t.pin);
+        }
+      });
+      activeWatchers.push(unsub);
     } else if (t.type === 'worker_offer' && t.code && t.pin) {
       const unsub = onSnapshot(doc(db, "urgent_requests", t.code), (snap) => {
         if (!snap.exists()) return;
@@ -861,9 +1033,7 @@ window.openApplicantResult = async function(appId) {
       <button class="btn btn-primary" style="width:100%" onclick="closeModal('jobModal')">حسناً</button>
     `;
     openModal('jobModal');
-  } catch (err) {
-    toast('تعذر فتح تفاصيل القبول.');
-  }
+  } catch (err) { toast('تعذر فتح تفاصيل القبول.'); }
 };
 
 function applySiteContent(data) {
@@ -910,26 +1080,6 @@ function applySiteContent(data) {
     document.getElementById('uiUrgentDescription').textContent = data.urgent.description || '';
     document.getElementById('uiUrgentButton').textContent = data.urgent.button || 'انشر طلباً عاجلاً';
   }
-  if (data.ui) {
-    const u = data.ui;
-    const setTxt = (sel, val) => { const el = document.querySelector(sel); if (el && val) el.textContent = val; };
-    setTxt('.navlinks a:nth-child(1)', u.navHome);
-    setTxt('.navlinks a:nth-child(2)', u.navJobs);
-    setTxt('.navlinks a:nth-child(3)', u.navUrgent);
-    setTxt('.navlinks a:nth-child(4)', u.navTrack);
-    setTxt('.navlinks a:nth-child(5)', u.navAbout);
-    setTxt('.actions .btn-primary', u.navPostJobBtn);
-    setTxt('.urgent-actions .btn-outline', u.urgentBrowseBtn);
-    setTxt('#latestSection .section-head .btn-outline', u.viewAllJobsBtn);
-    setTxt('#latestUrgentPreview .section-head h2', u.urgentPreviewTitle);
-    setTxt('#latestUrgentPreview .section-head p', u.urgentPreviewSubtitle);
-    const upBtns = document.querySelectorAll('#latestUrgentPreview .section-head .btn-outline');
-    if (upBtns[0] && u.trackMyOrdersBtn) upBtns[0].textContent = u.trackMyOrdersBtn;
-    if (upBtns[1] && u.viewAllUrgentBtn) upBtns[1].textContent = u.viewAllUrgentBtn;
-    if (data.urgent?.enabled !== false) {
-      document.getElementById('latestUrgentPreview').classList.toggle('hidden', u.showUrgentPreview === false);
-    }
-  }
   if (data.about) {
     const paragraphs = (data.about.paragraphs || []).filter(Boolean).map(p => `<p>${esc(p)}</p>`).join('');
     document.getElementById('uiAboutBody').innerHTML = `<strong style="color:#d99a1c">${esc(data.about.title || '')}</strong>${paragraphs}`;
@@ -955,6 +1105,7 @@ function applySiteContent(data) {
   const catOptionsHtml = '<option value="">اختر المجال</option>' + categories.map(c => `<option value="${esc(c.name)}">${esc(c.name)}</option>`).join('');
   document.getElementById('modalCategorySelect').innerHTML = catOptionsHtml;
   document.getElementById('urgService').innerHTML = catOptionsHtml;
+  document.getElementById('proCategory').innerHTML = catOptionsHtml;
 
   const rawJobs = (data.jobs || []).filter(j => j.enabled !== false).map(j => {
     const st = jobStatusesMap[String(j.id)] || jobStatusesMap[String(j.refCode || '')];
@@ -971,6 +1122,7 @@ function applySiteContent(data) {
   renderLatest();
   renderJobs();
   renderUrgentSubBar();
+  renderProsCatBar();
 }
 
 onSnapshot(collection(db, "job_statuses"), (snap) => {
@@ -992,6 +1144,284 @@ onSnapshot(query(collection(db, "urgent_requests"), orderBy("createdAt", "desc")
   renderUrgentMarket();
 });
 
+onSnapshot(query(collection(db, "professionals"), orderBy("createdAt", "desc")), (snap) => {
+  const all = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+  // ترتيب الموثّقين أولاً
+  prosList = [...all.filter(p => p.verified === true), ...all.filter(p => p.verified !== true)];
+  renderHomePros();
+  renderPros();
+});
+
+// ======================== قسم المهنيين والكفاءات وشارة التوثيق ========================
+function proCardHtml(p) {
+  const verifiedBadge = p.verified === true ? `<span class="verified-badge">موثّق من مِهرة ✓</span>` : '';
+  const avatarHtml = p.avatar
+    ? `<img src="${p.avatar}" alt="${esc(p.name)}">`
+    : esc((p.name || 'م').slice(0, 1));
+  const galleryHtml = Array.isArray(p.portfolio) && p.portfolio.length
+    ? `<div class="pro-gallery-strip">${p.portfolio.map(img => `<img src="${img}" alt="عمل سابق">`).join('')}</div>`
+    : '';
+
+  return `<article class="pro-card">
+    <div class="pro-top">
+      <div class="pro-avatar">${avatarHtml}</div>
+      <div style="min-width:0;flex:1">
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+          <strong style="font-size:15px">${esc(p.name)}</strong>
+          ${verifiedBadge}
+        </div>
+        <div style="font-size:12px;color:#b47a08;font-weight:700;margin-top:2px">${esc(p.title)}</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:2px">📍 ${esc(p.city)}</div>
+      </div>
+    </div>
+    <p style="font-size:12px;color:var(--muted);margin:0;line-height:1.7;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${esc(p.bio)}</p>
+    <div class="meta">
+      <span class="tag">${esc(p.category)}</span>
+      ${p.subCategory ? `<span class="tag tag-sub">${esc(p.subCategory)}</span>` : ''}
+    </div>
+    ${galleryHtml}
+    <div style="display:flex;gap:8px;margin-top:auto;padding-top:6px">
+      <button class="btn btn-outline" style="flex:1;padding:8px 10px;font-size:12px" onclick="openProProfile('${esc(p.proCode)}')">عرض الملف والأعمال</button>
+      <button class="btn btn-primary" style="flex:1;padding:8px 10px;font-size:12px" onclick="openProContactModal('${esc(p.proCode)}')">طلب تواصل سري 🔒</button>
+    </div>
+  </article>`;
+}
+
+function renderHomePros() {
+  const list = prosList.slice(0, 3);
+  document.getElementById('homeProsGrid').innerHTML = list.length
+    ? list.map(proCardHtml).join('')
+    : '<div class="empty">كن أول مهني أو باحث عن عمل يسجل ملفه ويعرض مهاراته مجاناً.</div>';
+}
+
+function renderProsCatBar() {
+  const track = document.getElementById('prosCatTrack');
+  if (!track) return;
+  const items = ['', ...categories.map(c => c.name)];
+  track.innerHTML = items.map(name => {
+    const isAll = name === '';
+    const active = activeProsCatFilter === name;
+    return `<button type="button" class="subcat-pill ${active ? 'active' : ''}" onclick="selectProsCatFilter('${esc(name)}')">${isAll ? '✦ إظهار الكل' : esc(name)}</button>`;
+  }).join('');
+}
+
+window.selectProsCatFilter = function(name) {
+  activeProsCatFilter = name;
+  renderProsCatBar();
+  renderPros();
+};
+
+window.renderPros = function() {
+  const q = normalizeAr(document.getElementById('prosSearch')?.value || '');
+  const verFilter = document.getElementById('prosVerifiedFilter')?.value || '';
+  const catFilter = normalizeAr(activeProsCatFilter);
+
+  const filtered = prosList.filter(p => {
+    if (verFilter === 'verified' && p.verified !== true) return false;
+    if (catFilter && !normalizeAr((p.category || '') + ' ' + (p.subCategory || '')).includes(catFilter)) return false;
+    if (q && !normalizeAr((p.name || '') + ' ' + (p.title || '') + ' ' + (p.city || '') + ' ' + (p.bio || '') + ' ' + (p.category || '') + ' ' + (p.subCategory || '')).includes(q)) return false;
+    return true;
+  });
+
+  const el = document.getElementById('prosResults');
+  if (el) {
+    el.innerHTML = filtered.length
+      ? filtered.map(proCardHtml).join('')
+      : '<div class="empty">لا يوجد مهنيون مطابقون لبحثك حالياً.</div>';
+  }
+};
+
+window.showPros = function() {
+  document.getElementById('homeView').classList.add('hidden');
+  document.getElementById('jobsView').classList.remove('active');
+  document.getElementById('urgentMarketView').classList.remove('active');
+  document.getElementById('prosView').classList.add('active');
+  renderProsCatBar();
+  renderPros();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+};
+
+window.openProRegisterModal = function() {
+  document.getElementById('proRegFormWrap').classList.remove('hidden');
+  document.getElementById('proRegSuccessWrap').classList.add('hidden');
+  document.getElementById('proRegCloseBtn').classList.remove('hidden');
+  document.getElementById('proConsentCheck').checked = false;
+  document.getElementById('proConsentLabel').classList.remove('consent-confirmed');
+  document.getElementById('proDoneBtn').disabled = true;
+  document.getElementById('proSubWrap').classList.add('hidden');
+  clearProAvatar();
+  clearProPortfolio();
+  openModal('proRegisterModal');
+};
+
+window.submitProRegistration = async function(e) {
+  e.preventDefault();
+  if (!checkRateLimit(20)) return;
+  const phoneInp = document.getElementById('proPhone');
+  if (!isValidYemeniPhone(phoneInp.value)) {
+    phoneInp.classList.add('input-invalid');
+    phoneInp.focus();
+    return;
+  }
+
+  const btn = document.getElementById('proRegSubmitBtn');
+  const proCode = 'PRO-' + Math.floor(1000 + Math.random() * 9000);
+  const pin = String(Math.floor(1000 + Math.random() * 9000));
+  const secretKey = `${proCode}__${pin}`;
+  const name = document.getElementById('proName').value.trim();
+  const category = document.getElementById('proCategory').value.trim();
+  const subCategory = document.getElementById('proSubCategory')?.value.trim() || '';
+  const title = document.getElementById('proTitle').value.trim();
+  const city = document.getElementById('proCity').value.trim();
+  const bio = document.getElementById('proBio').value.trim();
+  const proPhone = phoneInp.value.trim();
+
+  try {
+    btn.disabled = true;
+    btn.textContent = 'جارٍ إنشاء ملفك المهني وتوليد الرمز...';
+
+    await setDoc(doc(db, "pro_secrets", secretKey), {
+      proCode, pin, proPhone, createdAt: serverTimestamp()
+    });
+
+    const proPayload = {
+      proCode,
+      pinKey: secretKey,
+      name,
+      category,
+      subCategory,
+      title,
+      city,
+      bio,
+      verified: false,
+      contactRequestsCount: 0,
+      createdAt: serverTimestamp(),
+      createdAtText: new Date().toLocaleString('ar-YE')
+    };
+    if (proAvatarDataUrl) proPayload.avatar = proAvatarDataUrl;
+    if (proPortfolioDataUrls.length) proPayload.portfolio = proPortfolioDataUrls;
+
+    await setDoc(doc(db, "professionals", proCode), proPayload);
+
+    saveTicketLocally({ type: 'pro_owner', code: proCode, pin, label: `ملف مهني: ${name}` });
+    pendingTicketCards.pro = { typeLabel: 'بطاقة ملف مهني / باحث عن عمل', itemTitle: `${name} (${title})`, code: proCode, pin, downloaded: false };
+
+    document.getElementById('proRegForm').reset();
+    clearProAvatar();
+    clearProPortfolio();
+    document.getElementById('proSavedItemTitle').textContent = `${name} — ${title}`;
+    document.getElementById('proTicketDisplay').textContent = proCode;
+    document.getElementById('proPinDisplay').textContent = pin;
+    document.getElementById('proRegFormWrap').classList.add('hidden');
+    document.getElementById('proRegSuccessWrap').classList.remove('hidden');
+    document.getElementById('proRegCloseBtn').classList.add('hidden');
+    toast('✓ تم إنشاء ملفك المهني! وافق على حفظ البطاقة كصورة لإتمام العملية.');
+  } catch (err) {
+    toast('تعذر إنشاء الملف المهني: ' + err.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'نشر ملفي وتوليد بطاقة المتابعة';
+  }
+};
+
+window.copyProAndPin = function() {
+  const t = document.getElementById('proTicketDisplay').textContent;
+  const p = document.getElementById('proPinDisplay').textContent;
+  navigator.clipboard?.writeText(`رمز الملف المهني: ${t} | الكود السري: ${p}`);
+  toast('تم نسخ رمز الملف المهني والكود السري!');
+};
+
+window.openProProfile = function(proCode) {
+  const p = prosList.find(x => x.proCode === proCode);
+  if (!p) return;
+  document.getElementById('proModalTitle').textContent = p.name;
+  const verifiedBadge = p.verified === true ? `<span class="verified-badge">موثّق من مِهرة ✓</span>` : '';
+  const avatarHtml = p.avatar ? `<img src="${p.avatar}" alt="${esc(p.name)}">` : esc((p.name || 'م').slice(0, 1));
+  const portfolioHtml = Array.isArray(p.portfolio) && p.portfolio.length
+    ? `<div style="margin:14px 0"><strong style="font-size:13px;display:block;margin-bottom:8px">🖼️ نماذج من الأعمال السابقة:</strong><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px">${p.portfolio.map(img => `<img src="${img}" alt="عمل" style="width:100%;height:125px;object-fit:cover;border-radius:11px;border:1px solid var(--line)">`).join('')}</div></div>`
+    : '';
+
+  document.getElementById('proModalBody').innerHTML = `
+    <div class="pro-top" style="margin-bottom:12px">
+      <div class="pro-avatar" style="width:68px;height:68px">${avatarHtml}</div>
+      <div>
+        <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap">
+          <strong style="font-size:17px">${esc(p.name)}</strong>
+          ${verifiedBadge}
+        </div>
+        <div style="font-size:13px;color:#b47a08;font-weight:700;margin-top:3px">${esc(p.title)}</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:2px">📍 ${esc(p.city)} · الرمز: ${esc(p.proCode)}</div>
+      </div>
+    </div>
+    <div class="meta" style="margin-bottom:12px">
+      <span class="tag">${esc(p.category)}</span>
+      ${p.subCategory ? `<span class="tag tag-sub">${esc(p.subCategory)}</span>` : ''}
+    </div>
+    <p style="font-size:14px;line-height:1.9;background:var(--soft);padding:12px;border-radius:12px">${esc(p.bio)}</p>
+    ${portfolioHtml}
+    <div class="notice">🔒 لحماية خصوصية المهنيين، رقم الهاتف مخفي. أرسل طلب تواصل سري وسيصلك رقمه فور موافقته.</div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-primary" style="flex:1" onclick="closeModal('proProfileModal');openProContactModal('${esc(p.proCode)}')">طلب تواصل سري مع ${esc(p.name)} 🔒</button>
+      <button class="btn btn-outline" onclick="closeModal('proProfileModal')">إغلاق</button>
+    </div>
+  `;
+  openModal('proProfileModal');
+};
+
+window.openProContactModal = function(proCode) {
+  const p = prosList.find(x => x.proCode === proCode);
+  if (!p) return;
+  document.getElementById('contactProCode').value = p.proCode;
+  document.getElementById('contactProPinKey').value = p.pinKey || '';
+  document.getElementById('contactProName').value = p.name;
+  document.getElementById('proContactSummary').innerHTML = `إرسال طلب تواصل سري إلى: <b>${esc(p.name)}</b> (${esc(p.title)})`;
+  openModal('proContactModal');
+};
+
+window.submitProContactRequest = async function(e) {
+  e.preventDefault();
+  if (!checkRateLimit(15)) return;
+  const phoneInp = document.getElementById('clientReqPhone');
+  if (!isValidYemeniPhone(phoneInp.value)) {
+    phoneInp.classList.add('input-invalid');
+    phoneInp.focus();
+    return;
+  }
+
+  const btn = document.getElementById('proContactSubmitBtn');
+  const proCode = document.getElementById('contactProCode').value;
+  const secretKey = document.getElementById('contactProPinKey').value;
+  const proName = document.getElementById('contactProName').value;
+
+  try {
+    btn.disabled = true;
+    btn.textContent = 'جارٍ إرسال طلب التواصل السري...';
+
+    await addDoc(collection(db, "pro_secrets", secretKey, "requests"), {
+      clientName: document.getElementById('clientReqName').value.trim(),
+      clientPhone: phoneInp.value.trim(),
+      message: document.getElementById('clientReqMsg').value.trim(),
+      accepted: false,
+      createdAt: serverTimestamp(),
+      createdAtText: new Date().toLocaleString('ar-YE')
+    });
+
+    await updateDoc(doc(db, "professionals", proCode), { contactRequestsCount: increment(1) });
+
+    document.getElementById('clientReqName').value = '';
+    phoneInp.value = '';
+    document.getElementById('clientReqMsg').value = '';
+    closeModal('proContactModal');
+    toast(`✓ تم إرسال طلب التواصل السري إلى ${proName}! سيتواصل معك فور موافقته.`);
+  } catch (err) {
+    toast('تعذر إرسال طلب التواصل: ' + err.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'إرسال طلب التواصل السري الآن';
+  }
+};
+
+// ======================== باقي الوظائف والطلبات العاجلة ========================
 function renderUrgentSubBar() {
   const track = document.getElementById('urgSubcatTrack');
   if (!track) return;
@@ -1303,7 +1733,62 @@ window.loadUnifiedTicket = async function(e) {
   const box = document.getElementById('trackContent');
 
   if (code.startsWith('JOB-')) return loadCompanyJobTicket(code, pin, box);
+  if (code.startsWith('PRO-')) return loadProOwnerTicket(code, pin, box);
   return loadClientUrgentTicket(code, pin, box);
+};
+
+async function loadProOwnerTicket(proCode, pin, box) {
+  const secretKey = `${proCode}__${pin}`;
+  box.innerHTML = '<p style="text-align:center;color:var(--muted)">جارٍ فتح صندوق طلبات التواصل السرية...</p>';
+  try {
+    const secretSnap = await getDoc(doc(db, "pro_secrets", secretKey));
+    const proSnap = await getDoc(doc(db, "professionals", proCode));
+    if (!secretSnap.exists() || !proSnap.exists()) {
+      box.innerHTML = '<div class="notice" style="color:var(--red)">رمز الملف المهني أو الكود السري غير صحيح.</div>';
+      return;
+    }
+
+    const proData = proSnap.data();
+    const reqsSnap = await getDocs(query(collection(db, "pro_secrets", secretKey, "requests"), orderBy("createdAt", "desc")));
+    const requests = reqsSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+
+    const headerHtml = `<div class="notice"><b>ملف: ${esc(proData.name)}</b> — طلبات التواصل الواردة إليك (${requests.length}):</div>`;
+    const reqsHtml = requests.length ? requests.map(r => {
+      const cleanPhone = String(r.clientPhone || '').replace(/\D/g, '');
+      const waPhone = cleanPhone.startsWith('967') ? cleanPhone : '967' + cleanPhone;
+      const waMsg = encodeURIComponent(`مرحباً ${r.clientName}، معك ${proData.name} بخصوص طلب التواصل عبر منصة مِهرة (${proCode}).`);
+      return `<div class="offer-card ${r.accepted ? 'accepted' : ''}">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <b>👤 ${esc(r.clientName)}</b>
+          <small style="color:var(--muted)">${esc(r.createdAtText || '')}</small>
+        </div>
+        <p style="font-size:13px;margin:6px 0">${esc(r.message)}</p>
+        ${r.accepted ? `
+          <div style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+            <span style="font-weight:700;color:var(--green);font-size:13px">رقم العميل: ${esc(r.clientPhone)}</span>
+            <a class="btn btn-green" style="padding:7px 12px;font-size:12px" href="tel:${esc(r.clientPhone)}">اتصال مباشر 📞</a>
+            <a class="btn btn-outline" style="padding:7px 12px;font-size:12px" href="https://wa.me/${waPhone}?text=${waMsg}" target="_blank" rel="noopener">واتساب ↗</a>
+          </div>
+        ` : `
+          <button class="btn btn-primary" style="padding:7px 13px;font-size:12px;margin-top:6px" onclick="acceptProContact('${esc(proCode)}','${esc(secretKey)}','${esc(r.id)}','${esc(r.clientName)}')">✓ قبول التواصل وإظهار رقم العميل</button>
+        `}
+      </div>`;
+    }).join('') : '<div class="empty">لا توجد طلبات تواصل جديدة على ملفك حتى الآن.</div>';
+
+    box.innerHTML = headerHtml + reqsHtml;
+  } catch (err) {
+    box.innerHTML = '<div class="notice" style="color:var(--red)">حدث خطأ أثناء تحميل ملف المهني.</div>';
+  }
+}
+
+window.acceptProContact = async function(proCode, secretKey, reqId, clientName) {
+  try {
+    await updateDoc(doc(db, "pro_secrets", secretKey, "requests", reqId), { accepted: true });
+    toast(`✓ تم قبول طلب التواصل مع ${clientName}! يمكنك الاتصال به الآن.`);
+    loadProOwnerTicket(proCode, secretKey.split('__')[1], document.getElementById('trackContent'));
+  } catch (err) {
+    toast('تعذر إتمام القبول: ' + err.message);
+  }
 };
 
 async function loadClientUrgentTicket(ticket, pin, box) {
@@ -1441,9 +1926,7 @@ window.toggleJobFilledStatus = async function(jobId, isFilled, jobCode, pin) {
     }
     toast(isFilled ? 'تم إغلاق الوظيفة.' : 'تمت إعادة فتح الوظيفة للمتقدمين من جديد.');
     loadCompanyJobTicket(jobCode, pin, document.getElementById('trackContent'));
-  } catch (err) {
-    toast('تعذر تحديث حالة الوظيفة.');
-  }
+  } catch (err) { toast('تعذر تحديث حالة الوظيفة.'); }
 };
 
 window.acceptWorkerOffer = async function(ticket, secretKey, offerId, workerName, workerPhone) {
@@ -1464,9 +1947,7 @@ window.reopenUrgentTicket = async function(ticket, secretKey) {
     await updateDoc(doc(db, "urgent_secrets", secretKey), { acceptedWorkerName: '', acceptedWorkerPhone: '' });
     toast('تمت إعادة نشر الطلب للمهنيين من جديد.');
     loadClientUrgentTicket(ticket, secretKey.split('__')[1], document.getElementById('trackContent'));
-  } catch (err) {
-    toast('تعذر إعادة النشر: ' + err.message);
-  }
+  } catch (err) { toast('تعذر إعادة النشر: ' + err.message); }
 };
 
 window.openClaimModal = function(ticket, secretKey) {
@@ -1509,9 +1990,7 @@ window.verifyAcceptedWorker = async function(e) {
       resBox.innerHTML = `<div class="notice" style="color:var(--red)">عذراً، هذا الرقم غير مطابق للمهني الذي وافق عليه العميل.</div>`;
       resBox.classList.remove('hidden');
     }
-  } catch (err) {
-    toast('تعذر التحقق حالياً.');
-  }
+  } catch (err) { toast('تعذر التحقق حالياً.'); }
 };
 
 window.copyTicketAndPin = function() {
@@ -1631,7 +2110,6 @@ function renderLatest() {
   document.getElementById('latestJobs').innerHTML = list.length ? list.map(jobCard).join('') : '<div class="empty">لا توجد وظائف منشورة حالياً.</div>';
 }
 
-// رسم شريط الأقسام الفرعية 3D القابل للسحب أفقياً مع وضع «إظهار الكل» أولاً
 function renderJobsSubcategoryBar(catName) {
   const wrap = document.getElementById('jobsSubcatBarWrap');
   const track = document.getElementById('jobsSubcatTrack');
@@ -1660,6 +2138,7 @@ window.showHome = function() {
   document.getElementById('homeView').classList.remove('hidden');
   document.getElementById('jobsView').classList.remove('active');
   document.getElementById('urgentMarketView').classList.remove('active');
+  document.getElementById('prosView').classList.remove('active');
   window.scrollTo({ top: 0, behavior: 'smooth' });
 };
 
@@ -1673,6 +2152,7 @@ window.showJobs = function() {
   renderJobsSubcategoryBar('');
   document.getElementById('homeView').classList.add('hidden');
   document.getElementById('urgentMarketView').classList.remove('active');
+  document.getElementById('prosView').classList.remove('active');
   document.getElementById('jobsView').classList.add('active');
   renderJobs();
   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1681,6 +2161,7 @@ window.showJobs = function() {
 window.showUrgentMarket = function() {
   document.getElementById('homeView').classList.add('hidden');
   document.getElementById('jobsView').classList.remove('active');
+  document.getElementById('prosView').classList.remove('active');
   document.getElementById('urgentMarketView').classList.add('active');
   renderUrgentSubBar();
   renderUrgentMarket();
@@ -1697,6 +2178,7 @@ window.openCategory = function(category) {
   renderJobsSubcategoryBar(category);
   document.getElementById('homeView').classList.add('hidden');
   document.getElementById('urgentMarketView').classList.remove('active');
+  document.getElementById('prosView').classList.remove('active');
   document.getElementById('jobsView').classList.add('active');
   renderJobs();
   window.scrollTo({ top: 0, behavior: 'smooth' });

@@ -8,25 +8,45 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#101f3b;--navy2:#1b3154;--gold:#f4b942;--gold2:#e9aa2b;--bg:#f5f7fb;--card:#fff;--text:#17243a;--muted:#68768c;--line:#e3e8f0;--green:#16865b;--red:#dc2626;--shadow:0 10px 30px rgba(16,31,59,.07)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:'IBM Plex Sans Arabic',sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}
-.login-screen{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at top,#1b3154,#0d1729 65%)}.login-card{width:min(430px,100%);background:#fff;border-radius:22px;padding:28px;border:1.5px solid rgba(244,185,66,.45);box-shadow:0 24px 80px rgba(0,0,0,.35);text-align:center}.login-card img{width:64px;height:64px;object-fit:contain;background:var(--navy);border-radius:16px;padding:8px}.login-card h1{margin:14px 0 6px;font-size:24px;color:var(--navy)}.login-card p{margin:0 0 20px;color:var(--muted);font-size:13px;line-height:1.7}
-.field{text-align:right;margin-bottom:13px}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:6px;color:var(--text)}.field input,.field select,.field textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;color:var(--text);outline:0}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)}.field textarea{min-height:85px;resize:vertical}
-.btn{border:1.5px solid var(--gold);border-radius:12px;padding:10px 15px;font-weight:700;font-size:13px;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:.16s}.btn-primary{background:var(--gold);color:var(--navy);border-color:var(--gold)}.btn-primary:hover{background:var(--gold2)}.btn-primary:disabled{opacity:.5;cursor:not-allowed}.btn-dark{background:var(--navy);color:#fff}.btn-outline{background:#fff;border:1.5px solid var(--gold);color:var(--text)}.btn-danger{background:rgba(220,38,38,.1);color:var(--red);border:1.5px solid rgba(220,38,38,.35)}
-.app{display:none;min-height:100vh}.layout{display:grid;grid-template-columns:275px 1fr;min-height:100vh}.sidebar{background:var(--navy);color:#fff;padding:20px 15px;display:flex;flex-direction:column;gap:8px;position:sticky;top:0;height:100vh;overflow:auto}.sb-brand{display:flex;align-items:center;gap:10px;padding:6px 6px 14px;border-bottom:1px solid rgba(255,255,255,.1)}.sb-brand img{width:42px;height:42px;border-radius:11px;background:rgba(255,255,255,.08);padding:4px}.sb-brand strong{display:block;font-size:16px}.sb-brand small{color:var(--gold);font-size:11px;font-weight:700}
-.sb-group-title{font-size:11px;color:rgba(255,255,255,.5);padding:10px 10px 4px;font-weight:700}.tab{border:0;background:transparent;color:#d6dfed;text-align:right;padding:10px 12px;border-radius:11px;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:space-between;transition:.15s}.tab:hover,.tab.active{background:rgba(244,185,66,.16);color:#fff}.tab.active{border-right:3px solid var(--gold)}.badge{background:var(--gold);color:var(--navy);font-size:11px;padding:1px 7px;border-radius:20px;font-weight:700}.badge-red{background:var(--red);color:#fff}.sb-foot{margin-top:auto;padding-top:12px;border-top:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;gap:8px}
-.main{padding:24px 26px 85px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}.topbar h1{margin:0;font-size:23px;color:var(--navy)}.topbar p{margin:4px 0 0;color:var(--muted);font-size:13px}.top-actions{display:flex;gap:8px;flex-wrap:wrap}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:20px}.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}.stat small{color:var(--muted);display:block;font-size:12px}.stat strong{font-size:26px;color:var(--navy);display:block;margin-top:4px}.stat.highlight{background:linear-gradient(135deg,#101f3b,#1b3154);color:#fff;border-color:var(--gold)}.stat.highlight small{color:#d2dbea}.stat.highlight strong{color:var(--gold)}
-.panel{display:none;background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}.panel.active{display:block}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px;padding-bottom:13px;border-bottom:1px solid var(--line)}.panel-head h2{margin:0;font-size:18px;color:var(--navy)}.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.card-box{border:1px solid var(--line);border-radius:14px;padding:15px;background:#fafbfe;margin-bottom:12px}
-.list{display:flex;flex-direction:column;gap:10px}.item{border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;flex-wrap:wrap}.item-main{flex:1;min-width:220px}.item-main b{display:block;font-size:14px;margin-bottom:3px}.item-main small{color:var(--muted);font-size:12px;display:block;line-height:1.6}.item-icon{width:40px;height:40px;border-radius:11px;background:rgba(244,185,66,.16);color:#b57c12;display:grid;place-items:center;font-size:20px;flex:none}.item-actions{display:flex;gap:6px;flex-wrap:wrap}.mini{border:1.5px solid var(--gold);background:#fff;border-radius:9px;padding:6px 10px;font-size:12px;font-weight:700}.mini.del{color:var(--red);border-color:rgba(220,38,38,.45)}.mini.wa{background:rgba(22,134,91,.1);color:var(--green);border-color:rgba(22,134,91,.4)}
-.switch{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;cursor:pointer}.switch input{width:18px;height:18px;accent-color:var(--gold)}
-.perm-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px;margin:10px 0}
-.pill{display:inline-block;padding:2px 9px;border-radius:20px;font-size:11px;font-weight:700}.pill-new{background:rgba(220,38,38,.12);color:var(--red)}.pill-proc{background:rgba(244,185,66,.22);color:#9c6806}.pill-done{background:rgba(22,134,91,.13);color:var(--green)}
-.modal-backdrop{position:fixed;inset:0;background:rgba(5,13,27,.55);z-index:50;display:none;align-items:center;justify-content:center;padding:18px}.modal-backdrop.open{display:flex}.modal{width:min(540px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:18px;padding:22px;border:1.5px solid rgba(244,185,66,.5)}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.modal-head h3{margin:0}.close{border:1.5px solid var(--gold);background:#f3f5f9;width:33px;height:33px;border-radius:9px;font-size:18px}
-.savebar{position:fixed;bottom:16px;left:22px;right:295px;background:var(--navy);color:#fff;border:1.5px solid var(--gold);border-radius:14px;padding:11px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 16px 40px rgba(0,0,0,.22);z-index:30}.savebar span{font-size:13px}
-.toast{position:fixed;bottom:78px;left:22px;background:var(--navy);color:#fff;border:1.5px solid var(--gold);padding:11px 15px;border-radius:12px;font-size:13px;display:none;z-index:60}.toast.show{display:block}.err{color:var(--red);font-size:12px;margin-top:10px;display:none}.muted{color:var(--muted);font-size:13px}
+:root{--navy:#101f3b;--navy2:#1b3154;--gold:#f4b942;--gold2:#e9aa2b;--bg:#f5f7fb;--soft:#eef2f8;--card:#fff;--text:#17243a;--muted:#68768c;--line:#e3e8f0;--green:#16865b;--red:#dc2626;--blue:#0284c7;--shadow:0 10px 30px rgba(16,31,59,.07)}
+.dark{--bg:#0d1729;--soft:#121f34;--card:#17253c;--text:#f4f7fb;--muted:#aab6c8;--line:#2a3a53;--shadow:0 10px 30px rgba(0,0,0,.25)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:'IBM Plex Sans Arabic',sans-serif;transition:background .2s,color .2s}button,input,select,textarea{font:inherit}button{cursor:pointer}
+.login-screen{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at top,#1b3154,#0d1729 65%)}.login-card{width:min(430px,100%);background:var(--card);border-radius:22px;padding:28px;border:1.5px solid rgba(244,185,66,.45);box-shadow:0 24px 80px rgba(0,0,0,.35);text-align:center}.login-card img{width:64px;height:64px;object-fit:contain;background:var(--navy);border-radius:16px;padding:8px}.login-card h1{margin:14px 0 6px;font-size:24px;color:var(--navy)}.dark .login-card h1{color:#fff}.login-card p{margin:0 0 20px;color:var(--muted);font-size:13px;line-height:1.7}
+.field{text-align:right;margin-bottom:13px}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:6px;color:var(--text)}.field input,.field select,.field textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card);color:var(--text);outline:0;transition:.15s}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)}.field textarea{min-height:85px;resize:vertical}
+.btn{border:1.5px solid var(--gold);border-radius:12px;padding:10px 15px;font-weight:700;font-size:13px;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:.16s}.btn-primary{background:var(--gold);color:var(--navy);border-color:var(--gold)}.btn-primary:hover{background:var(--gold2)}.btn-primary:disabled{opacity:.5;cursor:not-allowed}.btn-dark{background:var(--navy);color:#fff}.btn-outline{background:var(--card);border:1.5px solid var(--gold);color:var(--text)}.btn-outline:hover{background:rgba(244,185,66,.12)}.btn-danger{background:rgba(220,38,38,.12);color:var(--red);border:1.5px solid rgba(220,38,38,.4)}
+.iconbtn{width:40px;height:40px;border:1.5px solid var(--gold);border-radius:12px;background:var(--card);color:var(--text);display:grid;place-items:center;font-size:17px;flex:none;transition:.16s}.iconbtn:hover{background:rgba(244,185,66,.14)}
+.app{display:none;min-height:100vh}.layout{display:grid;grid-template-columns:280px 1fr;min-height:100vh}
+.sidebar{background:var(--navy);color:#fff;padding:20px 15px;display:flex;flex-direction:column;gap:7px;position:sticky;top:0;height:100vh;overflow:auto;z-index:45}.sb-brand{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 6px 14px;border-bottom:1px solid rgba(255,255,255,.1)}.sb-brand-info{display:flex;align-items:center;gap:10px}.sb-brand img{width:42px;height:42px;border-radius:11px;background:rgba(255,255,255,.08);padding:4px}.sb-brand strong{display:block;font-size:16px}.sb-brand small{color:var(--gold);font-size:11px;font-weight:700}.sb-close-mobile{display:none;border:1.5px solid var(--gold);background:rgba(255,255,255,.08);color:#fff;width:34px;height:34px;border-radius:10px;font-size:20px}
+.sb-backdrop{display:none;position:fixed;inset:0;background:rgba(5,13,27,.6);backdrop-filter:blur(2px);z-index:40}.sb-backdrop.open{display:block}
+.sb-group-title{font-size:11px;color:rgba(255,255,255,.5);padding:10px 10px 4px;font-weight:700}.tab{border:0;background:transparent;color:#d6dfed;text-align:right;padding:10px 12px;border-radius:11px;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:space-between;transition:.15s}.tab:hover,.tab.active{background:rgba(244,185,66,.16);color:#fff}.tab.active{border-right:3px solid var(--gold)}.badge{background:var(--gold);color:var(--navy);font-size:11px;padding:1px 7px;border-radius:20px;font-weight:700}.badge-red{background:var(--red);color:#fff}.sb-foot{margin-top:auto;padding-top:12px;border-top:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;gap:8px}.sb-foot .btn-outline{background:rgba(255,255,255,.08);color:#fff}
+.main{padding:22px 26px 90px;min-width:0}.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px;background:var(--card);padding:14px 18px;border-radius:18px;border:1px solid var(--line);box-shadow:var(--shadow)}.topbar-right{display:flex;align-items:center;gap:12px}.mobile-menu-btn{display:none}.topbar h1{margin:0;font-size:20px;color:var(--navy)}.dark .topbar h1{color:#fff}.topbar p{margin:3px 0 0;color:var(--muted);font-size:12px}.top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:20px}.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}.stat small{color:var(--muted);display:block;font-size:12px}.stat strong{font-size:25px;color:var(--navy);display:block;margin-top:4px}.dark .stat strong{color:var(--gold)}.stat.highlight{background:linear-gradient(135deg,#101f3b,#1b3154);color:#fff;border-color:var(--gold)}.stat.highlight small{color:#d2dbea}.stat.highlight strong{color:var(--gold)}
+.panel{display:none;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}.panel.active{display:block}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px;padding-bottom:13px;border-bottom:1px solid var(--line)}.panel-head h2{margin:0;font-size:18px;color:var(--navy)}.dark .panel-head h2{color:#fff}.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.card-box{border:1px solid var(--line);border-radius:14px;padding:15px;background:var(--soft);margin-bottom:12px}
+.list{display:flex;flex-direction:column;gap:10px}.item{border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);flex-wrap:wrap}.item-main{flex:1;min-width:220px}.item-main b{display:block;font-size:14px;margin-bottom:3px}.item-main small{color:var(--muted);font-size:12px;display:block;line-height:1.6}.item-icon{width:42px;height:42px;border-radius:11px;background:rgba(244,185,66,.16);color:#b57c12;display:grid;place-items:center;font-size:20px;flex:none;overflow:hidden}.item-icon img{width:100%;height:100%;object-fit:cover}.item-actions{display:flex;gap:6px;flex-wrap:wrap}.mini{border:1.5px solid var(--gold);background:var(--card);color:var(--text);border-radius:9px;padding:6px 10px;font-size:12px;font-weight:700}.mini:hover{background:rgba(244,185,66,.14)}.mini.del{color:var(--red);border-color:rgba(220,38,38,.45)}.mini.wa{background:rgba(22,134,91,.12);color:var(--green);border-color:rgba(22,134,91,.4)}.mini.ver{background:rgba(2,132,199,.12);color:var(--blue);border-color:rgba(2,132,199,.45)}
+.switch{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;cursor:pointer;color:var(--text)}.switch input{width:18px;height:18px;accent-color:var(--gold)}
+.perm-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px;margin:10px 0}
+.pill{display:inline-block;padding:2px 9px;border-radius:20px;font-size:11px;font-weight:700}.pill-new{background:rgba(220,38,38,.12);color:var(--red)}.pill-proc{background:rgba(244,185,66,.22);color:#b47a08}.dark .pill-proc{color:var(--gold)}.pill-done{background:rgba(22,134,91,.14);color:var(--green)}.pill-blue{background:rgba(2,132,199,.14);color:var(--blue)}
+.modal-backdrop{position:fixed;inset:0;background:rgba(5,13,27,.6);z-index:55;display:none;align-items:center;justify-content:center;padding:18px}.modal-backdrop.open{display:flex}.modal{width:min(540px,100%);max-height:90vh;overflow:auto;background:var(--card);color:var(--text);border-radius:18px;padding:22px;border:1.5px solid rgba(244,185,66,.5)}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.modal-head h3{margin:0}.close{border:1.5px solid var(--gold);background:var(--soft);color:var(--text);width:33px;height:33px;border-radius:9px;font-size:18px}
+.savebar{position:fixed;bottom:16px;left:22px;right:300px;background:var(--navy);color:#fff;border:1.5px solid var(--gold);border-radius:14px;padding:11px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 16px 40px rgba(0,0,0,.22);z-index:30}.savebar span{font-size:13px}
+.toast{position:fixed;bottom:78px;left:22px;background:var(--navy);color:#fff;border:1.5px solid var(--gold);padding:11px 15px;border-radius:12px;font-size:13px;display:none;z-index:65}.toast.show{display:block}.err{color:var(--red);font-size:12px;margin-top:10px;display:none}.muted{color:var(--muted);font-size:13px}
 .hidden{display:none!important}
-@media(max-width:960px){.layout{grid-template-columns:1fr}.sidebar{position:static;height:auto}.stats{grid-template-columns:repeat(2,1fr)}.grid-2,.perm-grid{grid-template-columns:1fr}.savebar{right:16px;left:16px}}
+@media(max-width:960px){
+ .layout{grid-template-columns:1fr}
+ .sidebar{position:fixed;top:0;right:0;bottom:0;width:min(300px,84vw);height:100vh;transform:translateX(100%);transition:transform .26s cubic-bezier(.4,0,.2,1);box-shadow:-12px 0 36px rgba(0,0,0,.35)}
+ .sidebar.open{transform:translateX(0)}
+ .sb-close-mobile{display:grid;place-items:center}
+ .mobile-menu-btn{display:grid}
+ .main{padding:16px 14px 95px}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .grid-2,.perm-grid{grid-template-columns:1fr}
+ .savebar{right:14px;left:14px;padding:10px 12px}
+ .savebar span{font-size:11px}
+}
+@media(max-width:480px){
+ .topbar{padding:12px 14px}
+ .topbar h1{font-size:17px}
+ .top-actions .btn{padding:8px 10px;font-size:11px}
+}
 </style>
 </head>
 <body>
@@ -44,11 +64,15 @@
 </div>
 
 <div class="app" id="app">
+ <div class="sb-backdrop" id="sbBackdrop" onclick="closeAdminDrawer()"></div>
  <div class="layout">
-  <aside class="sidebar">
+  <aside class="sidebar" id="adminSidebar" aria-label="قائمة لوحة الإدارة">
    <div class="sb-brand">
-    <img src="mihra-logo.png" alt="شعار مهره">
-    <div><strong id="sbName">مِهرة</strong><small id="sbRoleBadge">جارٍ التحقق...</small></div>
+    <div class="sb-brand-info">
+     <img src="mihra-logo.png" alt="شعار مهره">
+     <div><strong id="sbName">مِهرة</strong><small id="sbRoleBadge">جارٍ التحقق...</small></div>
+    </div>
+    <button type="button" class="sb-close-mobile" onclick="closeAdminDrawer()" aria-label="إغلاق القائمة">×</button>
    </div>
 
    <div class="sb-group-title" id="grpSuperTitle">👑 الإدارة العليا والأمان</div>
@@ -56,6 +80,7 @@
 
    <div class="sb-group-title">📥 العمليات والطلبات الحية</div>
    <button class="tab active" id="tabBtnSubmissions" data-tab="submissions" onclick="switchTab('submissions')"><span>إعلانات الشركات</span><span class="badge badge-red" id="subCount">0</span></button>
+   <button class="tab" id="tabBtnPros" data-tab="pros" onclick="switchTab('pros')"><span>🌟 المهنيون والتوثيق ✓</span><span class="badge" id="prosCount">0</span></button>
    <button class="tab" id="tabBtnUrgentOrders" data-tab="urgentOrders" onclick="switchTab('urgentOrders')"><span>الطلبات العاجلة</span><span class="badge" id="urgOrdersCount">0</span></button>
 
    <div class="sb-group-title">✎ تعديل العرض والمحتوى</div>
@@ -76,10 +101,17 @@
 
   <main class="main">
    <div class="topbar">
-    <div><h1>مركز إدارة منصة مِهرة</h1><p id="loggedUserText">متصل مباشرة بـ Firebase Firestore</p></div>
+    <div class="topbar-right">
+     <button type="button" class="iconbtn mobile-menu-btn" onclick="openAdminDrawer()" aria-label="فتح القائمة الجانبية">☰</button>
+     <div>
+      <h1 id="currentTabHeading">مركز إدارة منصة مِهرة</h1>
+      <p id="loggedUserText">متصل مباشرة بـ Firebase Firestore</p>
+     </div>
+    </div>
     <div class="top-actions">
-     <button class="btn btn-outline" onclick="exportBackup()">تنزيل نسخة JSON</button>
-     <button class="btn btn-primary" id="topSaveBtn" onclick="saveAll(true)">حفظ ونشر جميع التعديلات</button>
+     <button type="button" class="iconbtn" onclick="toggleAdminTheme()" aria-label="تبديل الوضع الليلي والنهاري" title="تبديل الوضع الليلي/النهاري"><span id="adminThemeIcon">☾</span></button>
+     <button class="btn btn-outline" onclick="exportBackup()">نسخة JSON</button>
+     <button class="btn btn-primary" id="topSaveBtn" onclick="saveAll(true)">حفظ ونشر التعديلات</button>
     </div>
    </div>
 
@@ -87,21 +119,21 @@
     <div class="stat highlight">
      <small>👁️ زوار المنصة الحقيقيون</small>
      <strong id="realVisitorsNum">0</strong>
-     <small style="margin-top:4px;font-size:11px;color:#aab6c8">عداد الترويج المعروض للزوار: <b id="promoVisitorsPreview" style="color:#fff">0</b></small>
+     <small style="margin-top:4px;font-size:11px;color:#aab6c8">عدّاد الترويج: <b id="promoVisitorsPreview" style="color:#fff">0</b></small>
     </div>
     <div class="stat"><small>إعلانات الشركات</small><strong id="statSubs">0</strong></div>
     <div class="stat"><small>الوظائف المنشورة</small><strong id="statJobs">0</strong></div>
-    <div class="stat"><small>الطلبات العاجلة</small><strong id="statUrg">0</strong></div>
+    <div class="stat"><small>المهنيون المسجلون</small><strong id="statPros">0</strong></div>
    </div>
 
-   <!-- تبويب السوبر أدمن: إضافة موظفين وتحديد صلاحياتهم وتوليد كلمة سر تلقائية -->
+   <!-- تبويب السوبر أدمن: إضافة موظفين وتعديل صلاحياتهم في أي وقت -->
    <section class="panel" id="tab-staff">
     <div class="panel-head">
      <h2>🛡️ إدارة الموظفين والصلاحيات (Super Admin)</h2>
     </div>
     <div class="card-box">
-     <h3 style="margin:0 0 8px;font-size:15px;color:var(--navy)">➕ تعيين موظف (أدمن فرعي) وتوليد رمز دخول تلقائي</h3>
-     <p class="muted" style="margin:0 0 12px">أدخل بريد الموظف وحدد صلاحياته بدقة؛ سيولّد النظام كلمة مرور مشفرة تلقائياً وينشئ حسابه فوراً مع رسالة جاهزة لإرسالها إليه.</p>
+     <h3 style="margin:0 0 8px;font-size:15px">➕ تعيين موظف (أدمن فرعي) وتوليد رمز دخول تلقائي</h3>
+     <p class="muted" style="margin:0 0 12px">أدخل بريد الموظف وحدد صلاحياته؛ سيولّد النظام كلمة مرور مشفرة تلقائياً، ويمكنك تعديل صلاحيات أي موظف لاحقاً في أي وقت.</p>
      <form onsubmit="createSubAdmin(event)">
       <div class="grid-2">
        <div class="field"><label>اسم الموظف / المشرف</label><input id="newStaffName" required placeholder="مثال: أ. سالم العولقي"></div>
@@ -110,7 +142,7 @@
       <label style="font-size:12px;font-weight:700;display:block;margin-bottom:6px">حدد الصلاحيات المسموحة لهذا الموظف:</label>
       <div class="perm-grid">
        <label class="switch"><input type="checkbox" id="permManageJobs" checked> إدارة الوظائف واعتماد إعلانات الشركات</label>
-       <label class="switch"><input type="checkbox" id="permManageUrgent" checked> إدارة الطلبات العاجلة وتفاصيلها</label>
+       <label class="switch"><input type="checkbox" id="permManageUrgent" checked> إدارة الطلبات العاجلة وتوثيق المهنيين</label>
        <label class="switch"><input type="checkbox" id="permEditContent"> تعديل نصوص الواجهة والأقسام والهوية</label>
        <label class="switch"><input type="checkbox" id="permCanDelete"> السماح بالحذف النهائي للسجلات والوظائف</label>
       </div>
@@ -119,20 +151,26 @@
 
      <div id="generatedStaffInviteBox" class="hidden" style="margin-top:14px;background:rgba(22,134,91,.1);border:1.5px solid var(--green);border-radius:13px;padding:14px">
       <div style="font-weight:700;color:var(--green);margin-bottom:6px">✓ تم إنشاء حساب الموظف وتفعيل صلاحياته بنجاح!</div>
-      <textarea id="staffInviteMessage" readonly style="width:100%;min-height:110px;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:12px;background:#fff"></textarea>
+      <textarea id="staffInviteMessage" readonly style="width:100%;min-height:110px;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:12px;background:var(--card);color:var(--text)"></textarea>
       <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
        <button type="button" class="btn btn-primary" onclick="copyStaffInvite()">📋 نسخ رسالة الدخول لإرسالها للموظف</button>
       </div>
      </div>
     </div>
 
-    <h3 style="margin:16px 0 10px;font-size:15px;color:var(--navy)">قائمة الموظفين وصلاحياتهم الحالية</h3>
+    <h3 style="margin:16px 0 10px;font-size:15px">قائمة الموظفين والتحكم بصلاحياتهم</h3>
     <div class="list" id="staffList"></div>
    </section>
 
    <section class="panel active" id="tab-submissions">
     <div class="panel-head"><h2>إعلانات الوظائف الواردة من الشركات</h2><span class="muted">اعتمد الإعلان لينشر فوراً في الموقع برمز الشركة وكودها السري</span></div>
     <div class="list" id="submissionsList"></div>
+   </section>
+
+   <!-- تبويب إدارة المهنيين ومنح شارة التوثيق -->
+   <section class="panel" id="tab-pros">
+    <div class="panel-head"><h2>🌟 المهنيون والباحثون عن عمل (منح شارة التوثيق ✓)</h2><span class="muted">امنح شارة «موثّق من مِهرة ✓» للمهنيين المعتمدين ليظهروا في المقدمة</span></div>
+    <div class="list" id="prosAdminList"></div>
    </section>
 
    <section class="panel" id="tab-urgentOrders">
@@ -155,7 +193,7 @@
     <div class="panel-head"><h2>نصوص الواجهة الرئيسية</h2><label class="switch"><input type="checkbox" id="showLatest"> إظهار قسم أحدث الوظائف</label></div>
     <div class="card-box" style="border-color:var(--gold)">
      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px">
-      <strong style="color:var(--navy)">📊 عدّاد الزوار الترويجي المعروض في الواجهة</strong>
+      <strong>📊 عدّاد الزوار الترويجي المعروض في الواجهة</strong>
       <label class="switch"><input type="checkbox" id="promoVisitorsEnabled"> إظهار شريط عدد الزوار للزوار</label>
      </div>
      <div class="grid-2">
@@ -227,10 +265,32 @@
  </div>
 
  <div class="savebar" id="saveBar">
-  <span>⚡ التغييرات في النصوص والوظائف والأقسام جاهزة للنشر الفوري</span>
+  <span>⚡ التغييرات جاهزة للنشر الفوري</span>
   <button class="btn btn-primary" onclick="saveAll(true)">حفظ ونشر التعديلات فوراً</button>
  </div>
 </div>
+
+<!-- نافذة تعديل صلاحيات موظف (للسوبر أدمن فقط) -->
+<div class="modal-backdrop" id="editStaffPermsModal" onclick="closeBackdrop(event,'editStaffPermsModal')"><div class="modal">
+ <div class="modal-head"><h3>⚙️ تعديل صلاحيات الموظف</h3><button class="close" onclick="closeModal('editStaffPermsModal')">×</button></div>
+ <form onsubmit="saveEditedStaffPerms(event)">
+  <input type="hidden" id="editStaffEmailHidden">
+  <div class="field"><label>اسم الموظف</label><input id="editStaffNameInput" required></div>
+  <div style="font-size:12px;color:var(--muted);margin-bottom:8px" id="editStaffEmailDisplay"></div>
+  <label style="font-size:12px;font-weight:700;display:block;margin-bottom:6px">الصلاحيات المفعّلة لهذا الموظف:</label>
+  <div class="perm-grid">
+   <label class="switch"><input type="checkbox" id="editPermManageJobs"> إدارة الوظائف وإعلانات الشركات</label>
+   <label class="switch"><input type="checkbox" id="editPermManageUrgent"> إدارة الطلبات العاجلة وتوثيق المهنيين</label>
+   <label class="switch"><input type="checkbox" id="editPermEditContent"> تعديل نصوص الواجهة والأقسام</label>
+   <label class="switch"><input type="checkbox" id="editPermCanDelete"> السماح بالحذف النهائي</label>
+  </div>
+  <label class="switch" style="margin-top:8px"><input type="checkbox" id="editStaffActiveCheck"> الحساب نشط ومسموح له بالدخول</label>
+  <div style="margin-top:16px;display:flex;gap:8px;justify-content:flex-end">
+   <button type="button" class="btn btn-outline" onclick="closeModal('editStaffPermsModal')">إلغاء</button>
+   <button type="submit" class="btn btn-primary">حفظ الصلاحيات الجديدة</button>
+  </div>
+ </form>
+</div></div>
 
 <!-- نافذة إضافة/تعديل وظيفة -->
 <div class="modal-backdrop" id="jobEditModal" onclick="closeBackdrop(event,'jobEditModal')"><div class="modal">
@@ -300,19 +360,19 @@ const firebaseConfig = {
   appId: "1:395496319226:web:06de5ae958e7948dbd0143"
 };
 
-const SUPER_ADMIN_EMAIL = 'basemalkendi@gmail.com';
+const SUPER_ADMIN_EMAIL = 'lingoocall@gmail.com';
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 const contentDocRef = doc(db, "mihra", "content");
 
-// تطبيق ثانوي معزول لإنشاء حسابات الموظفين دون تسجيل خروج السوبر أدمن
 const secondaryApp = getApps().find(a => a.name === 'SecondaryStaffApp') || initializeApp(firebaseConfig, 'SecondaryStaffApp');
 const secondaryAuth = getAuth(secondaryApp);
 
 let content = null;
 let jobSubmissions = [];
 let urgentOrders = [];
+let prosAdminList = [];
 let staffMembers = [];
 let currentUserRole = { isSuper: false, permissions: {} };
 
@@ -322,6 +382,30 @@ function escapeAttr(s) {
   return String(s ?? '').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 }
 
+// تبديل الوضع الليلي والنهاري بسلاسة
+window.toggleAdminTheme = function() {
+  document.documentElement.classList.toggle('dark');
+  const isDark = document.documentElement.classList.contains('dark');
+  localStorage.setItem('mihra-admin-theme', isDark ? 'dark' : 'light');
+  $('adminThemeIcon').textContent = isDark ? '☀' : '☾';
+};
+
+if (localStorage.getItem('mihra-admin-theme') === 'dark') {
+  document.documentElement.classList.add('dark');
+  $('adminThemeIcon').textContent = '☀';
+}
+
+// فتح وإغلاق القائمة الجانبية في الهاتف
+window.openAdminDrawer = function() {
+  $('adminSidebar').classList.add('open');
+  $('sbBackdrop').classList.add('open');
+};
+
+window.closeAdminDrawer = function() {
+  $('adminSidebar').classList.remove('open');
+  $('sbBackdrop').classList.remove('open');
+};
+
 function generateStrongPassword(len = 10) {
   const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789@#';
   const arr = new Uint32Array(len);
@@ -329,7 +413,6 @@ function generateStrongPassword(len = 10) {
   return Array.from(arr, x => chars[x % chars.length]).join('');
 }
 
-// حماية ضد تخمين كلمات المرور (Anti-Brute-Force)
 let failedLogins = Number(sessionStorage.getItem('mihra_failed_logins') || 0);
 let lockUntil = Number(sessionStorage.getItem('mihra_lock_until') || 0);
 
@@ -388,6 +471,7 @@ function applyRolePermissionsUI() {
   $('tabBtnSubmissions').classList.toggle('hidden', !canJobs);
   $('tabBtnJobs').classList.toggle('hidden', !canJobs);
   $('tabBtnUrgentOrders').classList.toggle('hidden', !canUrgent);
+  $('tabBtnPros').classList.toggle('hidden', !(canUrgent || canJobs));
 
   ['tabBtnCategories', 'tabBtnHome', 'tabBtnUrgent', 'tabBtnAbout', 'tabBtnSteps', 'tabBtnBrand'].forEach(id => {
     $(id).classList.toggle('hidden', !canContent);
@@ -401,7 +485,6 @@ function applyRolePermissionsUI() {
     $('topSaveBtn').classList.remove('hidden');
   }
 
-  // توجيه الموظف تلقائياً لأول تبويب يملك صلاحيته
   if (!canJobs && canUrgent) switchTab('urgentOrders');
   else if (!canJobs && !canUrgent && canContent) switchTab('home');
 }
@@ -431,7 +514,7 @@ onAuthStateChanged(auth, async (user) => {
 
     $('loginScreen').style.display = 'none';
     $('app').style.display = 'block';
-    $('loggedUserText').textContent = `مسجل الدخول بصفتك: ${user.email}`;
+    $('loggedUserText').textContent = `مسجل الدخول: ${user.email}`;
     applyRolePermissionsUI();
     initRealtimeListeners();
   } else {
@@ -481,12 +564,18 @@ function initRealtimeListeners() {
   onSnapshot(query(collection(db, "urgent_requests"), orderBy("createdAt", "desc")), (snap) => {
     urgentOrders = snap.docs.map(d => ({ docId: d.id, ...d.data() }));
     $('urgOrdersCount').textContent = urgentOrders.length;
-    $('statUrg').textContent = urgentOrders.length;
     renderUrgentOrders();
+  });
+
+  onSnapshot(query(collection(db, "professionals"), orderBy("createdAt", "desc")), (snap) => {
+    prosAdminList = snap.docs.map(d => ({ docId: d.id, ...d.data() }));
+    $('prosCount').textContent = prosAdminList.length;
+    $('statPros').textContent = prosAdminList.length;
+    renderProsAdminList();
   });
 }
 
-// إنشاء حساب موظف (أدمن فرعي) وتوليد كلمة مرور تلقائية
+// ======================== إدارة الموظفين وتعديل صلاحياتهم ========================
 window.createSubAdmin = async function(e) {
   e.preventDefault();
   if (!currentUserRole.isSuper) return toast('هذه الصلاحية للسوبر أدمن فقط.');
@@ -554,7 +643,7 @@ function renderStaffList() {
     const p = m.permissions || {};
     const permsLabels = [
       p.manageJobs ? 'الوظائف والشركات' : '',
-      p.manageUrgent ? 'الطلبات العاجلة' : '',
+      p.manageUrgent ? 'الطلبات العاجلة والمهنيون' : '',
       p.editContent ? 'تعديل المحتوى' : '',
       p.canDelete ? 'صلاحية الحذف' : ''
     ].filter(Boolean).join(' • ') || 'بدون صلاحيات';
@@ -567,12 +656,52 @@ function renderStaffList() {
         <small>🔑 الصلاحيات: ${escapeAttr(permsLabels)}</small>
       </div>
       ${!isSuper ? `<div class="item-actions">
-        <button class="mini" onclick="toggleStaffActive('${escapeAttr(m.email)}', ${!m.active})">${m.active ? 'إيقاف الحساب ⏸️' : 'تفعيل الحساب ▶️'}</button>
-        <button class="mini del" onclick="removeStaffRole('${escapeAttr(m.email)}')">حذف الصلاحية 🗑️</button>
+        <button class="mini" onclick="openEditStaffModal('${escapeAttr(m.email)}')">تعديل الصلاحيات ⚙️</button>
+        <button class="mini" onclick="toggleStaffActive('${escapeAttr(m.email)}', ${!m.active})">${m.active ? 'إيقاف ⏸️' : 'تفعيل ▶️'}</button>
+        <button class="mini del" onclick="removeStaffRole('${escapeAttr(m.email)}')">حذف 🗑️</button>
       </div>` : ''}
     </div>`;
   }).join('');
 }
+
+window.openEditStaffModal = function(email) {
+  if (!currentUserRole.isSuper) return;
+  const m = staffMembers.find(x => x.email === email);
+  if (!m) return;
+  const p = m.permissions || {};
+  $('editStaffEmailHidden').value = m.email;
+  $('editStaffNameInput').value = m.name || '';
+  $('editStaffEmailDisplay').textContent = `البريد الإلكتروني: ${m.email}`;
+  $('editPermManageJobs').checked = p.manageJobs === true;
+  $('editPermManageUrgent').checked = p.manageUrgent === true;
+  $('editPermEditContent').checked = p.editContent === true;
+  $('editPermCanDelete').checked = p.canDelete === true;
+  $('editStaffActiveCheck').checked = m.active !== false;
+  openModal('editStaffPermsModal');
+};
+
+window.saveEditedStaffPerms = async function(e) {
+  e.preventDefault();
+  if (!currentUserRole.isSuper) return;
+  const email = $('editStaffEmailHidden').value;
+  try {
+    await updateDoc(doc(db, "admin_roles", email), {
+      name: $('editStaffNameInput').value.trim(),
+      active: $('editStaffActiveCheck').checked,
+      permissions: {
+        manageJobs: $('editPermManageJobs').checked,
+        manageUrgent: $('editPermManageUrgent').checked,
+        editContent: $('editPermEditContent').checked,
+        canDelete: $('editPermCanDelete').checked
+      },
+      updatedAt: serverTimestamp()
+    });
+    closeModal('editStaffPermsModal');
+    toast('✓ تم تحديث صلاحيات الموظف بنجاح!');
+  } catch (err) {
+    toast('تعذر تحديث الصلاحيات: ' + err.message);
+  }
+};
 
 window.toggleStaffActive = async function(email, nextActive) {
   if (!currentUserRole.isSuper) return;
@@ -587,13 +716,77 @@ window.removeStaffRole = async function(email) {
   toast('🗑️ تم حذف صلاحيات الموظف بنجاح.');
 };
 
+// ======================== إدارة المهنيين ومنح شارة التوثيق ========================
+function renderProsAdminList() {
+  if (!prosAdminList.length) {
+    $('prosAdminList').innerHTML = '<p class="muted">لا يوجد مهنيون مسجلون في المنصة بعد.</p>';
+    return;
+  }
+  const allowDel = canDeleteRecord();
+  $('prosAdminList').innerHTML = prosAdminList.map(p => {
+    const isVer = p.verified === true;
+    const avatarHtml = p.avatar ? `<img src="${p.avatar}" alt="${escapeAttr(p.name)}">` : '👷';
+    return `<div class="item">
+      <span class="item-icon">${avatarHtml}</span>
+      <div class="item-main">
+        <b>${escapeAttr(p.name)} <span style="color:#b57c12">(${escapeAttr(p.proCode)})</span> ${isVer ? '<span class="pill pill-blue">موثّق من مِهرة ✓</span>' : '<span class="pill pill-proc">غير موثّق</span>'}</b>
+        <small>💼 ${escapeAttr(p.title)} · 📂 ${escapeAttr(p.category)} ${p.subCategory ? `(${escapeAttr(p.subCategory)})` : ''} · 📍 ${escapeAttr(p.city)}</small>
+        <small>📝 ${escapeAttr(p.bio)}</small>
+      </div>
+      <div class="item-actions">
+        <button class="mini ver" onclick="toggleProVerified('${escapeAttr(p.proCode)}', ${!isVer})">${isVer ? 'سحب شارة التوثيق ×' : '✓ منح شارة موثّق'}</button>
+        ${allowDel ? `<button class="mini del" onclick="deleteProAccount('${escapeAttr(p.proCode)}','${escapeAttr(p.pinKey || '')}')">حذف 🗑️</button>` : ''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+window.toggleProVerified = async function(proCode, nextVerified) {
+  try {
+    await updateDoc(doc(db, "professionals", proCode), { verified: nextVerified });
+    toast(nextVerified ? '✓ تم منح شارة «موثّق من مِهرة» للمهني!' : 'تم سحب شارة التوثيق.');
+  } catch (err) {
+    toast('تعذر تحديث حالة التوثيق: ' + err.message);
+  }
+};
+
+window.deleteProAccount = async function(proCode, pinKey) {
+  if (!canDeleteRecord()) return toast('لا تملك صلاحية الحذف.');
+  if (!confirm('حذف ملف هذا المهني نهائياً من المنصة؟')) return;
+  try {
+    await deleteDoc(doc(db, "professionals", proCode));
+    if (pinKey) await deleteDoc(doc(db, "pro_secrets", pinKey)).catch(() => {});
+    toast('🗑️ تم حذف ملف المهني بنجاح.');
+  } catch (err) {
+    toast('تعذر الحذف: ' + err.message);
+  }
+};
+
 function canDeleteRecord() {
   return currentUserRole.isSuper || currentUserRole.permissions?.canDelete === true;
 }
 
+const TAB_TITLES = {
+  staff: '🛡️ السوبر أدمن والموظفين',
+  submissions: '📥 إعلانات الشركات الواردة',
+  pros: '🌟 المهنيون وشارة التوثيق ✓',
+  urgentOrders: '⚡ الطلبات العاجلة',
+  jobs: '💼 الوظائف المنشورة',
+  categories: '📂 الأقسام والتخصصات الفرعية',
+  home: '🏠 الواجهة الرئيسية',
+  urgent: '⚙️ إعدادات الطلب العاجل',
+  about: 'ℹ️ صفحة من نحن',
+  steps: '📋 خطوات العمل',
+  brand: '🎨 الهوية والتذييل',
+  security: '🔐 حسابي وكلمة المرور'
+};
+
 window.switchTab = function(name) {
   document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
   document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + name));
+  if (TAB_TITLES[name]) $('currentTabHeading').textContent = TAB_TITLES[name];
+  closeAdminDrawer();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 };
 
 function updateStats() {
@@ -668,14 +861,14 @@ window.renderSubmissions = function() {
         <b>${escapeAttr(s.title)} — ${escapeAttr(s.company)} <span style="color:#b57c12">(${escapeAttr(s.refCode || '')} · الكود: ${escapeAttr(s.pin || '')})</span> <span class="pill ${pillClass}">${escapeAttr(s.status || 'بانتظار المراجعة')}</span></b>
         <small>📂 القسم: ${escapeAttr(s.category)} ${s.subCategory ? `(${escapeAttr(s.subCategory)})` : ''} · 📍 ${escapeAttr(s.city)} · ⏱️ ${escapeAttr(s.type)}</small>
         <small>📝 الوصف: ${escapeAttr(s.description)}</small>
-        <small style="color:var(--navy);font-weight:700">📞 هاتف الشركة: ${escapeAttr(s.contact)} · 🕒 ${escapeAttr(s.createdAtText || '')}</small>
+        <small style="font-weight:700">📞 هاتف الشركة: ${escapeAttr(s.contact)} · 🕒 ${escapeAttr(s.createdAtText || '')}</small>
       </div>
       <div class="item-actions">
         ${!isApproved ? `<button class="mini wa" onclick="approveJobSubmission('${s.docId}')">✓ اعتماد ونشر في الموقع</button>` : ''}
         ${publishedIdx >= 0
           ? `<button class="mini" onclick="switchTab('jobs');editJob(${publishedIdx})">تعديل الوظيفة ✎</button>`
           : `<button class="mini" onclick="editSubmission('${s.docId}')">تعديل الإعلان ✎</button>`}
-        ${allowDel ? `<button class="mini del" onclick="deleteJobSubmission('${s.docId}','${escapeAttr(s.refCode || '')}')">حذف من الموقع 🗑️</button>` : ''}
+        ${allowDel ? `<button class="mini del" onclick="deleteJobSubmission('${s.docId}','${escapeAttr(s.refCode || '')}')">حذف 🗑️</button>` : ''}
       </div>
     </div>`;
   }).join('');
@@ -694,9 +887,7 @@ window.editSubmission = async function(docId) {
       title: newTitle.trim(), company: newCompany.trim(), city: newCity.trim(), description: newDesc.trim()
     });
     toast('✓ تم تعديل بيانات الإعلان بنجاح.');
-  } catch (e) {
-    toast('تعذر التعديل: ' + e.message);
-  }
+  } catch (e) { toast('تعذر التعديل: ' + e.message); }
 };
 
 window.approveJobSubmission = async function(docId) {
@@ -723,9 +914,7 @@ window.approveJobSubmission = async function(docId) {
     });
     await setDoc(contentDocRef, content);
     toast('✓ تم نشر الوظيفة في الموقع وربطها بلوحة الشركة فوراً!');
-  } catch (e) {
-    toast('خطأ أثناء النشر: ' + e.message);
-  }
+  } catch (e) { toast('خطأ أثناء النشر: ' + e.message); }
 };
 
 window.deleteJobSubmission = async function(docId, refCode) {
@@ -748,9 +937,7 @@ window.deleteJobSubmission = async function(docId, refCode) {
       }
     }
     toast('🗑️ تم حذف الإعلان والوظيفة من الموقع نهائياً.');
-  } catch (e) {
-    toast('تعذر الحذف: ' + e.message);
-  }
+  } catch (e) { toast('تعذر الحذف: ' + e.message); }
 };
 
 function renderUrgentOrders() {
@@ -785,9 +972,7 @@ window.deleteUrgentOrder = async function(docId, pinKey) {
     await deleteDoc(doc(db, "urgent_requests", docId));
     if (pinKey) await deleteDoc(doc(db, "urgent_secrets", pinKey)).catch(() => {});
     toast('تم حذف الطلب بنجاح.');
-  } catch (e) {
-    toast('تعذر الحذف: ' + e.message);
-  }
+  } catch (e) { toast('تعذر الحذف: ' + e.message); }
 };
 
 function renderJobs() {
@@ -1021,9 +1206,7 @@ window.saveAll = async function(showToast = true) {
     await setDoc(contentDocRef, content);
     updateStats();
     if (showToast) toast('✓ تم حفظ ونشر التعديلات على الموقع بنجاح!');
-  } catch (err) {
-    toast('تعذر الحفظ: ' + err.message);
-  }
+  } catch (err) { toast('تعذر الحفظ: ' + err.message); }
 };
 
 window.changePassword = async function() {
@@ -1035,9 +1218,7 @@ window.changePassword = async function() {
     $('newPass').value = '';
     $('confirmPass').value = '';
     toast('✓ تم تحديث كلمة المرور بنجاح.');
-  } catch (err) {
-    toast('يرجى تسجيل الخروج ثم الدخول مجدداً لتأكيد هويتك قبل تغيير كلمة المرور.');
-  }
+  } catch (err) { toast('يرجى تسجيل الخروج ثم الدخول مجدداً لتأكيد هويتك قبل تغيير كلمة المرور.'); }
 };
 
 window.exportBackup = function() {
@@ -1053,4 +1234,4 @@ window.closeBackdrop = function(e, id) { if (e.target.id === id) closeModal(id);
 function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 3600); }
 </script>
 </body>
-</html>س
+</html>
